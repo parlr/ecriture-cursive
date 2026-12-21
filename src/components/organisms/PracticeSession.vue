@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import CelebrationBurst from '@/components/atoms/CelebrationBurst.vue'
 import PracticePrompt from '@/components/atoms/PracticePrompt.vue'
 import ProgressBar from '@/components/atoms/ProgressBar.vue'
@@ -39,6 +39,22 @@ const succeeded = computed(() => practice.value.status === 'success')
 const firstTrySuccess = computed(() => succeeded.value && practice.value.attempt === 1)
 const failed = computed(() => practice.value.status === 'failed')
 const canCheck = computed(() => hasInk.value && practice.value.status === 'tracing')
+
+// The success message steps aside after a while, or when touched; "next" stays.
+const TOAST_MS = 5000
+const toastVisible = ref(false)
+let toastTimer = null
+function hideToast() {
+  clearTimeout(toastTimer)
+  toastVisible.value = false
+}
+watch(succeeded, (now) => {
+  hideToast()
+  if (!now) return
+  toastVisible.value = true
+  toastTimer = setTimeout(hideToast, TOAST_MS)
+})
+onBeforeUnmount(() => clearTimeout(toastTimer))
 
 // A new character starts on a blank board.
 watch(turn, () => (hasInk.value = false))
@@ -117,9 +133,11 @@ function skip() {
       />
       <CelebrationBurst v-if="succeeded" />
       <div
-        v-if="succeeded"
+        v-if="succeeded && toastVisible"
+        data-test="success-toast"
         role="status"
-        class="absolute inset-x-6 bottom-3 flex animate-wobble items-center justify-between gap-3 rounded-2xl bg-ok px-4 py-3 font-extrabold text-white motion-reduce:animate-none"
+        class="absolute inset-x-6 bottom-3 flex animate-wobble cursor-pointer items-center justify-between gap-3 rounded-2xl bg-ok px-4 py-3 font-extrabold text-white motion-reduce:animate-none"
+        @click="hideToast"
       >
         <span>{{ $i18n(firstTrySuccess ? 'practice-session-success-first-try' : 'practice-session-success') }}</span>
         <ResultBadge :score="practice.score" />
