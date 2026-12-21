@@ -13,6 +13,8 @@
   --animate-confetti: confetti 1.6s cubic-bezier(0.2, 0.7, 0.4, 1) both;
   --animate-hop: hop 0.6s ease-in-out 3;
   --animate-wobble: wobble 0.5s ease-in-out;
+  /* A solid edge under a button, so it looks pressable. */
+  --shadow-raised: 0 4px 0 var(--color-primary);
   --animate-grow: grow 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
 
   @keyframes confetti {
