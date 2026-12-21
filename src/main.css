@@ -55,3 +55,8 @@
     }
   }
 }
+
+/* The app fills the screen; in the styleguide it fills its phone frame instead. */
+#app {
+  height: 100dvh;
+}

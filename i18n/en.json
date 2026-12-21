@@ -64,5 +64,8 @@
   "character-dialog-previous": "Previous page",
   "character-dialog-next": "Next page",
   "character-dialog-page": "Page $1 of $2",
-  "character-dialog-pages": "Character pages"
+  "character-dialog-pages": "Character pages",
+  "changelog-view-entry-0-2-0": "A “Write A” prompt guides the child, each success at 95 % (adjustable) throws confetti, and a flag picks the language.",
+  "changelog-view-entry-0-1-0": "Trace letters and digits over the Marelle LIGNES model: at 80 % likeness, the next one comes.",
+  "changelog-view-entry-0-3-0": "Tap the letter of the prompt to pick the character to trace from the list."
 }

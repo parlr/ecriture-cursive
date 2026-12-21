@@ -64,5 +64,8 @@
   "character-dialog-previous": "Page précédente",
   "character-dialog-next": "Page suivante",
   "character-dialog-page": "Page $1 sur $2",
-  "character-dialog-pages": "Pages des caractères"
+  "character-dialog-pages": "Pages des caractères",
+  "changelog-view-entry-0-2-0": "Une consigne « Écris un A » guide l’enfant, chaque réussite à 95 % (réglable) lance des confettis, et la langue se choisit avec un drapeau.",
+  "changelog-view-entry-0-1-0": "Trace les lettres et les chiffres sur le modèle Marelle LIGNES : à 80 % de ressemblance, on passe au suivant.",
+  "changelog-view-entry-0-3-0": "Touche la lettre de la consigne pour choisir le caractère à tracer dans la liste."
 }

@@ -9,11 +9,12 @@ import {
 } from '../domain/characters.js'
 import { resolveLocale } from '../domain/locales.js'
 import { DEFAULT_THRESHOLD, clampThreshold } from '../domain/threshold.js'
-import { load, save } from './storage.js'
+import { useStorage } from './storage.js'
 
 const KEY = 'settings'
 
 export const useSettingsStore = defineStore('settings', () => {
+  const { load, save } = useStorage()
   const state = reactive(
     load(KEY, {
       order: 'alphabetical',

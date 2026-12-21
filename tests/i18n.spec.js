@@ -9,7 +9,7 @@ function keysUsedInSource(dir = 'src') {
   for (const entry of readdirSync(dir, { withFileTypes: true, recursive: true })) {
     if (!entry.isFile() || !/\.(vue|js)$/.test(entry.name) || entry.name.includes('.spec.')) continue
     const text = readFileSync(`${entry.parentPath}/${entry.name}`, 'utf8')
-    for (const [, key] of text.matchAll(/(?:\$i18n\(\s*'|(?<!:)(?:label|submit)-key="|labelKey: ')([a-z][a-z0-9-]+)/g)) keys.add(key)
+    for (const [, key] of text.matchAll(/(?:\$i18n\(\s*'|(?<!:)(?:label|submit)-key="|(?:labelKey|textKey): ')([a-z][a-z0-9-]+)/g)) keys.add(key)
   }
   return keys
 }

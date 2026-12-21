@@ -64,5 +64,8 @@
   "character-dialog-previous": "Label of the button that shows the previous page of characters.",
   "character-dialog-next": "Label of the button that shows the next page of characters.",
   "character-dialog-page": "Position in the pages of CharacterDialog. $1: current page. $2: number of pages.",
-  "character-dialog-pages": "Accessible name of the page navigation in CharacterDialog."
+  "character-dialog-pages": "Accessible name of the page navigation in CharacterDialog.",
+  "changelog-view-entry-0-2-0": "Changelog entry of version 0.2.0, for parents and children.",
+  "changelog-view-entry-0-1-0": "Changelog entry of version 0.1.0, for parents and children.",
+  "changelog-view-entry-0-3-0": "Changelog entry of version 0.3.0, for parents and children."
 }

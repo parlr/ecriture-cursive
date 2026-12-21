@@ -9,7 +9,7 @@ Version 0.2.0 : l'application fonctionne (entraînement, utilisateurs, configura
 - Application : `#/` entraînement, `#/reglages`, `#/classement`, `#/nouveautes`, `#/styleguide`.
 
 - `docs/fonts/` : comparatif des polices proposées. Police retenue : **Marelle LIGNES** (licence OFL, https://marelle.forge.apps.education.fr/).
-- `docs/mockups/` : maquettes mobiles (6 écrans). Ouvrir `docs/mockups/index.html` dans un navigateur.
+- `#/styleguide` : catalogue vivant des composants (atomes, molécules, organismes) et des écrans dans des cadres de téléphone, avec des données d'exemple en mémoire. Il remplace les maquettes.
 
 ## Exigences
 
@@ -33,13 +33,14 @@ npm run dev     # serveur local
 
 `.github/workflows/ci.yml` lance les tests à chaque pull request et à chaque push sur `main`.
 Sur `main`, si les tests passent, le site est construit et déployé sur GitHub Pages.
-Les maquettes sont servies sous `/docs/mockups/`.
+Le comparatif des polices est servi sous `/docs/fonts/`. Le styleguide est servi sous `#/styleguide`.
 
 ## Architecture
 
 - `src/domain/` : logique pure et testée (caractères, ordre, similarité du tracé, session, classement, police).
-- `src/stores/` : Pinia, sauvegardé dans le `localStorage` de l'appareil (utilisateurs, scores, réglages).
+- `src/stores/` : Pinia, sauvegardé dans le `localStorage` de l'appareil (utilisateurs, scores, réglages). Une app peut fournir un autre stockage (`STORAGE`), comme les démos du styleguide.
 - `src/components/{atoms,molecules,organisms}/` : design atomique ; chaque composant a son test `*.spec.js`.
+- `src/styleguide/` : `DemoScreen` lance un composant dans une app de démo, avec des données en mémoire.
 - `i18n/` : messages banana i18n (`fr`, `en`, `qqq` pour les traducteurs).
 - `public/fonts/` : Marelle LIGNES (affichage) et Marelle (notation du tracé, mêmes contours sans les lignes).
 
@@ -47,7 +48,7 @@ Les maquettes sont servies sous `/docs/mockups/`.
 
 Le modèle et le tracé sont réduits en masques de pixels.
 Le rappel mesure la part du modèle couverte par le tracé ; la précision, la part du tracé posée sur le modèle.
-Les deux tolèrent un petit décalage. Le score est leur moyenne harmonique ; 80 % valide le caractère.
+Les deux tolèrent un petit décalage. Le score est leur moyenne harmonique ; 95 % valide le caractère par défaut (réglable de 80 % à 99 %).
 Le score est calculé à chaque lever de doigt. « Effacer » compte un nouvel essai.
 
 ## Choix techniques
@@ -57,4 +58,4 @@ Le score est calculé à chaque lever de doigt. « Effacer » compte un nouvel e
 
 ## Licences
 
-`public/fonts/*.woff2` et `docs/mockups/MarelleLIGNES.woff2` : police Marelle (https://marelle.forge.apps.education.fr/), SIL Open Font License 1.1.
+`public/fonts/*.woff2` : police Marelle (https://marelle.forge.apps.education.fr/), SIL Open Font License 1.1.

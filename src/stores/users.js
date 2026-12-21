@@ -1,10 +1,11 @@
 import { defineStore } from 'pinia'
 import { computed, reactive, toRefs, watch } from 'vue'
-import { load, save } from './storage.js'
+import { useStorage } from './storage.js'
 
 const KEY = 'users'
 
 export const useUsersStore = defineStore('users', () => {
+  const { load, save } = useStorage()
   const state = reactive(load(KEY, { users: [], currentId: null }))
   watch(state, () => save(KEY, state), { deep: true, flush: 'sync' })
 
