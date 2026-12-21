@@ -1,0 +1,23 @@
+<script setup>
+const entries = [
+  {
+    date: '2026-12-21',
+    version: '0.1.0',
+    type: 'feat',
+    scope: 'practice',
+    text: 'Trace les lettres et les chiffres sur le modèle Marelle LIGNES : à 80 % de ressemblance, on passe au suivant.',
+  },
+]
+</script>
+
+<template>
+  <div class="mx-auto w-full max-w-xl overflow-y-auto p-4">
+    <h1 class="mb-4 text-3xl font-extrabold">{{ $i18n('changelog-view-title') }}</h1>
+    <ol class="grid gap-3">
+      <li v-for="entry in entries" :key="entry.version" class="rounded-2xl bg-soft p-4">
+        <p class="text-sm text-muted">{{ entry.version }} · {{ entry.date }}</p>
+        <p>{{ entry.text }}</p>
+      </li>
+    </ol>
+  </div>
+</template>

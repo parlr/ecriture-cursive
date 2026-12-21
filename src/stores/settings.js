@@ -1,0 +1,44 @@
+import { defineStore } from 'pinia'
+import { computed, reactive, toRefs, watch } from 'vue'
+import {
+  CHARACTER_GROUPS,
+  DEFAULT_CHARACTERS,
+  hasGroup,
+  parseCharacters,
+  toggleGroup as toggleGroupIn,
+} from '../domain/characters.js'
+import { load, save } from './storage.js'
+
+const KEY = 'settings'
+
+export const useSettingsStore = defineStore('settings', () => {
+  const state = reactive(
+    load(KEY, { order: 'alphabetical', characters: DEFAULT_CHARACTERS, font: { source: 'default' } }),
+  )
+  watch(state, () => save(KEY, state), { deep: true, flush: 'sync' })
+
+  const characterList = computed(() => parseCharacters(state.characters))
+  const groups = computed(() =>
+    Object.fromEntries(Object.keys(CHARACTER_GROUPS).map((g) => [g, hasGroup(state.characters, g)])),
+  )
+
+  const setOrder = (order) => (state.order = order)
+  const setCharacters = (text) => (state.characters = text)
+  const toggleGroup = (group, enabled) =>
+    (state.characters = toggleGroupIn(state.characters, group, enabled))
+  const useDefaultFont = () => (state.font = { source: 'default' })
+  const useFontUrl = (url) => (state.font = { source: 'url', url: url.trim() })
+  const useFontFile = (name, url) => (state.font = { source: 'file', name, url })
+
+  return {
+    ...toRefs(state),
+    characterList,
+    groups,
+    setOrder,
+    setCharacters,
+    toggleGroup,
+    useDefaultFont,
+    useFontUrl,
+    useFontFile,
+  }
+})
