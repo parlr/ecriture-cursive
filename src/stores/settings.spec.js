@@ -109,4 +109,16 @@ describe('settings store', () => {
     setActivePinia(createPinia())
     expect(useSettingsStore().order).toBe('random')
   })
+
+  it('forgets the settings of a removed child', () => {
+    const users = useUsersStore()
+    users.addUser('Léa')
+    const lea = users.current.id
+    const store = useSettingsStore()
+    store.setThreshold(85)
+    store.forgetUser(lea)
+    users.addUser('Noé')
+    expect(store.threshold).toBe(95)
+    expect(JSON.parse(localStorage.getItem('ecriture-cursive:settings')).byUser).toEqual({})
+  })
 })

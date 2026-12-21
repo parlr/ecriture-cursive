@@ -9,7 +9,7 @@ import {
 import { isThemeColor } from '../domain/colors.js'
 import { resolveLocale } from '../domain/locales.js'
 import { clampThreshold } from '../domain/threshold.js'
-import { readSettings, settingsFor, updateFor } from '../domain/userSettings.js'
+import { forgetUser, readSettings, settingsFor, updateFor } from '../domain/userSettings.js'
 import { useStorage } from './storage.js'
 import { useUsersStore } from './users.js'
 
@@ -44,6 +44,7 @@ export const useSettingsStore = defineStore('settings', () => {
     characterList,
     groups,
     activeLocale,
+    forgetUser: (userId) => (state.value = forgetUser(state.value, userId)),
     setOrder: (order) => update({ order }),
     setCharacters: (text) => update({ characters: text }),
     toggleGroup: (group, enabled) => update({ characters: toggleGroupIn(characters.value, group, enabled) }),

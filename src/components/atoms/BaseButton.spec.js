@@ -18,6 +18,10 @@ describe('BaseButton', () => {
     expect(wrapper.attributes('type')).toBe('submit')
   })
 
+  it('has a danger variant for deletions', () => {
+    expect(mount(BaseButton, { props: { labelKey: 'delete', variant: 'danger' } }).classes()).toContain('bg-danger')
+  })
+
   it('has a success variant', () => {
     expect(mount(BaseButton, { props: { labelKey: 'next', variant: 'success' } }).classes()).toContain('bg-ok')
   })

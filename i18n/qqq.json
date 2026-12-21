@@ -17,8 +17,6 @@
   "user-dialog-close": "Label of the button that closes the user dialog.",
   "user-dialog-add": "Button that adds a new user.",
   "user-dialog-hint": "Help text in the user dialog.",
-  "user-row-rename": "Label of the pencil button on the current user's row.",
-  "user-row-save": "Button that saves a new first name.",
   "practice-session-progress": "Accessible label of the progress bar.",
   "practice-session-clear": "Button that clears the drawing and starts a new attempt.",
   "practice-session-skip": "Button that skips the current character.",
@@ -76,5 +74,14 @@
   "settings-panel-color": "Title of the theme color section in SettingsPanel.",
   "color-swatches-label": "Accessible name of the ColorSwatches radio group.",
   "font-preview-sample": "Short sample text shown in the model font, under the font picker.",
-  "changelog-view-entry-0-5-0": "Changelog entry for version 0.5.0: per-child settings, colour picker and font preview."
+  "changelog-view-entry-0-5-0": "Changelog entry for version 0.5.0: per-child settings, colour picker and font preview.",
+  "top-bar-add-user": "Label of the raised + button in the top bar: opens the user dialog to add a child.",
+  "user-row-settings": "Label of the gear button on a row of the user list: opens that child's settings.",
+  "user-row-delete": "Label of the trash button revealed by swiping a row of the user list left.",
+  "delete-user-dialog-title": "Title of the deletion confirmation. $1: the child's first name.",
+  "delete-user-dialog-hint": "Explains the deletion and asks to type the name. $1: the child's first name.",
+  "delete-user-dialog-label": "Label and placeholder of the confirmation field.",
+  "delete-user-dialog-cancel": "Button that closes the confirmation without deleting.",
+  "delete-user-dialog-confirm": "Button that deletes the child, enabled once the name is typed.",
+  "changelog-view-entry-0-6-0": "Changelog entry for version 0.6.0: add button, settings gear and swipe to delete."
 }

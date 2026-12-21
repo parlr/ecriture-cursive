@@ -24,3 +24,9 @@ export function updateFor(state, userId, patch) {
   if (!userId) return { ...state, defaults: { ...state.defaults, ...patch } }
   return { ...state, byUser: { ...state.byUser, [userId]: { ...state.byUser[userId], ...patch } } }
 }
+
+/** Drops the settings of a removed child. */
+export function forgetUser(state, userId) {
+  const { [userId]: _, ...byUser } = state.byUser
+  return { ...state, byUser }
+}
