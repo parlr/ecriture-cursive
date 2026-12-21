@@ -57,5 +57,7 @@
   "practice-session-prompt": "Écris un « $1 »",
   "settings-panel-threshold": "Seuil de réussite minimum",
   "settings-panel-threshold-hint": "Ressemblance demandée pour passer au caractère suivant, de $1 % à $2 %.",
-  "locale-select-label": "Langue"
+  "locale-select-label": "Langue",
+  "changelog-view-entry-0-2-0": "Une consigne « Écris un A » guide l’enfant, chaque réussite à 95 % (réglable) lance des confettis, et la langue se choisit avec un drapeau.",
+  "changelog-view-entry-0-1-0": "Trace les lettres et les chiffres sur le modèle Marelle LIGNES : à 80 % de ressemblance, on passe au suivant."
 }

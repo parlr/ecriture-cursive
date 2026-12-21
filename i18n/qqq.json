@@ -57,5 +57,7 @@
   "practice-session-prompt": "Instruction above the tracing area in PracticeSession. $1: the character to write, shown in uppercase so children recognise it.",
   "settings-panel-threshold": "Title of the success threshold section in SettingsPanel, also the slider label.",
   "settings-panel-threshold-hint": "Help under the success threshold slider. $1: lowest percent. $2: highest percent.",
-  "locale-select-label": "Label of the language picker (LocaleSelect) in the welcome and user dialogs."
+  "locale-select-label": "Label of the language picker (LocaleSelect) in the welcome and user dialogs.",
+  "changelog-view-entry-0-2-0": "Changelog entry of version 0.2.0, for parents and children.",
+  "changelog-view-entry-0-1-0": "Changelog entry of version 0.1.0, for parents and children."
 }
