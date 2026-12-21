@@ -151,11 +151,14 @@ const screens = [
       </article>
       <article class="grid gap-2">
         <h3 class="font-semibold">ResultBadge</h3>
-        <p class="text-sm text-muted">Ring with the tracing score, on the success banner.</p>
+        <p class="text-sm text-muted">Ring with the tracing score, on the success and try-again banners.</p>
         <div class="flex gap-3 rounded-xl bg-ok p-3 text-white">
           <ResultBadge :score="0.8" />
           <ResultBadge :score="0.96" />
           <ResultBadge :score="1" />
+        </div>
+        <div class="flex gap-3 rounded-xl bg-accent p-3 text-white">
+          <ResultBadge :score="0.72" tone="retry" />
         </div>
       </article>
       <article class="grid gap-2">

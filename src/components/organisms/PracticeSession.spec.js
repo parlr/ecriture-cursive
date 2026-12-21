@@ -167,4 +167,18 @@ describe('PracticeSession', () => {
       expect(wrapper.find('[data-test=success-toast]').exists()).toBe(true)
     })
   })
+
+  it('slides the result messages up like a toast, the failure on a full accent background', async () => {
+    const { wrapper, board } = mountSession()
+    board().vm.$emit('stroke')
+    board().vm.$emit('score', 0.5)
+    await flushPromises()
+    expect(wrapper.find('[data-test=retry-toast]').classes()).toEqual(
+      expect.arrayContaining(['bg-accent', 'text-white', 'animate-toast-in']),
+    )
+    board().vm.$emit('stroke')
+    board().vm.$emit('score', 0.97)
+    await flushPromises()
+    expect(wrapper.find('[data-test=success-toast]').classes()).toContain('animate-toast-in')
+  })
 })

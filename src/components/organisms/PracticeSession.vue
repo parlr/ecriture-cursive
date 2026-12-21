@@ -136,7 +136,7 @@ function skip() {
         v-if="succeeded && toastVisible"
         data-test="success-toast"
         role="status"
-        class="absolute inset-x-6 bottom-3 flex animate-wobble cursor-pointer items-center justify-between gap-3 rounded-2xl bg-ok px-4 py-3 font-extrabold text-white motion-reduce:animate-none"
+        class="absolute inset-x-6 bottom-3 flex animate-toast-in cursor-pointer items-center justify-between gap-3 rounded-2xl bg-ok px-4 py-3 font-extrabold text-white motion-reduce:animate-none"
         @click="hideToast"
       >
         <span>{{ $i18n(firstTrySuccess ? 'practice-session-success-first-try' : 'practice-session-success') }}</span>
@@ -144,8 +144,9 @@ function skip() {
       </div>
       <div
         v-if="failed"
+        data-test="retry-toast"
         role="status"
-        class="absolute inset-x-6 bottom-3 flex items-center justify-between gap-3 rounded-2xl border-2 border-accent bg-white px-4 py-3 font-extrabold text-ink"
+        class="absolute inset-x-6 bottom-3 flex animate-toast-in items-center justify-between gap-3 rounded-2xl bg-accent px-4 py-3 font-extrabold text-white motion-reduce:animate-none"
       >
         <span>{{ $i18n('practice-session-try-again') }}</span>
         <ResultBadge :score="practice.score" tone="retry" />
