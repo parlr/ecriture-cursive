@@ -17,7 +17,13 @@ describe('PracticePrompt', () => {
   it('keeps the words around the letter from the translation', () => {
     const $i18n = (key, letter) => `Écris un « ${letter} »`
     const wrapper = mount(PracticePrompt, { props: { letter: 'B' }, global: { mocks: { $i18n } } })
-    expect(wrapper.find('h2').text().replace(/\s+/g, ' ')).toBe('Écris un « B▾ »')
+    expect(wrapper.find('h2').text().replace(/\s+/g, ' ')).toBe('Écris un « B »')
+  })
+
+  it('looks like a raised button, not a link', () => {
+    const classes = mount(PracticePrompt, { props: { letter: 'A' } }).find('button').classes()
+    expect(classes).toEqual(expect.arrayContaining(['bg-white', 'border-primary', 'shadow-raised']))
+    expect(classes).not.toContain('underline')
   })
 
   it('asks to pick another character when the letter is clicked', async () => {

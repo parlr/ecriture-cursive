@@ -16,10 +16,10 @@ const after = (text) => text.split(SLOT)[1] ?? ''
       type="button"
       aria-haspopup="dialog"
       :aria-label="$i18n('practice-prompt-change', props.letter)"
-      class="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-1 rounded-xl px-2 text-primary underline decoration-dashed underline-offset-4 hover:bg-soft focus-visible:outline-3 focus-visible:outline-accent"
+      class="mx-1 inline-flex min-h-11 min-w-11 -translate-y-0.5 cursor-pointer items-center justify-center rounded-xl border-2 border-primary bg-white px-3 text-primary shadow-raised transition hover:bg-soft focus-visible:outline-3 focus-visible:outline-accent active:translate-y-0 active:shadow-none"
       @click="$emit('pick')"
     >
-      {{ props.letter }}<span aria-hidden="true" class="text-sm no-underline">▾</span></button
+      {{ props.letter }}</button
     >{{ after($i18n('practice-session-prompt', SLOT)) }}
   </h2>
 </template>
