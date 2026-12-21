@@ -18,6 +18,20 @@ Phase de conception :
 - Score : tracés réussis du premier coup sur total de caractères.
 - Page classement.
 
+## Développement
+
+```sh
+npm install
+npm test        # tests unitaires (Vitest)
+npm run dev     # serveur local
+```
+
+## Intégration continue
+
+`.github/workflows/ci.yml` lance les tests à chaque push et pull request.
+Sur `main`, si les tests passent, le site est construit et déployé sur GitHub Pages.
+Les maquettes sont servies sous `/docs/mockups/`.
+
 ## Choix techniques
 
 - Vue.js 3, mobile first, TDD et clean code.
