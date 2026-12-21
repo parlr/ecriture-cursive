@@ -8,9 +8,10 @@ import PracticeSession from './PracticeSession.vue'
 const TracingBoardStub = {
   name: 'TracingBoard',
   props: ['character', 'fonts'],
-  emits: ['score', 'cleared'],
+  emits: ['score', 'cleared', 'stroke'],
   template: '<div data-test="board">{{ character }}</div>',
-  methods: { clear() {} },
+  data: () => ({ checks: 0 }),
+  methods: { clear() {}, check() { this.checks++ } },
 }
 
 function mountSession() {
@@ -84,11 +85,34 @@ describe('PracticeSession', () => {
     expect(wrapper.text()).not.toContain('practice-session-attempt')
   })
 
-  it('keeps tracing under the 95 % default threshold', async () => {
+  it('checks the drawing only when asked, once there is a stroke', async () => {
     const { wrapper, board } = mountSession()
+    const check = () => wrapper.find('[data-test=check]')
+    expect(check().attributes('disabled')).toBeDefined()
+    board().vm.$emit('stroke')
+    await flushPromises()
+    await check().trigger('click')
+    expect(board().vm.checks).toBe(1)
+  })
+
+  it('under the 95 % default threshold, asks to clear and try again and disables check', async () => {
+    const { wrapper, board } = mountSession()
+    board().vm.$emit('stroke')
     board().vm.$emit('score', 0.9)
     await flushPromises()
-    expect(wrapper.find('[role=status]').exists()).toBe(false)
+    expect(wrapper.find('[role=status]').text()).toContain('practice-session-try-again')
+    expect(wrapper.find('[data-test=check]').attributes('disabled')).toBeDefined()
+    board().vm.$emit('stroke')
+    await flushPromises()
+    expect(wrapper.find('[data-test=check]').attributes('disabled')).toBeUndefined()
+  })
+
+  it('on success, replaces skip and check with a wide next button', async () => {
+    const { wrapper, board } = mountSession()
+    board().vm.$emit('score', 0.97)
+    await flushPromises()
+    expect(wrapper.find('[data-test=skip]').exists()).toBe(false)
+    expect(wrapper.find('[data-test=next]').exists()).toBe(true)
   })
 
   it('uses the threshold from the settings', async () => {
@@ -96,7 +120,7 @@ describe('PracticeSession', () => {
     useSettingsStore().setThreshold(85)
     board().vm.$emit('score', 0.9)
     await flushPromises()
-    expect(wrapper.find('[role=status]').exists()).toBe(true)
+    expect(wrapper.find('[role=status]').text()).toContain('practice-session-success')
   })
 
   it('throws confetti on success', async () => {

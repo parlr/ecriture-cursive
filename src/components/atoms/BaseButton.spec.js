@@ -17,4 +17,8 @@ describe('BaseButton', () => {
     const wrapper = mount(BaseButton, { props: { labelKey: 'save', type: 'submit' } })
     expect(wrapper.attributes('type')).toBe('submit')
   })
+
+  it('has a success variant', () => {
+    expect(mount(BaseButton, { props: { labelKey: 'next', variant: 'success' } }).classes()).toContain('bg-ok')
+  })
 })

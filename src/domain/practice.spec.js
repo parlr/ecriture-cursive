@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { createPractice, currentCharacter, jumpTo, nextCharacter, retry, skip, submitScore } from './practice.js'
+import { addStroke, createPractice, currentCharacter, jumpTo, nextCharacter, retry, skip, submitScore } from './practice.js'
 
 describe('practice', () => {
   const start = () => createPractice(['a', 'b'])
@@ -10,9 +10,9 @@ describe('practice', () => {
     expect(p).toMatchObject({ index: 0, attempt: 1, status: 'tracing', score: null })
   })
 
-  it('keeps tracing below the default 95 % threshold', () => {
+  it('fails a check below the default 95 % threshold', () => {
     const { practice, result } = submitScore(start(), 0.94)
-    expect(practice.status).toBe('tracing')
+    expect(practice.status).toBe('failed')
     expect(practice.score).toBe(0.94)
     expect(result).toBeNull()
   })
@@ -25,7 +25,7 @@ describe('practice', () => {
 
   it('succeeds at the threshold it is given', () => {
     expect(submitScore(start(), 0.8, 0.8).practice.status).toBe('success')
-    expect(submitScore(start(), 0.79, 0.8).practice.status).toBe('tracing')
+    expect(submitScore(start(), 0.79, 0.8).practice.status).toBe('failed')
   })
 
   it('reports a later success after a retry', () => {
@@ -68,5 +68,22 @@ describe('jumpTo', () => {
     const p = createPractice(['a', 'b'])
     expect(jumpTo(p, 5)).toBe(p)
     expect(jumpTo(p, -1)).toBe(p)
+  })
+})
+
+describe('after a failed check', () => {
+  const failed = () => submitScore(createPractice(['a']), 0.5).practice
+
+  it('a new stroke allows another check, in the same attempt', () => {
+    expect(addStroke(failed())).toMatchObject({ status: 'tracing', attempt: 1, score: null })
+  })
+
+  it('clearing starts a new attempt', () => {
+    expect(retry(failed())).toMatchObject({ status: 'tracing', attempt: 2, score: null })
+  })
+
+  it('a stroke changes nothing once the character succeeded', () => {
+    const done = submitScore(createPractice(['a']), 0.99).practice
+    expect(addStroke(done)).toBe(done)
   })
 })

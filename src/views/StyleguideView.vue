@@ -18,6 +18,7 @@ import CharacterPicker from '@/components/molecules/CharacterPicker.vue'
 import FontPicker from '@/components/molecules/FontPicker.vue'
 import LeaderboardRow from '@/components/molecules/LeaderboardRow.vue'
 import NameForm from '@/components/molecules/NameForm.vue'
+import PracticeActions from '@/components/molecules/PracticeActions.vue'
 import UserRow from '@/components/molecules/UserRow.vue'
 import LeaderboardBoard from '@/components/organisms/LeaderboardBoard.vue'
 import PracticeSession from '@/components/organisms/PracticeSession.vue'
@@ -47,6 +48,7 @@ const lastScore = ref(null)
 const threshold = ref(95)
 const locale = ref('fr')
 const celebration = ref(0)
+const demoSucceeded = ref(false)
 const demoCharacters = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789']
 const pickedIndex = ref(4)
 const dialogOpen = ref(false)
@@ -208,6 +210,15 @@ const screens = [
         <h3 class="font-semibold">NameForm</h3>
         <p class="text-sm text-muted">First-name field with a submit button.</p>
         <NameForm submit-key="welcome-dialog-start" />
+      </article>
+      <article class="grid gap-2">
+        <h3 class="font-semibold">PracticeActions</h3>
+        <p class="text-sm text-muted">Clear and skip (15 % each) around the check button; on success, next grows over skip.</p>
+        <div class="grid max-w-sm gap-2 rounded-xl bg-white">
+          <PracticeActions :can-check="false" :succeeded="false" />
+          <PracticeActions :can-check="true" :succeeded="false" />
+          <PracticeActions :can-check="true" :succeeded="demoSucceeded" @next="demoSucceeded = false" @check="demoSucceeded = true" />
+        </div>
       </article>
       <article class="grid gap-2">
         <h3 class="font-semibold">UserRow</h3>

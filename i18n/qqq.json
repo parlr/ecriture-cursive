@@ -67,5 +67,8 @@
   "character-dialog-pages": "Accessible name of the page navigation in CharacterDialog.",
   "changelog-view-entry-0-2-0": "Changelog entry of version 0.2.0, for parents and children.",
   "changelog-view-entry-0-1-0": "Changelog entry of version 0.1.0, for parents and children.",
-  "changelog-view-entry-0-3-0": "Changelog entry of version 0.3.0, for parents and children."
+  "changelog-view-entry-0-3-0": "Changelog entry of version 0.3.0, for parents and children.",
+  "practice-session-check": "Main button under the tracing area: grades the drawing.",
+  "practice-session-try-again": "Shown with the score when a check is under the success threshold.",
+  "changelog-view-entry-0-4-0": "Changelog entry of version 0.4.0, for parents and children."
 }
