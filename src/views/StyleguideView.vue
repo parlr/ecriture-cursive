@@ -180,9 +180,12 @@ const screens = [
       </article>
       <article class="grid gap-2">
         <h3 class="font-semibold">UserAvatar</h3>
-        <p class="text-sm text-muted">Initial of a first name, in four tones.</p>
+        <p class="text-sm text-muted">Initial of a first name, in five tones and two sizes.</p>
         <div class="flex gap-2 rounded-xl bg-primary p-2">
           <UserAvatar name="Ulysse" /><UserAvatar name="élise" tone="light" /><UserAvatar name="Noé" tone="glass" /><UserAvatar name="" tone="accent" />
+        </div>
+        <div class="flex items-center gap-2 text-sm text-muted">
+          <UserAvatar name="Ulysse" tone="muted" size="sm" /> Small and discreet, for hints.
         </div>
       </article>
     </section>

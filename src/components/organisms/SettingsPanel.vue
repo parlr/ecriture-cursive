@@ -35,8 +35,8 @@ const ORDERS = [
 
 <template>
   <div class="grid grid-cols-1 gap-4">
-    <p v-if="current" class="flex items-center gap-3 rounded-2xl border-2 border-accent bg-white p-3 text-sm">
-      <UserAvatar :name="current.name" tone="accent" />
+    <p v-if="current" class="flex items-center gap-2 px-1 text-sm text-muted">
+      <UserAvatar :name="current.name" tone="muted" size="sm" />
       <span data-test="scope">{{ $i18n('settings-panel-scope', current.name) }}</span>
     </p>
     <section class="rounded-2xl bg-soft p-4">
@@ -65,7 +65,7 @@ const ORDERS = [
         @use-url="settings.useFontUrl"
         @use-file="settings.useFontFile"
       />
-      <FontPreview data-test="font-preview" :url="previewUrl" class="mt-2" />
+      <FontPreview data-test="font-preview" :url="previewUrl" />
     </section>
     <section class="rounded-2xl bg-soft p-4">
       <h2 class="mb-2 font-extrabold">{{ $i18n('settings-panel-color') }}</h2>

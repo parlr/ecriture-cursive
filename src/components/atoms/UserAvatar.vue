@@ -6,11 +6,14 @@ const TONES = {
   light: 'bg-white text-primary',
   glass: 'bg-white/20 text-white',
   accent: 'bg-accent text-white',
+  muted: 'bg-line text-primary',
 }
+const SIZES = { sm: 'size-6 text-xs', md: 'size-8' }
 
 const props = defineProps({
   name: { type: String, required: true },
   tone: { type: String, default: 'solid' },
+  size: { type: String, default: 'md' },
 })
 const initial = computed(() => [...props.name.trim()][0]?.toLocaleUpperCase('fr') ?? '?')
 </script>
@@ -18,8 +21,8 @@ const initial = computed(() => [...props.name.trim()][0]?.toLocaleUpperCase('fr'
 <template>
   <span
     aria-hidden="true"
-    class="grid size-8 shrink-0 place-items-center rounded-full font-extrabold"
-    :class="TONES[tone]"
+    class="grid shrink-0 place-items-center rounded-full font-extrabold"
+    :class="[TONES[tone], SIZES[size]]"
   >
     {{ initial }}
   </span>
