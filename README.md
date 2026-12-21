@@ -28,7 +28,7 @@ npm run dev     # serveur local
 
 ## Intégration continue
 
-`.github/workflows/ci.yml` lance les tests à chaque push et pull request.
+`.github/workflows/ci.yml` lance les tests à chaque pull request et à chaque push sur `main`.
 Sur `main`, si les tests passent, le site est construit et déployé sur GitHub Pages.
 Les maquettes sont servies sous `/docs/mockups/`.
 
