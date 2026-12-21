@@ -28,4 +28,10 @@ describe('FontPicker', () => {
     expect(name).toBe('b.ttf')
     expect(url).toMatch(/^data:font\/ttf;base64,/)
   })
+
+  it('shows the new font address when the font changes, such as another child', async () => {
+    const wrapper = mount(FontPicker, { props: { font: { source: 'url', url: 'https://a.org/a.woff2' } } })
+    await wrapper.setProps({ font: { source: 'url', url: 'https://b.org/b.woff2' } })
+    expect(wrapper.find('input[type=url]').element.value).toBe('https://b.org/b.woff2')
+  })
 })

@@ -8,9 +8,13 @@ const emit = defineEmits(['use-default', 'use-url', 'use-file'])
 
 const source = ref(props.font.source)
 const url = ref(props.font.source === 'url' ? props.font.url : '')
+// The font changes from outside too, such as when another child is chosen.
 watch(
-  () => props.font.source,
-  (s) => (source.value = s),
+  () => props.font,
+  (font) => {
+    source.value = font.source
+    url.value = font.source === 'url' ? font.url : ''
+  },
 )
 
 function changeSource() {

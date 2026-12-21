@@ -9,12 +9,16 @@ const family = ref('cursive')
 
 watch(
   () => props.url,
-  async (url) => {
+  async (url, _, onCleanup) => {
+    let stale = false
+    onCleanup(() => (stale = true))
+    let loaded = 'cursive'
     try {
-      family.value = await loadFontFace(url)
+      loaded = await loadFontFace(url)
     } catch {
-      family.value = 'cursive'
+      // Keep the fallback family.
     }
+    if (!stale) family.value = loaded
   },
   { immediate: true },
 )

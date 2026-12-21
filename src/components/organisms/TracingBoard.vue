@@ -165,6 +165,13 @@ onMounted(() => {
 })
 onBeforeUnmount(() => observer?.disconnect())
 watch(() => [props.fonts.display, props.fonts.mask], loadFonts)
+watch(
+  () => props.ink,
+  (ink) => {
+    const pen = drawCanvas.value?.getContext('2d')
+    if (pen) pen.strokeStyle = ink
+  },
+)
 </script>
 
 <template>

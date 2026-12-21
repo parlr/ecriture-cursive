@@ -49,4 +49,21 @@ describe('App theme', () => {
     await wrapper.vm.$nextTick()
     expect(document.documentElement.style.getPropertyValue('--color-primary')).toBe('#be185d')
   })
+
+  it('keeps a styleguide demo color inside its own screen', async () => {
+    document.documentElement.style.setProperty('--color-primary', '#3b2fc9')
+    const { pinia } = setupApp()
+    const { STORAGE, createMemoryStorage } = await import('../src/stores/storage.js')
+    const router = createAppRouter('memory')
+    router.push('/')
+    await router.isReady()
+    const { useSettingsStore } = await import('../src/stores/settings.js')
+    const wrapper = mount(App, {
+      global: { plugins: [pinia, router], provide: { setLocale: () => {}, [STORAGE]: createMemoryStorage() } },
+    })
+    useSettingsStore().setColor('#be185d')
+    await flushPromises()
+    expect(document.documentElement.style.getPropertyValue('--color-primary')).toBe('#3b2fc9')
+    expect(wrapper.attributes('style')).toContain('--color-primary: #be185d')
+  })
 })
