@@ -67,5 +67,8 @@
   "character-dialog-pages": "Character pages",
   "changelog-view-entry-0-2-0": "A “Write A” prompt guides the child, each success at 95 % (adjustable) throws confetti, and a flag picks the language.",
   "changelog-view-entry-0-1-0": "Trace letters and digits over the Marelle LIGNES model: at 80 % likeness, the next one comes.",
-  "changelog-view-entry-0-3-0": "Tap the letter of the prompt to pick the character to trace from the list."
+  "changelog-view-entry-0-3-0": "Tap the letter of the prompt to pick the character to trace from the list.",
+  "practice-session-check": "Check",
+  "practice-session-try-again": "Clear and try again",
+  "changelog-view-entry-0-4-0": "Trace the whole letter, then tap “Check”; the character list shows 26 characters a page."
 }

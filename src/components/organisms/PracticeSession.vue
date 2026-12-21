@@ -1,14 +1,15 @@
 <script setup>
 import { computed, ref, watch } from 'vue'
-import BaseButton from '@/components/atoms/BaseButton.vue'
 import CelebrationBurst from '@/components/atoms/CelebrationBurst.vue'
 import PracticePrompt from '@/components/atoms/PracticePrompt.vue'
 import ProgressBar from '@/components/atoms/ProgressBar.vue'
 import ResultBadge from '@/components/atoms/ResultBadge.vue'
 import CharacterDialog from '@/components/molecules/CharacterDialog.vue'
+import PracticeActions from '@/components/molecules/PracticeActions.vue'
 import { orderCharacters, promptLetter } from '@/domain/characters.js'
 import { modelFontUrls } from '@/domain/fonts.js'
 import {
+  addStroke,
   createPractice,
   currentCharacter,
   jumpTo,
@@ -30,11 +31,17 @@ const practice = ref(newPractice())
 const turn = ref(0)
 const board = ref(null)
 const picking = ref(false)
+const hasInk = ref(false)
 
 const character = computed(() => currentCharacter(practice.value))
 const fonts = computed(() => modelFontUrls(settings.font, import.meta.env.BASE_URL))
 const succeeded = computed(() => practice.value.status === 'success')
 const firstTrySuccess = computed(() => succeeded.value && practice.value.attempt === 1)
+const failed = computed(() => practice.value.status === 'failed')
+const canCheck = computed(() => hasInk.value && practice.value.status === 'tracing')
+
+// A new character starts on a blank board.
+watch(turn, () => (hasInk.value = false))
 
 watch(
   () => [settings.characters, settings.order],
@@ -56,7 +63,15 @@ function onScore(score) {
   if (result) users.recordResult(result)
 }
 
-const onCleared = () => (practice.value = retry(practice.value))
+function onStroke() {
+  hasInk.value = true
+  practice.value = addStroke(practice.value)
+}
+
+function onCleared() {
+  hasInk.value = false
+  practice.value = retry(practice.value)
+}
 const next = () => moveOn(nextCharacter(practice.value))
 
 function pick(index) {
@@ -96,6 +111,7 @@ function skip() {
         :character="character"
         :fonts="fonts"
         @score="onScore"
+        @stroke="onStroke"
         @cleared="onCleared"
       />
       <CelebrationBurst v-if="succeeded" />
@@ -107,11 +123,22 @@ function skip() {
         <span>{{ $i18n(firstTrySuccess ? 'practice-session-success-first-try' : 'practice-session-success') }}</span>
         <ResultBadge :score="practice.score" />
       </div>
+      <div
+        v-if="failed"
+        role="status"
+        class="absolute inset-x-6 bottom-3 flex items-center justify-between gap-3 rounded-2xl border-2 border-accent bg-white px-4 py-3 font-extrabold text-ink"
+      >
+        <span>{{ $i18n('practice-session-try-again') }}</span>
+        <ResultBadge :score="practice.score" tone="retry" />
+      </div>
     </div>
-    <div class="flex gap-2 p-3">
-      <BaseButton variant="secondary" label-key="practice-session-clear" class="flex-1" @click="board?.clear()" />
-      <BaseButton v-if="succeeded" data-test="next" label-key="practice-session-next" class="flex-1" @click="next" />
-      <BaseButton v-else data-test="skip" variant="secondary" label-key="practice-session-skip" class="flex-1" @click="skip" />
-    </div>
+    <PracticeActions
+      :can-check="canCheck"
+      :succeeded="succeeded"
+      @clear="board?.clear()"
+      @check="board?.check()"
+      @skip="skip"
+      @next="next"
+    />
   </section>
 </template>

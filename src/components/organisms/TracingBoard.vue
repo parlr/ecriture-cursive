@@ -9,7 +9,7 @@ const props = defineProps({
   character: { type: String, required: true },
   fonts: { type: Object, required: true },
 })
-const emit = defineEmits(['score', 'cleared'])
+const emit = defineEmits(['score', 'cleared', 'stroke'])
 
 const GRADING_SCALE = 0.25
 const GHOST = '#c9c7d6'
@@ -141,6 +141,10 @@ function move(event) {
 function end() {
   if (!drawing) return
   drawing = false
+  if (hasInk) emit('stroke')
+}
+
+function check() {
   if (hasInk) grade()
 }
 
@@ -150,7 +154,7 @@ function clear() {
   emit('cleared')
 }
 
-defineExpose({ clear })
+defineExpose({ clear, check })
 
 onMounted(() => {
   loadFonts()

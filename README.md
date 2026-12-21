@@ -49,7 +49,7 @@ Le comparatif des polices est servi sous `/docs/fonts/`. Le styleguide est servi
 Le modèle et le tracé sont réduits en masques de pixels.
 Le rappel mesure la part du modèle couverte par le tracé ; la précision, la part du tracé posée sur le modèle.
 Les deux tolèrent un petit décalage. Le score est leur moyenne harmonique ; 95 % valide le caractère par défaut (réglable de 80 % à 99 %).
-Le score est calculé à chaque lever de doigt. « Effacer » compte un nouvel essai.
+Le score est calculé quand l'enfant touche « Vérifier ». Sous le seuil, « Vérifier » est grisé jusqu'au trait suivant. « Effacer » compte un nouvel essai.
 
 ## Choix techniques
 

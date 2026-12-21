@@ -6,7 +6,7 @@ import { pageCount, pageItems, pageOf } from '@/domain/pagination.js'
 const props = defineProps({
   characters: { type: Array, required: true },
   currentIndex: { type: Number, required: true },
-  pageSize: { type: Number, default: 20 },
+  pageSize: { type: Number, default: 26 },
 })
 const emit = defineEmits(['pick', 'close'])
 
@@ -31,13 +31,13 @@ onBeforeUnmount(() => window.removeEventListener('keydown', closeOnEscape))
         <h2 id="character-dialog-title" class="text-2xl font-extrabold">{{ $i18n('character-dialog-title') }}</h2>
         <IconButton data-test="close" icon="close" label-key="character-dialog-close" class="bg-soft text-primary" @click="emit('close')" />
       </div>
-      <ul class="grid grid-cols-4 gap-2 sm:grid-cols-5">
+      <ul class="grid grid-cols-6 gap-1.5">
         <li v-for="{ item, index } in shown" :key="index">
           <button
             type="button"
             data-test="character"
             :aria-current="String(index === currentIndex)"
-            class="grid min-h-14 w-full cursor-pointer place-items-center rounded-xl border-2 text-2xl font-extrabold focus-visible:outline-3 focus-visible:outline-accent"
+            class="grid aspect-square min-h-11 w-full cursor-pointer place-items-center rounded-xl border-2 text-xl font-extrabold focus-visible:outline-3 focus-visible:outline-accent"
             :class="index === currentIndex ? 'border-primary bg-primary text-white' : 'border-line bg-soft text-ink'"
             @click="emit('pick', index)"
           >
