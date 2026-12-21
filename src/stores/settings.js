@@ -9,7 +9,7 @@ import {
 import { isThemeColor } from '../domain/colors.js'
 import { resolveLocale } from '../domain/locales.js'
 import { clampThreshold } from '../domain/threshold.js'
-import { migrate, settingsFor, updateFor } from '../domain/userSettings.js'
+import { readSettings, settingsFor, updateFor } from '../domain/userSettings.js'
 import { useStorage } from './storage.js'
 import { useUsersStore } from './users.js'
 
@@ -19,7 +19,7 @@ const KEY = 'settings'
 export const useSettingsStore = defineStore('settings', () => {
   const { load, save } = useStorage()
   const users = useUsersStore()
-  const state = ref(migrate(load(KEY, {})))
+  const state = ref(readSettings(load(KEY, {})))
   watch(state, () => save(KEY, state.value), { deep: true, flush: 'sync' })
 
   const current = computed(() => settingsFor(state.value, users.currentId))

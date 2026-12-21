@@ -11,19 +11,11 @@ export const DEFAULT_SETTINGS = {
   color: DEFAULT_COLOR,
 }
 
-const pickSettings = (raw) =>
-  Object.fromEntries(Object.keys(DEFAULT_SETTINGS).filter((k) => k in raw).map((k) => [k, raw[k]]))
-
-/**
- * Reads saved settings. Version 0.4 and earlier kept one set for the device:
- * it becomes the defaults, so every existing child keeps it.
- */
-export function migrate(raw = {}) {
-  return {
-    defaults: { ...DEFAULT_SETTINGS, ...pickSettings(raw), ...raw.defaults },
-    byUser: { ...raw.byUser },
-  }
-}
+/** Reads saved settings: the defaults, then each child's changes to them. */
+export const readSettings = (raw = {}) => ({
+  defaults: { ...DEFAULT_SETTINGS, ...raw.defaults },
+  byUser: { ...raw.byUser },
+})
 
 export const settingsFor = (state, userId) => ({ ...state.defaults, ...state.byUser[userId] })
 
