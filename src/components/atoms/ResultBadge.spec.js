@@ -9,6 +9,6 @@ describe('ResultBadge', () => {
 
   it('has a success tone and a try-again tone', () => {
     expect(mount(ResultBadge, { props: { score: 0.97 } }).find('.bg-ok').exists()).toBe(true)
-    expect(mount(ResultBadge, { props: { score: 0.5, tone: 'retry' } }).find('.bg-white').exists()).toBe(true)
+    expect(mount(ResultBadge, { props: { score: 0.5, tone: 'retry' } }).find('.bg-accent').exists()).toBe(true)
   })
 })
