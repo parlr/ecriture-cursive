@@ -83,5 +83,7 @@
   "delete-user-dialog-label": "First name to confirm",
   "delete-user-dialog-cancel": "Cancel",
   "delete-user-dialog-confirm": "Delete",
-  "changelog-view-entry-0-6-0": "The “+” in the top bar adds a child. In the list, the gear opens their settings, and a swipe left lets you delete them."
+  "changelog-view-entry-0-6-0": "The “+” in the top bar adds a child. In the list, the gear opens their settings, where you can change their name. A swipe left lets you delete them.",
+  "settings-panel-name": "First name",
+  "settings-panel-name-save": "Save"
 }

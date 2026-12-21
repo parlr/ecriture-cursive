@@ -83,5 +83,7 @@
   "delete-user-dialog-label": "Prénom à confirmer",
   "delete-user-dialog-cancel": "Annuler",
   "delete-user-dialog-confirm": "Supprimer",
-  "changelog-view-entry-0-6-0": "Le « + » de la barre ajoute un enfant. Dans la liste, l’engrenage ouvre ses réglages, et un glissement vers la gauche permet de le supprimer."
+  "changelog-view-entry-0-6-0": "Le « + » de la barre ajoute un enfant. Dans la liste, l’engrenage ouvre ses réglages, où l’on change son prénom. Un glissement vers la gauche permet de le supprimer.",
+  "settings-panel-name": "Prénom",
+  "settings-panel-name-save": "Valider"
 }

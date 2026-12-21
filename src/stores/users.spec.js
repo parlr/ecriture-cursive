@@ -77,4 +77,11 @@ describe('users store', () => {
     store.removeUser(store.users[1].id)
     expect(store.current.name).toBe('Ulysse')
   })
+
+  it('renames the current user', () => {
+    const store = useUsersStore()
+    store.addUser('Ulyse')
+    store.renameCurrent(' Ulysse ')
+    expect(store.current.name).toBe('Ulysse')
+  })
 })

@@ -83,5 +83,7 @@
   "delete-user-dialog-label": "Label and placeholder of the confirmation field.",
   "delete-user-dialog-cancel": "Button that closes the confirmation without deleting.",
   "delete-user-dialog-confirm": "Button that deletes the child, enabled once the name is typed.",
-  "changelog-view-entry-0-6-0": "Changelog entry for version 0.6.0: add button, settings gear and swipe to delete."
+  "changelog-view-entry-0-6-0": "Changelog entry for version 0.6.0: add button, settings gear and swipe to delete.",
+  "settings-panel-name": "Title of the section that renames the current child in SettingsPanel.",
+  "settings-panel-name-save": "Button that saves the new first name."
 }

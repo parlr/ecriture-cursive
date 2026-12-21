@@ -58,4 +58,13 @@ describe('SettingsPanel', () => {
   it('previews the model font', () => {
     expect(mountPanel().find('[data-test=font-preview]').exists()).toBe(true)
   })
+
+  it('renames the current child', async () => {
+    const wrapper = mountPanel()
+    const form = wrapper.find('[data-test=rename]')
+    expect(form.find('input').element.value).toBe('Ulysse')
+    await form.find('input').setValue('Ulysse B.')
+    await form.trigger('submit')
+    expect(useUsersStore().current.name).toBe('Ulysse B.')
+  })
 })

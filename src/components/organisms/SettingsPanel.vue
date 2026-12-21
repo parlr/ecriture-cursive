@@ -10,6 +10,7 @@ import UserAvatar from '@/components/atoms/UserAvatar.vue'
 import SegmentedControl from '@/components/atoms/SegmentedControl.vue'
 import CharacterPicker from '@/components/molecules/CharacterPicker.vue'
 import FontPicker from '@/components/molecules/FontPicker.vue'
+import NameForm from '@/components/molecules/NameForm.vue'
 import { THEME_COLORS } from '@/domain/colors.js'
 import { modelFontUrls } from '@/domain/fonts.js'
 import { LOCALES } from '@/domain/locales.js'
@@ -39,6 +40,16 @@ const ORDERS = [
       <UserAvatar :name="current.name" tone="muted" size="sm" />
       <span data-test="scope">{{ $i18n('settings-panel-scope', current.name) }}</span>
     </p>
+    <section v-if="current" class="rounded-2xl bg-soft p-4">
+      <h2 class="mb-2 font-extrabold">{{ $i18n('settings-panel-name') }}</h2>
+      <NameForm
+        :key="current.id"
+        data-test="rename"
+        submit-key="settings-panel-name-save"
+        :initial-name="current.name"
+        @submit="users.renameCurrent"
+      />
+    </section>
     <section class="rounded-2xl bg-soft p-4">
       <h2 class="mb-2 font-extrabold">{{ $i18n('settings-panel-order') }}</h2>
       <SegmentedControl v-model="order" :options="ORDERS" />

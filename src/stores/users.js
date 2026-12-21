@@ -20,6 +20,11 @@ export const useUsersStore = defineStore('users', () => {
     state.currentId = user.id
   }
 
+  function renameCurrent(name) {
+    const trimmed = name.trim()
+    if (current.value && trimmed) current.value.name = trimmed
+  }
+
   function removeUser(id) {
     state.users = state.users.filter((u) => u.id !== id)
     if (state.currentId === id) state.currentId = state.users[0]?.id ?? null
@@ -47,6 +52,7 @@ export const useUsersStore = defineStore('users', () => {
     hasUser,
     addUser,
     removeUser,
+    renameCurrent,
     select,
     recordResult,
     resetScore,
