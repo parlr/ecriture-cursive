@@ -1,5 +1,5 @@
 import { flushPromises, mount } from '@vue/test-utils'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { useSettingsStore } from '@/stores/settings.js'
 import { useUsersStore } from '@/stores/users.js'
 import { setupApp } from './testing.js'
@@ -129,5 +129,42 @@ describe('PracticeSession', () => {
     board().vm.$emit('score', 0.97)
     await flushPromises()
     expect(wrapper.findComponent({ name: 'CelebrationBurst' }).exists()).toBe(true)
+  })
+
+  describe('success message', () => {
+    afterEach(() => vi.useRealTimers())
+
+    it('goes away after 5 seconds, leaving the next button', async () => {
+      vi.useFakeTimers()
+      const { wrapper, board } = mountSession()
+      board().vm.$emit('score', 0.97)
+      await flushPromises()
+      vi.advanceTimersByTime(4900)
+      await flushPromises()
+      expect(wrapper.find('[data-test=success-toast]').exists()).toBe(true)
+      vi.advanceTimersByTime(200)
+      await flushPromises()
+      expect(wrapper.find('[data-test=success-toast]').exists()).toBe(false)
+      expect(wrapper.find('[data-test=next]').exists()).toBe(true)
+    })
+
+    it('goes away when touched', async () => {
+      const { wrapper, board } = mountSession()
+      board().vm.$emit('score', 0.97)
+      await flushPromises()
+      await wrapper.find('[data-test=success-toast]').trigger('click')
+      expect(wrapper.find('[data-test=success-toast]').exists()).toBe(false)
+    })
+
+    it('comes back on the next success', async () => {
+      const { wrapper, board } = mountSession()
+      board().vm.$emit('score', 0.97)
+      await flushPromises()
+      await wrapper.find('[data-test=success-toast]').trigger('click')
+      await wrapper.find('[data-test=next]').trigger('click')
+      board().vm.$emit('score', 0.97)
+      await flushPromises()
+      expect(wrapper.find('[data-test=success-toast]').exists()).toBe(true)
+    })
   })
 })
