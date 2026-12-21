@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { PASS_THRESHOLD, compareMasks } from './similarity.js'
+import { compareMasks } from './similarity.js'
+import { MIN_THRESHOLD, toRatio } from './threshold.js'
 
 const W = 40
 const H = 40
@@ -12,12 +13,9 @@ function mask(paint) {
 
 const verticalBar = (x0, x1) => mask((x) => x >= x0 && x < x1)
 const options = { width: W, height: H, tolerance: 2 }
+const LOWEST_PASS = toRatio(MIN_THRESHOLD)
 
 describe('compareMasks', () => {
-  it('passes at 80 %', () => {
-    expect(PASS_THRESHOLD).toBe(0.8)
-  })
-
   it('gives 1 when the drawing matches the model', () => {
     expect(compareMasks(verticalBar(10, 14), verticalBar(10, 14), options)).toBe(1)
   })
@@ -34,14 +32,14 @@ describe('compareMasks', () => {
     expect(compareMasks(verticalBar(5, 9), new Uint8Array(W * H), options)).toBe(0)
   })
 
-  it('stays under the threshold when only half the model is traced', () => {
+  it('stays under the lowest threshold when only half the model is traced', () => {
     const model = verticalBar(10, 14)
     const half = mask((x, y) => x >= 10 && x < 14 && y < H / 2)
-    expect(compareMasks(model, half, options)).toBeLessThan(PASS_THRESHOLD)
+    expect(compareMasks(model, half, options)).toBeLessThan(LOWEST_PASS)
   })
 
-  it('stays under the threshold when the child scribbles everywhere', () => {
+  it('stays under the lowest threshold when the child scribbles everywhere', () => {
     const everywhere = mask(() => true)
-    expect(compareMasks(verticalBar(10, 14), everywhere, options)).toBeLessThan(PASS_THRESHOLD)
+    expect(compareMasks(verticalBar(10, 14), everywhere, options)).toBeLessThan(LOWEST_PASS)
   })
 })

@@ -1,9 +1,12 @@
 <script setup>
 import { storeToRefs } from 'pinia'
-import { onBeforeUnmount, onMounted } from 'vue'
+import { computed, onBeforeUnmount, onMounted } from 'vue'
+import LocaleSelect from '@/components/atoms/LocaleSelect.vue'
 import IconButton from '@/components/atoms/IconButton.vue'
 import NameForm from '@/components/molecules/NameForm.vue'
 import UserRow from '@/components/molecules/UserRow.vue'
+import { LOCALES } from '@/domain/locales.js'
+import { useSettingsStore } from '@/stores/settings.js'
 import { useUsersStore } from '@/stores/users.js'
 
 const emit = defineEmits(['close'])
@@ -23,6 +26,8 @@ function add(name) {
   store.addUser(name)
   emit('close')
 }
+const settings = useSettingsStore()
+const locale = computed({ get: () => settings.activeLocale, set: settings.setLocale })
 </script>
 
 <template>
@@ -43,6 +48,10 @@ function add(name) {
         />
       </ul>
       <NameForm data-test="add-user" submit-key="user-dialog-add" clear-on-submit @submit="add" />
+      <div class="flex items-center gap-2">
+        <span class="flex-1 text-sm text-muted">{{ $i18n('locale-select-label') }}</span>
+        <LocaleSelect v-model="locale" :locales="LOCALES" />
+      </div>
       <p class="text-sm text-muted">{{ $i18n('user-dialog-hint') }}</p>
     </div>
   </div>

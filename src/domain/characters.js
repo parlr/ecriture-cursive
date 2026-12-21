@@ -32,3 +32,6 @@ export function orderCharacters(characters, order, random = Math.random) {
   }
   return result
 }
+
+/** The character as the prompt names it: uppercase letters are easier for children to recognise. */
+export const promptLetter = (character) => character.toLocaleUpperCase('fr')

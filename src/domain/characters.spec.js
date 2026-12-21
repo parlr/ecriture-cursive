@@ -7,6 +7,7 @@ import {
   parseCharacters,
   toggleGroup,
 } from './characters.js'
+import { promptLetter } from './characters.js'
 
 describe('DEFAULT_CHARACTERS', () => {
   it('holds uppercase, lowercase and digits', () => {
@@ -60,5 +61,17 @@ describe('orderCharacters', () => {
     const input = ['a', 'b', 'c']
     orderCharacters(input, 'random', () => 0)
     expect(input).toEqual(['a', 'b', 'c'])
+  })
+})
+
+describe('promptLetter', () => {
+  it('names a letter in uppercase, easier to recognise', () => {
+    expect(promptLetter('a')).toBe('A')
+    expect(promptLetter('é')).toBe('É')
+  })
+
+  it('keeps digits and uppercase letters as they are', () => {
+    expect(promptLetter('7')).toBe('7')
+    expect(promptLetter('B')).toBe('B')
   })
 })

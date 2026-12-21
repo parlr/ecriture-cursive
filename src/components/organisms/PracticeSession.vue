@@ -1,9 +1,10 @@
 <script setup>
 import { computed, ref, watch } from 'vue'
 import BaseButton from '@/components/atoms/BaseButton.vue'
+import CelebrationBurst from '@/components/atoms/CelebrationBurst.vue'
 import ProgressBar from '@/components/atoms/ProgressBar.vue'
 import ResultBadge from '@/components/atoms/ResultBadge.vue'
-import { orderCharacters } from '@/domain/characters.js'
+import { orderCharacters, promptLetter } from '@/domain/characters.js'
 import { modelFontUrls } from '@/domain/fonts.js'
 import {
   createPractice,
@@ -13,6 +14,7 @@ import {
   skip as skipCharacter,
   submitScore,
 } from '@/domain/practice.js'
+import { toRatio } from '@/domain/threshold.js'
 import { useSettingsStore } from '@/stores/settings.js'
 import { useUsersStore } from '@/stores/users.js'
 import TracingBoard from './TracingBoard.vue'
@@ -45,7 +47,7 @@ function moveOn(next) {
 }
 
 function onScore(score) {
-  const { practice: updated, result } = submitScore(practice.value, score)
+  const { practice: updated, result } = submitScore(practice.value, score, toRatio(settings.threshold))
   practice.value = updated
   if (result) users.recordResult(result)
 }
@@ -69,10 +71,9 @@ function skip() {
       :value="(practice.index + 1) / practice.queue.length"
       label-key="practice-session-progress"
     />
-    <div class="flex justify-between px-4 py-2 text-sm text-muted">
-      <span>{{ $i18n('practice-session-position', practice.index + 1, practice.queue.length) }}</span>
-      <span>{{ $i18n('practice-session-attempt', practice.attempt) }}</span>
-    </div>
+    <h2 class="px-4 pt-3 pb-2 text-center text-2xl font-extrabold">
+      {{ $i18n('practice-session-prompt', promptLetter(character)) }}
+    </h2>
     <div class="relative flex min-h-0 flex-1 flex-col px-3">
       <TracingBoard
         :key="turn"
@@ -82,10 +83,11 @@ function skip() {
         @score="onScore"
         @cleared="onCleared"
       />
+      <CelebrationBurst v-if="succeeded" />
       <div
         v-if="succeeded"
         role="status"
-        class="absolute inset-x-6 bottom-3 flex items-center justify-between gap-3 rounded-2xl bg-ok px-4 py-3 font-extrabold text-white"
+        class="absolute inset-x-6 bottom-3 flex animate-wobble items-center justify-between gap-3 rounded-2xl bg-ok px-4 py-3 font-extrabold text-white motion-reduce:animate-none"
       >
         <span>{{ $i18n(firstTrySuccess ? 'practice-session-success-first-try' : 'practice-session-success') }}</span>
         <ResultBadge :score="practice.score" />

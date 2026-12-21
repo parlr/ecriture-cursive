@@ -20,8 +20,6 @@
   "user-row-rename": "Label of the pencil button on the current user's row.",
   "user-row-save": "Button that saves a new first name.",
   "practice-session-progress": "Accessible label of the progress bar.",
-  "practice-session-position": "Position in the series. $1: current position. $2: series length.",
-  "practice-session-attempt": "Attempt number for the current character. $1: attempt number.",
   "practice-session-clear": "Button that clears the drawing and starts a new attempt.",
   "practice-session-skip": "Button that skips the current character.",
   "practice-session-next": "Button that moves to the next character after a success.",
@@ -55,5 +53,9 @@
   "leaderboard-empty": "Shown when there is no user.",
   "leaderboard-rule": "Explains the ranking rule.",
   "leaderboard-row-rate": "Accessible label of a user's success bar.",
-  "changelog-view-title": "Title of the changelog page."
+  "changelog-view-title": "Title of the changelog page.",
+  "practice-session-prompt": "Instruction above the tracing area in PracticeSession. $1: the character to write, shown in uppercase so children recognise it.",
+  "settings-panel-threshold": "Title of the success threshold section in SettingsPanel, also the slider label.",
+  "settings-panel-threshold-hint": "Help under the success threshold slider. $1: lowest percent. $2: highest percent.",
+  "locale-select-label": "Label of the language picker (LocaleSelect) in the welcome and user dialogs."
 }

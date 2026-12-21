@@ -1,5 +1,6 @@
 import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
+import { useSettingsStore } from '@/stores/settings.js'
 import { useUsersStore } from '@/stores/users.js'
 import { setupApp } from './testing.js'
 import UserDialog from './UserDialog.vue'
@@ -45,5 +46,12 @@ describe('UserDialog', () => {
     window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
     expect(wrapper.emitted('close')).toHaveLength(1)
     wrapper.unmount()
+  })
+
+  it('changes the language', async () => {
+    const { wrapper } = mountDialog()
+    // jsdom's browser language is English: choosing French is a change.
+    await wrapper.find('select').setValue('fr')
+    expect(useSettingsStore().locale).toBe('fr')
   })
 })

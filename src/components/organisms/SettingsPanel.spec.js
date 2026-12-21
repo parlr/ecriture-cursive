@@ -18,6 +18,12 @@ describe('SettingsPanel', () => {
     expect(useSettingsStore().order).toBe('random')
   })
 
+  it('sets the minimum success threshold', async () => {
+    const wrapper = mountPanel()
+    await wrapper.find('input[type=range]').setValue('88')
+    expect(useSettingsStore().threshold).toBe(88)
+  })
+
   it('removes the digits', async () => {
     const wrapper = mountPanel()
     const digits = wrapper.findAll('button').find((b) => b.text() === 'character-picker-digits')

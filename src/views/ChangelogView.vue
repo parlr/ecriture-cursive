@@ -2,6 +2,13 @@
 const entries = [
   {
     date: '2026-12-21',
+    version: '0.2.0',
+    type: 'feat',
+    scope: 'practice',
+    text: 'Une consigne « Écris un A » guide l’enfant, chaque réussite à 95 % (réglable) lance des confettis, et la langue se choisit avec un drapeau.',
+  },
+  {
+    date: '2026-12-21',
     version: '0.1.0',
     type: 'feat',
     scope: 'practice',

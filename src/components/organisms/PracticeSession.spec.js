@@ -33,15 +33,15 @@ describe('PracticeSession', () => {
 
   it('celebrates a first-try success and scores it', async () => {
     const { users, wrapper, board } = mountSession()
-    board().vm.$emit('score', 0.86)
+    board().vm.$emit('score', 0.96)
     await flushPromises()
-    expect(wrapper.find('[role=status]').text()).toContain('86 %')
+    expect(wrapper.find('[role=status]').text()).toContain('96 %')
     expect(users.current).toMatchObject({ firstTry: 1, total: 1 })
   })
 
   it('moves to the next character after a success', async () => {
     const { wrapper, board } = mountSession()
-    board().vm.$emit('score', 0.9)
+    board().vm.$emit('score', 0.96)
     await flushPromises()
     await wrapper.find('[data-test=next]').trigger('click')
     expect(board().props('character')).toBe('b')
@@ -50,7 +50,7 @@ describe('PracticeSession', () => {
   it('counts a success after clearing as not first try', async () => {
     const { users, board } = mountSession()
     board().vm.$emit('cleared')
-    board().vm.$emit('score', 0.9)
+    board().vm.$emit('score', 0.96)
     await flushPromises()
     expect(users.current).toMatchObject({ firstTry: 0, total: 1 })
   })
@@ -62,8 +62,37 @@ describe('PracticeSession', () => {
     expect(users.current.total).toBe(1)
   })
 
-  it('shows the position in the series', () => {
+  it('asks to write the character, named in uppercase', () => {
     const { wrapper } = mountSession()
-    expect(wrapper.text()).toContain('practice-session-position(1,2)')
+    expect(wrapper.find('h2').text()).toBe('practice-session-prompt(A)')
+  })
+
+  it('no longer shows the position or the attempt', () => {
+    const { wrapper } = mountSession()
+    expect(wrapper.text()).not.toContain('practice-session-position')
+    expect(wrapper.text()).not.toContain('practice-session-attempt')
+  })
+
+  it('keeps tracing under the 95 % default threshold', async () => {
+    const { wrapper, board } = mountSession()
+    board().vm.$emit('score', 0.9)
+    await flushPromises()
+    expect(wrapper.find('[role=status]').exists()).toBe(false)
+  })
+
+  it('uses the threshold from the settings', async () => {
+    const { wrapper, board } = mountSession()
+    useSettingsStore().setThreshold(85)
+    board().vm.$emit('score', 0.9)
+    await flushPromises()
+    expect(wrapper.find('[role=status]').exists()).toBe(true)
+  })
+
+  it('throws confetti on success', async () => {
+    const { wrapper, board } = mountSession()
+    expect(wrapper.findComponent({ name: 'CelebrationBurst' }).exists()).toBe(false)
+    board().vm.$emit('score', 0.97)
+    await flushPromises()
+    expect(wrapper.findComponent({ name: 'CelebrationBurst' }).exists()).toBe(true)
   })
 })

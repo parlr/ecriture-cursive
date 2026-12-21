@@ -1,5 +1,3 @@
-export const PASS_THRESHOLD = 0.8
-
 function dilate(mask, width, height, radius) {
   const out = new Uint8Array(mask.length)
   for (let y = 0; y < height; y++) {

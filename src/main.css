@@ -9,4 +9,49 @@
   --color-ink: #1d1a33;
   --color-muted: #5d587a;
   --font-sans: 'Nunito', ui-rounded, system-ui, sans-serif;
+
+  --animate-confetti: confetti 1.6s cubic-bezier(0.2, 0.7, 0.4, 1) both;
+  --animate-hop: hop 0.6s ease-in-out 3;
+  --animate-wobble: wobble 0.5s ease-in-out;
+
+  @keyframes confetti {
+    0% {
+      opacity: 1;
+      transform: translate(0, 0) rotate(0);
+    }
+    70% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translate(var(--x), var(--y)) rotate(var(--r));
+    }
+  }
+  @keyframes hop {
+    0%,
+    100% {
+      transform: translateY(0) scale(1, 1);
+    }
+    20% {
+      transform: translateY(0) scale(1.2, 0.8);
+    }
+    50% {
+      transform: translateY(-34px) rotate(-12deg) scale(0.9, 1.1);
+    }
+    80% {
+      transform: translateY(0) scale(1.1, 0.9);
+    }
+  }
+  @keyframes wobble {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    40% {
+      transform: scale(1.06) rotate(-1.5deg);
+    }
+    70% {
+      transform: scale(0.98) rotate(1deg);
+    }
+  }
 }
