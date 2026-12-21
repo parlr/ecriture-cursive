@@ -16,7 +16,7 @@
   --animate-wobble: wobble 0.5s ease-in-out;
   /* A solid edge under a button, so it looks pressable. */
   --shadow-raised: 0 4px 0 var(--color-primary);
-  --shadow-raised-dark: 0 3px 0 rgb(0 0 0 / 0.3);
+  --shadow-raised-accent: 0 4px 0 #b4400f, 0 6px 12px rgb(0 0 0 / 0.35);
   --animate-grow: grow 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
 
   @keyframes confetti {

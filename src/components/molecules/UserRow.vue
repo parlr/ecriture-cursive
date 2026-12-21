@@ -73,7 +73,11 @@ const translate = () => (offset.value ? offset.value : open.value ? -TRASH_WIDTH
       data-test="swipe"
       :data-open="String(open)"
       class="relative flex touch-pan-y items-center gap-2 rounded-xl border-2 p-2 transition-transform"
-      :class="[current ? 'border-primary bg-soft' : 'border-line bg-white', offset ? 'duration-0' : 'duration-200']"
+      :class="[
+        current ? 'border-primary bg-soft' : 'border-line bg-white',
+        offset ? 'duration-0' : 'duration-200',
+        open || offset ? 'rounded-r-none' : '',
+      ]"
       :style="{ transform: `translateX(${translate()}px)` }"
       @pointerdown="down"
       @pointermove="move"
