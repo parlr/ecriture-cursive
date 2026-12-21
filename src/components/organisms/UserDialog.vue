@@ -1,0 +1,49 @@
+<script setup>
+import { storeToRefs } from 'pinia'
+import { onBeforeUnmount, onMounted } from 'vue'
+import IconButton from '@/components/atoms/IconButton.vue'
+import NameForm from '@/components/molecules/NameForm.vue'
+import UserRow from '@/components/molecules/UserRow.vue'
+import { useUsersStore } from '@/stores/users.js'
+
+const emit = defineEmits(['close'])
+const store = useUsersStore()
+const { users, currentId } = storeToRefs(store)
+
+const closeOnEscape = (event) => event.key === 'Escape' && emit('close')
+onMounted(() => window.addEventListener('keydown', closeOnEscape))
+onBeforeUnmount(() => window.removeEventListener('keydown', closeOnEscape))
+
+function select(id) {
+  store.select(id)
+  emit('close')
+}
+
+function add(name) {
+  store.addUser(name)
+  emit('close')
+}
+</script>
+
+<template>
+  <div class="fixed inset-0 z-20 grid items-start bg-ink/60 p-4 pt-20" @click.self="emit('close')">
+    <div role="dialog" aria-modal="true" aria-labelledby="user-dialog-title" class="mx-auto grid w-full max-w-md gap-3 rounded-2xl bg-white p-5 text-ink">
+      <div class="flex items-center justify-between">
+        <h2 id="user-dialog-title" class="text-2xl font-extrabold">{{ $i18n('user-dialog-title') }}</h2>
+        <IconButton icon="close" label-key="user-dialog-close" class="bg-soft text-primary" @click="emit('close')" />
+      </div>
+      <ul class="grid gap-2">
+        <UserRow
+          v-for="user in users"
+          :key="user.id"
+          :user="user"
+          :current="user.id === currentId"
+          @select="select"
+          @rename="store.renameCurrent"
+        />
+      </ul>
+      <NameForm data-test="add-user" submit-key="user-dialog-add" clear-on-submit @submit="add" />
+      <p class="text-sm text-muted">{{ $i18n('user-dialog-hint') }}</p>
+    </div>
+  </div>
+</template>
