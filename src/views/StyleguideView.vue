@@ -6,12 +6,14 @@ import BaseRange from '@/components/atoms/BaseRange.vue'
 import CelebrationBurst from '@/components/atoms/CelebrationBurst.vue'
 import IconButton from '@/components/atoms/IconButton.vue'
 import LocaleSelect from '@/components/atoms/LocaleSelect.vue'
+import PracticePrompt from '@/components/atoms/PracticePrompt.vue'
 import ProgressBar from '@/components/atoms/ProgressBar.vue'
 import ResultBadge from '@/components/atoms/ResultBadge.vue'
 import ScorePill from '@/components/atoms/ScorePill.vue'
 import SegmentedControl from '@/components/atoms/SegmentedControl.vue'
 import ToggleChip from '@/components/atoms/ToggleChip.vue'
 import UserAvatar from '@/components/atoms/UserAvatar.vue'
+import CharacterDialog from '@/components/molecules/CharacterDialog.vue'
 import CharacterPicker from '@/components/molecules/CharacterPicker.vue'
 import FontPicker from '@/components/molecules/FontPicker.vue'
 import LeaderboardRow from '@/components/molecules/LeaderboardRow.vue'
@@ -45,6 +47,9 @@ const lastScore = ref(null)
 const threshold = ref(95)
 const locale = ref('fr')
 const celebration = ref(0)
+const demoCharacters = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789']
+const pickedIndex = ref(4)
+const dialogOpen = ref(false)
 // Demos speak the language the styleguide reader chose in the app.
 const demoLocale = useSettingsStore().activeLocale
 
@@ -115,6 +120,11 @@ const screens = [
         <div><LocaleSelect v-model="locale" :locales="LOCALES" /></div>
       </article>
       <article class="grid gap-2">
+        <h3 class="font-semibold">PracticePrompt</h3>
+        <p class="text-sm text-muted">Instruction above the model. The letter is a button that opens the character list.</p>
+        <PracticePrompt :letter="demoCharacters[pickedIndex].toLocaleUpperCase('fr')" @pick="dialogOpen = true" />
+      </article>
+      <article class="grid gap-2">
         <h3 class="font-semibold">ProgressBar</h3>
         <p class="text-sm text-muted">Share of a series or a success rate.</p>
         <ProgressBar :value="0" label-key="practice-session-progress" />
@@ -163,6 +173,18 @@ const screens = [
 
     <section class="grid gap-6">
       <h2 class="text-2xl font-bold">Molecules</h2>
+      <article class="grid gap-2">
+        <h3 class="font-semibold">CharacterDialog</h3>
+        <p class="text-sm text-muted">Paginated list of the characters to practise. Picked: {{ demoCharacters[pickedIndex] }}</p>
+        <div><BaseButton label-key="character-dialog-title" @click="dialogOpen = true" /></div>
+        <CharacterDialog
+          v-if="dialogOpen"
+          :characters="demoCharacters"
+          :current-index="pickedIndex"
+          @pick="(i) => ((pickedIndex = i), (dialogOpen = false))"
+          @close="dialogOpen = false"
+        />
+      </article>
       <article class="grid gap-2">
         <h3 class="font-semibold">CharacterPicker</h3>
         <p class="text-sm text-muted">Character groups and the editable list.</p>

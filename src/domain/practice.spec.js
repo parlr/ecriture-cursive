@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { createPractice, currentCharacter, nextCharacter, retry, skip, submitScore } from './practice.js'
+import { createPractice, currentCharacter, jumpTo, nextCharacter, retry, skip, submitScore } from './practice.js'
 
 describe('practice', () => {
   const start = () => createPractice(['a', 'b'])
@@ -53,5 +53,20 @@ describe('practice', () => {
     const { practice, result } = skip(start())
     expect(currentCharacter(practice)).toBe('b')
     expect(result).toEqual({ firstTry: false })
+  })
+})
+
+describe('jumpTo', () => {
+  it('goes to the chosen character, on a fresh first attempt', () => {
+    const tried = retry(submitScore(createPractice(['a', 'b', 'c']), 0.5).practice)
+    const p = jumpTo(tried, 2)
+    expect(currentCharacter(p)).toBe('c')
+    expect(p).toMatchObject({ index: 2, attempt: 1, status: 'tracing', score: null })
+  })
+
+  it('ignores an index outside the queue', () => {
+    const p = createPractice(['a', 'b'])
+    expect(jumpTo(p, 5)).toBe(p)
+    expect(jumpTo(p, -1)).toBe(p)
   })
 })

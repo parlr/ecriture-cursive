@@ -64,7 +64,18 @@ describe('PracticeSession', () => {
 
   it('asks to write the character, named in uppercase', () => {
     const { wrapper } = mountSession()
-    expect(wrapper.find('h2').text()).toBe('practice-session-prompt(A)')
+    expect(wrapper.find('h2').text()).toContain('practice-session-prompt')
+    expect(wrapper.find('h2 button').text()).toContain('A')
+  })
+
+  it('switches to the character picked in the list', async () => {
+    const { wrapper, board } = mountSession()
+    await wrapper.find('h2 button').trigger('click')
+    expect(wrapper.find('[role=dialog]').exists()).toBe(true)
+    const b = wrapper.findAll('[data-test=character]').find((c) => c.text() === 'b')
+    await b.trigger('click')
+    expect(board().props('character')).toBe('b')
+    expect(wrapper.find('[role=dialog]').exists()).toBe(false)
   })
 
   it('no longer shows the position or the attempt', () => {

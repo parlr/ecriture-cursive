@@ -58,6 +58,14 @@
   "settings-panel-threshold": "Title of the success threshold section in SettingsPanel, also the slider label.",
   "settings-panel-threshold-hint": "Help under the success threshold slider. $1: lowest percent. $2: highest percent.",
   "locale-select-label": "Label of the language picker (LocaleSelect) in the welcome and user dialogs.",
+  "practice-prompt-change": "Accessible label of the clickable letter in the PracticePrompt atom. $1: the current character.",
+  "character-dialog-title": "Title of CharacterDialog, the list of characters to practise.",
+  "character-dialog-close": "Label of the close button of CharacterDialog.",
+  "character-dialog-previous": "Label of the button that shows the previous page of characters.",
+  "character-dialog-next": "Label of the button that shows the next page of characters.",
+  "character-dialog-page": "Position in the pages of CharacterDialog. $1: current page. $2: number of pages.",
+  "character-dialog-pages": "Accessible name of the page navigation in CharacterDialog.",
   "changelog-view-entry-0-2-0": "Changelog entry of version 0.2.0, for parents and children.",
-  "changelog-view-entry-0-1-0": "Changelog entry of version 0.1.0, for parents and children."
+  "changelog-view-entry-0-1-0": "Changelog entry of version 0.1.0, for parents and children.",
+  "changelog-view-entry-0-3-0": "Changelog entry of version 0.3.0, for parents and children."
 }
