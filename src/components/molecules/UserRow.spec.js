@@ -30,6 +30,7 @@ describe('UserRow', () => {
     expect(wrapper.find('[data-test=swipe]').attributes('data-open')).toBe('false')
     await swipe(wrapper, -80)
     expect(wrapper.find('[data-test=swipe]').attributes('data-open')).toBe('true')
+    expect(wrapper.find('[data-test=swipe]').classes()).toContain('rounded-r-none')
     await swipe(wrapper, 80)
     expect(wrapper.find('[data-test=swipe]').attributes('data-open')).toBe('false')
   })
