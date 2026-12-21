@@ -17,6 +17,7 @@ import ToggleChip from '@/components/atoms/ToggleChip.vue'
 import UserAvatar from '@/components/atoms/UserAvatar.vue'
 import CharacterDialog from '@/components/molecules/CharacterDialog.vue'
 import CharacterPicker from '@/components/molecules/CharacterPicker.vue'
+import DeleteUserDialog from '@/components/molecules/DeleteUserDialog.vue'
 import FontPicker from '@/components/molecules/FontPicker.vue'
 import LeaderboardRow from '@/components/molecules/LeaderboardRow.vue'
 import NameForm from '@/components/molecules/NameForm.vue'
@@ -51,6 +52,7 @@ const lastScore = ref(null)
 const threshold = ref(95)
 const locale = ref('fr')
 const color = ref(DEFAULT_COLOR)
+const deleteOpen = ref(false)
 const celebration = ref(0)
 const demoSucceeded = ref(false)
 const demoCharacters = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789']
@@ -127,7 +129,7 @@ const screens = [
           <IconButton icon="back" label-key="top-bar-practice" />
           <IconButton icon="trophy" label-key="top-bar-leaderboard" />
           <IconButton icon="gear" label-key="top-bar-settings" />
-          <IconButton icon="pencil" label-key="user-row-rename" />
+          <IconButton icon="trash" label-key="user-row-delete" />
         </div>
       </article>
       <article class="grid gap-2">
@@ -210,6 +212,12 @@ const screens = [
         <CharacterPicker characters="abcdefghijklmnopqrstuvwxyz" :groups="{ uppercase: false, lowercase: true, digits: false }" />
       </article>
       <article class="grid gap-2">
+        <h3 class="font-semibold">DeleteUserDialog</h3>
+        <p class="text-sm text-muted">Confirms a deletion: Delete stays disabled until the exact name is typed.</p>
+        <div><BaseButton label-key="user-row-delete" variant="danger" @click="deleteOpen = true" /></div>
+        <DeleteUserDialog v-if="deleteOpen" name="Léa" @confirm="deleteOpen = false" @cancel="deleteOpen = false" />
+      </article>
+      <article class="grid gap-2">
         <h3 class="font-semibold">FontPicker</h3>
         <p class="text-sm text-muted">Default font, a file or a web address.</p>
         <FontPicker :font="{ source: 'default' }" />
@@ -239,7 +247,7 @@ const screens = [
       </article>
       <article class="grid gap-2">
         <h3 class="font-semibold">UserRow</h3>
-        <p class="text-sm text-muted">A user to select; the current one can be renamed.</p>
+        <p class="text-sm text-muted">A user to select. The gear opens their settings; swipe left to reveal the trash.</p>
         <ul class="grid gap-2">
           <UserRow :user="demoUser" :current="true" />
           <UserRow :user="longUser" :current="false" />

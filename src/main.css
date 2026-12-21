@@ -6,6 +6,7 @@
   --color-ok: #1f9d6a;
   --color-soft: color-mix(in srgb, var(--color-primary) 7%, white);
   --color-line: color-mix(in srgb, var(--color-primary) 20%, white);
+  --color-danger: #c62828;
   --color-ink: #1d1a33;
   --color-muted: #5d587a;
   --font-sans: 'Nunito', ui-rounded, system-ui, sans-serif;
@@ -15,6 +16,7 @@
   --animate-wobble: wobble 0.5s ease-in-out;
   /* A solid edge under a button, so it looks pressable. */
   --shadow-raised: 0 4px 0 var(--color-primary);
+  --shadow-raised-dark: 0 3px 0 rgb(0 0 0 / 0.3);
   --animate-grow: grow 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
 
   @keyframes confetti {

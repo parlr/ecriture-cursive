@@ -31,4 +31,17 @@ describe('TopBar', () => {
     await router.isReady()
     expect(router.currentRoute.value.name).toBe('leaderboard')
   })
+
+  it('has no arrow after the name', () => {
+    const { wrapper } = mountWithUlysse()
+    expect(wrapper.find('[data-test=user-menu]').text()).not.toContain('▾')
+  })
+
+  it('opens the user dialog to add a child with the raised plus button', async () => {
+    const { wrapper } = mountWithUlysse()
+    const plus = wrapper.find('[aria-label=top-bar-add-user]')
+    expect(plus.classes()).toContain('shadow-raised-dark')
+    await plus.trigger('click')
+    expect(wrapper.findComponent({ name: 'UserDialog' }).props('adding')).toBe(true)
+  })
 })

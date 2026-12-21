@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { DEFAULT_CHARACTERS } from './characters.js'
-import { DEFAULT_SETTINGS, readSettings, settingsFor, updateFor } from './userSettings.js'
+import { DEFAULT_SETTINGS, forgetUser, readSettings, settingsFor, updateFor } from './userSettings.js'
 
 describe('user settings', () => {
   it('start from the defaults', () => {
@@ -30,5 +30,10 @@ describe('user settings', () => {
   it('change the defaults when no child exists yet, such as the language on the first visit', () => {
     const state = updateFor(readSettings({}), null, { locale: 'en' })
     expect(settingsFor(state, 'ulysse').locale).toBe('en')
+  })
+
+  it('forget a removed child', () => {
+    const state = updateFor(readSettings({}), 'lea', { threshold: 90 })
+    expect(forgetUser(state, 'lea').byUser).toEqual({})
   })
 })

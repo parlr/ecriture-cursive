@@ -1,7 +1,7 @@
 <script setup>
 defineProps({
   labelKey: { type: String, required: true },
-  variant: { type: String, default: 'primary', validator: (v) => ['primary', 'secondary', 'success'].includes(v) },
+  variant: { type: String, default: 'primary', validator: (v) => ['primary', 'secondary', 'success', 'danger'].includes(v) },
   type: { type: String, default: 'button' },
   disabled: { type: Boolean, default: false },
 })
@@ -11,6 +11,7 @@ const VARIANTS = {
   primary: 'bg-primary text-white',
   secondary: 'bg-soft text-primary',
   success: 'bg-ok text-white',
+  danger: 'bg-danger text-white',
 }
 </script>
 

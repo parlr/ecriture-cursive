@@ -16,9 +16,7 @@
   "user-dialog-title": "Who is writing?",
   "user-dialog-close": "Close",
   "user-dialog-add": "Add",
-  "user-dialog-hint": "Tap a name to switch child. The pencil renames the active child.",
-  "user-row-rename": "Rename",
-  "user-row-save": "Save",
+  "user-dialog-hint": "Tap a name to switch child. Swipe left to delete.",
   "practice-session-progress": "Series progress",
   "practice-session-clear": "Clear",
   "practice-session-skip": "Skip",
@@ -76,5 +74,14 @@
   "settings-panel-color": "Color",
   "color-swatches-label": "Interface color",
   "font-preview-sample": "The cat writes 123",
-  "changelog-view-entry-0-5-0": "Each child has their own settings: characters, font, threshold, language and colour. A preview shows the chosen font."
+  "changelog-view-entry-0-5-0": "Each child has their own settings: characters, font, threshold, language and colour. A preview shows the chosen font.",
+  "top-bar-add-user": "Add a child",
+  "user-row-settings": "This child’s settings",
+  "user-row-delete": "Delete this child",
+  "delete-user-dialog-title": "Delete $1?",
+  "delete-user-dialog-hint": "Their score and settings will be lost. Type “$1” to confirm.",
+  "delete-user-dialog-label": "First name to confirm",
+  "delete-user-dialog-cancel": "Cancel",
+  "delete-user-dialog-confirm": "Delete",
+  "changelog-view-entry-0-6-0": "The “+” in the top bar adds a child. In the list, the gear opens their settings, and a swipe left lets you delete them."
 }

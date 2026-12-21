@@ -26,13 +26,6 @@ describe('users store', () => {
     expect(store.users).toHaveLength(0)
   })
 
-  it('renames the current user', () => {
-    const store = useUsersStore()
-    store.addUser('Ulyse')
-    store.renameCurrent('Ulysse')
-    expect(store.current.name).toBe('Ulysse')
-  })
-
   it('selects another user', () => {
     const store = useUsersStore()
     store.addUser('Ulysse')
@@ -62,5 +55,26 @@ describe('users store', () => {
     useUsersStore().addUser('Ulysse')
     setActivePinia(createPinia())
     expect(useUsersStore().current.name).toBe('Ulysse')
+  })
+
+  it('removes a user, and the first one left becomes current', () => {
+    const store = useUsersStore()
+    store.addUser('Ulysse')
+    store.addUser('Léa')
+    store.removeUser(store.current.id)
+    expect(store.users.map((u) => u.name)).toEqual(['Ulysse'])
+    expect(store.current.name).toBe('Ulysse')
+    store.removeUser(store.current.id)
+    expect(store.current).toBeNull()
+  })
+
+  it('keeps the current user when removing another one', () => {
+    const store = useUsersStore()
+    store.addUser('Ulysse')
+    const ulysse = store.current.id
+    store.addUser('Léa')
+    store.select(ulysse)
+    store.removeUser(store.users[1].id)
+    expect(store.current.name).toBe('Ulysse')
   })
 })
