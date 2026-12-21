@@ -2,6 +2,7 @@ import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { DEFAULT_CHARACTERS } from '../domain/characters.js'
 import { useSettingsStore } from './settings.js'
+import { useUsersStore } from './users.js'
 
 beforeEach(() => {
   localStorage.clear()
@@ -16,6 +17,42 @@ describe('settings store', () => {
     expect(store.font).toEqual({ source: 'default' })
     expect(store.threshold).toBe(95)
     expect(store.locale).toBeNull()
+    expect(store.color).toBe('#3b2fc9')
+  })
+
+  it('keeps settings for each child', () => {
+    const users = useUsersStore()
+    const store = useSettingsStore()
+    users.addUser('Ulysse')
+    store.setThreshold(85)
+    store.setLocale('en')
+    users.addUser('Léa')
+    expect(store.threshold).toBe(95)
+    store.setOrder('random')
+    users.select(users.users[0].id)
+    expect(store).toMatchObject({ threshold: 85, locale: 'en', order: 'alphabetical' })
+  })
+
+  it('takes the language chosen before the first child exists', () => {
+    const store = useSettingsStore()
+    store.setLocale('en')
+    useUsersStore().addUser('Ulysse')
+    expect(store.activeLocale).toBe('en')
+  })
+
+  it('offers only readable theme colors', () => {
+    const store = useSettingsStore()
+    store.setColor('#be185d')
+    expect(store.color).toBe('#be185d')
+    store.setColor('#ffff00')
+    expect(store.color).toBe('#be185d')
+  })
+
+  it('moves the old device-wide settings to every child', () => {
+    localStorage.setItem('ecriture-cursive:settings', JSON.stringify({ order: 'random', threshold: 88 }))
+    setActivePinia(createPinia())
+    useUsersStore().addUser('Ulysse')
+    expect(useSettingsStore()).toMatchObject({ order: 'random', threshold: 88 })
   })
 
   it('sets the success threshold inside 80-99 %', () => {

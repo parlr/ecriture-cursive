@@ -38,7 +38,7 @@ Le comparatif des polices est servi sous `/docs/fonts/`. Le styleguide est servi
 ## Architecture
 
 - `src/domain/` : logique pure et testée (caractères, ordre, similarité du tracé, session, classement, police).
-- `src/stores/` : Pinia, sauvegardé dans le `localStorage` de l'appareil (utilisateurs, scores, réglages). Une app peut fournir un autre stockage (`STORAGE`), comme les démos du styleguide.
+- `src/stores/` : Pinia, sauvegardé dans le `localStorage` de l'appareil (utilisateurs, scores, réglages propres à chaque enfant). Une app peut fournir un autre stockage (`STORAGE`), comme les démos du styleguide.
 - `src/components/{atoms,molecules,organisms}/` : design atomique ; chaque composant a son test `*.spec.js`.
 - `src/styleguide/` : `DemoScreen` lance un composant dans une app de démo, avec des données en mémoire.
 - `i18n/` : messages banana i18n (`fr`, `en`, `qqq` pour les traducteurs).

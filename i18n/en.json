@@ -70,5 +70,11 @@
   "changelog-view-entry-0-3-0": "Tap the letter of the prompt to pick the character to trace from the list.",
   "practice-session-check": "Check",
   "practice-session-try-again": "Clear and try again",
-  "changelog-view-entry-0-4-0": "Trace the whole letter, then tap “Check”; the character list shows 26 characters a page."
+  "changelog-view-entry-0-4-0": "Trace the whole letter, then tap “Check”; the character list shows 26 characters a page.",
+  "settings-view-title-user": "$1’s settings",
+  "settings-panel-scope": "These settings apply to $1 only.",
+  "settings-panel-color": "Color",
+  "color-swatches-label": "Interface color",
+  "font-preview-sample": "The cat writes 123",
+  "changelog-view-entry-0-5-0": "Each child has their own settings: characters, font, threshold, language and colour. A preview shows the chosen font."
 }

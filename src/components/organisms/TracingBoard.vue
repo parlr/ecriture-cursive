@@ -8,12 +8,12 @@ import { loadFontFace } from '@/services/fontFaces.js'
 const props = defineProps({
   character: { type: String, required: true },
   fonts: { type: Object, required: true },
+  ink: { type: String, default: '#3b2fc9' },
 })
 const emit = defineEmits(['score', 'cleared', 'stroke'])
 
 const GRADING_SCALE = 0.25
 const GHOST = '#c9c7d6'
-const INK = '#3b2fc9'
 // Tall and deep glyphs, so every character is drawn at the same size.
 const REFERENCE_TEXT = `${DEFAULT_CHARACTERS}ÀÉÈÊÇ`
 const MEASURE_SIZE = 100
@@ -77,7 +77,7 @@ function render() {
     pen.lineWidth = layout.lineWidth
     pen.lineCap = 'round'
     pen.lineJoin = 'round'
-    pen.strokeStyle = INK
+    pen.strokeStyle = props.ink
   }
   hasInk = false
 }

@@ -110,6 +110,7 @@ function skip() {
         ref="board"
         :character="character"
         :fonts="fonts"
+        :ink="settings.color"
         @score="onScore"
         @stroke="onStroke"
         @cleared="onCleared"

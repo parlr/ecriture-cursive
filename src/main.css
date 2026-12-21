@@ -4,8 +4,8 @@
   --color-primary: #3b2fc9;
   --color-accent: #ff6b3d;
   --color-ok: #1f9d6a;
-  --color-soft: #f1eeff;
-  --color-line: #d9d5f2;
+  --color-soft: color-mix(in srgb, var(--color-primary) 7%, white);
+  --color-line: color-mix(in srgb, var(--color-primary) 20%, white);
   --color-ink: #1d1a33;
   --color-muted: #5d587a;
   --font-sans: 'Nunito', ui-rounded, system-ui, sans-serif;
