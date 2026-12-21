@@ -27,7 +27,7 @@ watch(
 <template>
   <p
     :data-url="url"
-    class="rounded-xl bg-white overflow-hidden px-3 py-3 text-3xl leading-[1.6] break-words text-ink"
+    class="rounded-xl bg-white text-3xl leading-[3.2] break-words text-ink"
     :style="{ fontFamily: `'${family}', cursive` }"
   >
     {{ $i18n('font-preview-sample') }}
