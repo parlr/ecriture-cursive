@@ -2,13 +2,16 @@
 import { computed, ref, watch } from 'vue'
 import BaseButton from '@/components/atoms/BaseButton.vue'
 import CelebrationBurst from '@/components/atoms/CelebrationBurst.vue'
+import PracticePrompt from '@/components/atoms/PracticePrompt.vue'
 import ProgressBar from '@/components/atoms/ProgressBar.vue'
 import ResultBadge from '@/components/atoms/ResultBadge.vue'
+import CharacterDialog from '@/components/molecules/CharacterDialog.vue'
 import { orderCharacters, promptLetter } from '@/domain/characters.js'
 import { modelFontUrls } from '@/domain/fonts.js'
 import {
   createPractice,
   currentCharacter,
+  jumpTo,
   nextCharacter,
   retry,
   skip as skipCharacter,
@@ -26,6 +29,7 @@ const newPractice = () => createPractice(orderCharacters(settings.characterList,
 const practice = ref(newPractice())
 const turn = ref(0)
 const board = ref(null)
+const picking = ref(false)
 
 const character = computed(() => currentCharacter(practice.value))
 const fonts = computed(() => modelFontUrls(settings.font, import.meta.env.BASE_URL))
@@ -55,6 +59,12 @@ function onScore(score) {
 const onCleared = () => (practice.value = retry(practice.value))
 const next = () => moveOn(nextCharacter(practice.value))
 
+function pick(index) {
+  practice.value = jumpTo(practice.value, index)
+  turn.value++
+  picking.value = false
+}
+
 function skip() {
   const { practice: updated, result } = skipCharacter(practice.value)
   users.recordResult(result)
@@ -71,9 +81,14 @@ function skip() {
       :value="(practice.index + 1) / practice.queue.length"
       label-key="practice-session-progress"
     />
-    <h2 class="px-4 pt-3 pb-2 text-center text-2xl font-extrabold">
-      {{ $i18n('practice-session-prompt', promptLetter(character)) }}
-    </h2>
+    <PracticePrompt :letter="promptLetter(character)" @pick="picking = true" />
+    <CharacterDialog
+      v-if="picking"
+      :characters="practice.queue"
+      :current-index="practice.index"
+      @pick="pick"
+      @close="picking = false"
+    />
     <div class="relative flex min-h-0 flex-1 flex-col px-3">
       <TracingBoard
         :key="turn"

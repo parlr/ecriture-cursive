@@ -2,6 +2,13 @@
 const entries = [
   {
     date: '2026-12-21',
+    version: '0.3.0',
+    type: 'feat',
+    scope: 'practice',
+    text: 'Touche la lettre de la consigne pour choisir le caractère à tracer dans la liste.',
+  },
+  {
+    date: '2026-12-21',
     version: '0.2.0',
     type: 'feat',
     scope: 'practice',

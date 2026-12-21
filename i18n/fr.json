@@ -57,5 +57,12 @@
   "practice-session-prompt": "Écris un « $1 »",
   "settings-panel-threshold": "Seuil de réussite minimum",
   "settings-panel-threshold-hint": "Ressemblance demandée pour passer au caractère suivant, de $1 % à $2 %.",
-  "locale-select-label": "Langue"
+  "locale-select-label": "Langue",
+  "practice-prompt-change": "Choisir un autre caractère que $1",
+  "character-dialog-title": "Choisis un caractère",
+  "character-dialog-close": "Fermer",
+  "character-dialog-previous": "Page précédente",
+  "character-dialog-next": "Page suivante",
+  "character-dialog-page": "Page $1 sur $2",
+  "character-dialog-pages": "Pages des caractères"
 }

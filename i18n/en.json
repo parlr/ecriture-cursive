@@ -57,5 +57,12 @@
   "practice-session-prompt": "Write “$1”",
   "settings-panel-threshold": "Minimum success threshold",
   "settings-panel-threshold-hint": "Likeness needed to move on to the next character, from $1 % to $2 %.",
-  "locale-select-label": "Language"
+  "locale-select-label": "Language",
+  "practice-prompt-change": "Pick another character than $1",
+  "character-dialog-title": "Pick a character",
+  "character-dialog-close": "Close",
+  "character-dialog-previous": "Previous page",
+  "character-dialog-next": "Next page",
+  "character-dialog-page": "Page $1 of $2",
+  "character-dialog-pages": "Character pages"
 }

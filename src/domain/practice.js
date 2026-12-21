@@ -27,3 +27,9 @@ export function nextCharacter(p) {
 export function skip(p) {
   return { practice: nextCharacter(p), result: { firstTry: false } }
 }
+
+/** Goes straight to the character at `index`, as a fresh first attempt. */
+export function jumpTo(p, index) {
+  if (index < 0 || index >= p.queue.length) return p
+  return { ...p, index, attempt: 1, status: 'tracing', score: null }
+}
