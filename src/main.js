@@ -7,12 +7,9 @@ import App from './App.vue'
 import { createAppRouter } from './router.js'
 import './main.css'
 
-const locale = navigator.language?.startsWith('en') ? 'en' : 'fr'
-document.documentElement.lang = locale
-document.title = locale === 'en' ? en['app-title'] : fr['app-title']
-
+// App.vue switches the locale to the one in the settings once Pinia is ready.
 createApp(App)
   .use(createPinia())
   .use(createAppRouter())
-  .use(createI18n({ locale, messages: { fr, en } }))
+  .use(createI18n({ locale: 'fr', messages: { fr, en } }))
   .mount('#app')

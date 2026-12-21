@@ -2,9 +2,11 @@
 import { storeToRefs } from 'pinia'
 import { computed } from 'vue'
 import BaseButton from '@/components/atoms/BaseButton.vue'
+import BaseRange from '@/components/atoms/BaseRange.vue'
 import SegmentedControl from '@/components/atoms/SegmentedControl.vue'
 import CharacterPicker from '@/components/molecules/CharacterPicker.vue'
 import FontPicker from '@/components/molecules/FontPicker.vue'
+import { MAX_THRESHOLD, MIN_THRESHOLD } from '@/domain/threshold.js'
 import { useSettingsStore } from '@/stores/settings.js'
 import { useUsersStore } from '@/stores/users.js'
 
@@ -14,6 +16,7 @@ const users = useUsersStore()
 const { current } = storeToRefs(users)
 
 const order = computed({ get: () => settings.order, set: settings.setOrder })
+const threshold = computed({ get: () => settings.threshold, set: settings.setThreshold })
 const ORDERS = [
   { value: 'alphabetical', labelKey: 'settings-panel-alphabetical' },
   { value: 'random', labelKey: 'settings-panel-random' },
@@ -25,6 +28,11 @@ const ORDERS = [
     <section class="rounded-2xl bg-soft p-4">
       <h2 class="mb-2 font-extrabold">{{ $i18n('settings-panel-order') }}</h2>
       <SegmentedControl v-model="order" :options="ORDERS" />
+    </section>
+    <section class="rounded-2xl bg-soft p-4">
+      <h2 class="mb-2 font-extrabold">{{ $i18n('settings-panel-threshold') }}</h2>
+      <BaseRange v-model="threshold" label-key="settings-panel-threshold" :min="MIN_THRESHOLD" :max="MAX_THRESHOLD" />
+      <p class="text-sm text-muted">{{ $i18n('settings-panel-threshold-hint', MIN_THRESHOLD, MAX_THRESHOLD) }}</p>
     </section>
     <section class="rounded-2xl bg-soft p-4">
       <h2 class="mb-2 font-extrabold">{{ $i18n('settings-panel-characters') }}</h2>

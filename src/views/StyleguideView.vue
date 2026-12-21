@@ -2,7 +2,10 @@
 import { ref } from 'vue'
 import BaseButton from '@/components/atoms/BaseButton.vue'
 import BaseInput from '@/components/atoms/BaseInput.vue'
+import BaseRange from '@/components/atoms/BaseRange.vue'
+import CelebrationBurst from '@/components/atoms/CelebrationBurst.vue'
 import IconButton from '@/components/atoms/IconButton.vue'
+import LocaleSelect from '@/components/atoms/LocaleSelect.vue'
 import ProgressBar from '@/components/atoms/ProgressBar.vue'
 import ResultBadge from '@/components/atoms/ResultBadge.vue'
 import ScorePill from '@/components/atoms/ScorePill.vue'
@@ -16,6 +19,7 @@ import NameForm from '@/components/molecules/NameForm.vue'
 import UserRow from '@/components/molecules/UserRow.vue'
 import TracingBoard from '@/components/organisms/TracingBoard.vue'
 import { modelFontUrls } from '@/domain/fonts.js'
+import { LOCALES } from '@/domain/locales.js'
 
 // Demo data only: organisms that read stores are shown on their own pages.
 const demoUser = { id: 'demo', name: 'Ulysse', firstTry: 12, total: 15 }
@@ -28,6 +32,9 @@ const orders = [
 ]
 const fonts = modelFontUrls({ source: 'default' }, import.meta.env.BASE_URL)
 const lastScore = ref(null)
+const threshold = ref(95)
+const locale = ref('fr')
+const celebration = ref(0)
 </script>
 
 <template>
@@ -51,6 +58,19 @@ const lastScore = ref(null)
         <BaseInput v-model="text" label-key="name-form-label" />
       </article>
       <article class="grid gap-2">
+        <h3 class="font-semibold">BaseRange</h3>
+        <p class="text-sm text-muted">Slider with its value in percent, such as the success threshold.</p>
+        <div class="rounded-xl bg-soft p-2"><BaseRange v-model="threshold" label-key="settings-panel-threshold" :min="80" :max="99" /></div>
+      </article>
+      <article class="grid gap-2">
+        <h3 class="font-semibold">CelebrationBurst</h3>
+        <p class="text-sm text-muted">Confetti and a hopping star on success. Hidden when the device asks for reduced motion.</p>
+        <div class="relative h-56 overflow-hidden rounded-xl bg-soft">
+          <CelebrationBurst :key="celebration" />
+          <BaseButton label-key="practice-session-next" class="absolute top-2 left-2" @click="celebration++" />
+        </div>
+      </article>
+      <article class="grid gap-2">
         <h3 class="font-semibold">IconButton</h3>
         <p class="text-sm text-muted">Square button with an icon and an accessible label.</p>
         <div class="flex gap-2 rounded-xl bg-primary p-2 text-white">
@@ -59,6 +79,11 @@ const lastScore = ref(null)
           <IconButton icon="gear" label-key="top-bar-settings" />
           <IconButton icon="pencil" label-key="user-row-rename" />
         </div>
+      </article>
+      <article class="grid gap-2">
+        <h3 class="font-semibold">LocaleSelect</h3>
+        <p class="text-sm text-muted">Language picker with flags, in the welcome and user dialogs.</p>
+        <div><LocaleSelect v-model="locale" :locales="LOCALES" /></div>
       </article>
       <article class="grid gap-2">
         <h3 class="font-semibold">ProgressBar</h3>
@@ -72,7 +97,7 @@ const lastScore = ref(null)
         <p class="text-sm text-muted">Ring with the tracing score, on the success banner.</p>
         <div class="flex gap-3 rounded-xl bg-ok p-3 text-white">
           <ResultBadge :score="0.8" />
-          <ResultBadge :score="0.86" />
+          <ResultBadge :score="0.96" />
           <ResultBadge :score="1" />
         </div>
       </article>

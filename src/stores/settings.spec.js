@@ -1,5 +1,5 @@
 import { createPinia, setActivePinia } from 'pinia'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { DEFAULT_CHARACTERS } from '../domain/characters.js'
 import { useSettingsStore } from './settings.js'
 
@@ -14,6 +14,29 @@ describe('settings store', () => {
     expect(store.order).toBe('alphabetical')
     expect(store.characters).toBe(DEFAULT_CHARACTERS)
     expect(store.font).toEqual({ source: 'default' })
+    expect(store.threshold).toBe(95)
+    expect(store.locale).toBeNull()
+  })
+
+  it('sets the success threshold inside 80-99 %', () => {
+    const store = useSettingsStore()
+    store.setThreshold(85)
+    expect(store.threshold).toBe(85)
+    store.setThreshold(120)
+    expect(store.threshold).toBe(99)
+  })
+
+  it('chooses a locale', () => {
+    const store = useSettingsStore()
+    store.setLocale('en')
+    expect(store.locale).toBe('en')
+    expect(store.activeLocale).toBe('en')
+  })
+
+  it('follows the browser language until a locale is chosen', () => {
+    vi.spyOn(navigator, 'language', 'get').mockReturnValue('en-US')
+    expect(useSettingsStore().activeLocale).toBe('en')
+    vi.restoreAllMocks()
   })
 
   it('lists the characters to trace', () => {

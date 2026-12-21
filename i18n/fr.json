@@ -20,8 +20,6 @@
   "user-row-rename": "Modifier le prénom",
   "user-row-save": "Valider",
   "practice-session-progress": "Progression de la série",
-  "practice-session-position": "Caractère $1 sur $2",
-  "practice-session-attempt": "Essai $1",
   "practice-session-clear": "Effacer",
   "practice-session-skip": "Passer",
   "practice-session-next": "Suivante",
@@ -55,5 +53,9 @@
   "leaderboard-empty": "Personne n'a encore joué.",
   "leaderboard-rule": "Classement par taux de réussite du premier coup. À égalité, le plus grand nombre de tracés passe devant.",
   "leaderboard-row-rate": "Taux de réussite",
-  "changelog-view-title": "Nouveautés"
+  "changelog-view-title": "Nouveautés",
+  "practice-session-prompt": "Écris un « $1 »",
+  "settings-panel-threshold": "Seuil de réussite minimum",
+  "settings-panel-threshold-hint": "Ressemblance demandée pour passer au caractère suivant, de $1 % à $2 %.",
+  "locale-select-label": "Langue"
 }

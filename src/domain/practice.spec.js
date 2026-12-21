@@ -10,27 +10,32 @@ describe('practice', () => {
     expect(p).toMatchObject({ index: 0, attempt: 1, status: 'tracing', score: null })
   })
 
-  it('keeps tracing below 80 %', () => {
-    const { practice, result } = submitScore(start(), 0.79)
+  it('keeps tracing below the default 95 % threshold', () => {
+    const { practice, result } = submitScore(start(), 0.94)
     expect(practice.status).toBe('tracing')
-    expect(practice.score).toBe(0.79)
+    expect(practice.score).toBe(0.94)
     expect(result).toBeNull()
   })
 
-  it('succeeds at 80 % and reports a first-try success', () => {
-    const { practice, result } = submitScore(start(), 0.8)
+  it('succeeds at 95 % by default and reports a first-try success', () => {
+    const { practice, result } = submitScore(start(), 0.95)
     expect(practice.status).toBe('success')
     expect(result).toEqual({ firstTry: true })
   })
 
+  it('succeeds at the threshold it is given', () => {
+    expect(submitScore(start(), 0.8, 0.8).practice.status).toBe('success')
+    expect(submitScore(start(), 0.79, 0.8).practice.status).toBe('tracing')
+  })
+
   it('reports a later success after a retry', () => {
-    const { result } = submitScore(retry(start()), 0.9)
+    const { result } = submitScore(retry(start()), 0.96)
     expect(result).toEqual({ firstTry: false })
   })
 
   it('ignores scores once the character succeeded', () => {
-    const done = submitScore(start(), 0.9).practice
-    expect(submitScore(done, 0.95).result).toBeNull()
+    const done = submitScore(start(), 0.96).practice
+    expect(submitScore(done, 0.99).result).toBeNull()
   })
 
   it('moves to the next character, first attempt', () => {

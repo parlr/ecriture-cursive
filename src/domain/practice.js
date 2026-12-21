@@ -1,4 +1,4 @@
-import { PASS_THRESHOLD } from './similarity.js'
+import { DEFAULT_THRESHOLD, toRatio } from './threshold.js'
 
 export function createPractice(queue) {
   return { queue, index: 0, attempt: 1, status: 'tracing', score: null }
@@ -6,9 +6,9 @@ export function createPractice(queue) {
 
 export const currentCharacter = (p) => p.queue[p.index]
 
-export function submitScore(p, score) {
+export function submitScore(p, score, threshold = toRatio(DEFAULT_THRESHOLD)) {
   if (p.status === 'success') return { practice: p, result: null }
-  if (score < PASS_THRESHOLD) return { practice: { ...p, score }, result: null }
+  if (score < threshold) return { practice: { ...p, score }, result: null }
   return {
     practice: { ...p, score, status: 'success' },
     result: { firstTry: p.attempt === 1 },

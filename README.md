@@ -4,7 +4,7 @@ Application web d'entraînement à l'écriture cursive pour enfant (majuscules, 
 
 ## État
 
-Version 0.1.0 : l'application fonctionne (entraînement, utilisateurs, configuration, classement).
+Version 0.2.0 : l'application fonctionne (entraînement, utilisateurs, configuration, classement, langue).
 
 - Application : `#/` entraînement, `#/reglages`, `#/classement`, `#/nouveautes`, `#/styleguide`.
 
@@ -13,10 +13,11 @@ Version 0.1.0 : l'application fonctionne (entraînement, utilisateurs, configura
 
 ## Exigences
 
-- Modèle en gris clair ; le tracé apparaît en repassant ; à 80 % de ressemblance, on passe au caractère suivant.
+- Consigne « Écris un A » (lettre en majuscule) ; modèle en gris clair ; le tracé apparaît en repassant ; à 95 % de ressemblance (réglable de 80 % à 99 %), confettis et caractère suivant.
 - Prénom demandé au premier lancement ; plusieurs utilisateurs (choisir, renommer, ajouter) depuis la barre de navigation.
 - Barre de navigation : prénom et score de l'utilisateur.
-- Configuration : ordre aléatoire ou alphabétique, caractères à tracer (majuscules, minuscules, chiffres, liste modifiable), police configurable (fichier ou URL), score.
+- Langue (français, anglais) au choix, sinon celle du navigateur.
+- Configuration : ordre aléatoire ou alphabétique, seuil de réussite minimum, caractères à tracer (majuscules, minuscules, chiffres, liste modifiable), police configurable (fichier ou URL), score.
 - Score : tracés réussis du premier coup sur total de caractères.
 - Page classement.
 
