@@ -20,7 +20,7 @@ watch(
 </script>
 
 <template>
-  <div class="flex h-dvh flex-col bg-white text-ink">
+  <div class="flex h-full flex-col bg-white text-ink">
     <TopBar />
     <main class="flex min-h-0 flex-1 flex-col">
       <RouterView />

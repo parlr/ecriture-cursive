@@ -17,9 +17,19 @@ import FontPicker from '@/components/molecules/FontPicker.vue'
 import LeaderboardRow from '@/components/molecules/LeaderboardRow.vue'
 import NameForm from '@/components/molecules/NameForm.vue'
 import UserRow from '@/components/molecules/UserRow.vue'
+import LeaderboardBoard from '@/components/organisms/LeaderboardBoard.vue'
+import PracticeSession from '@/components/organisms/PracticeSession.vue'
+import SettingsPanel from '@/components/organisms/SettingsPanel.vue'
+import TopBar from '@/components/organisms/TopBar.vue'
 import TracingBoard from '@/components/organisms/TracingBoard.vue'
+import UserDialog from '@/components/organisms/UserDialog.vue'
+import WelcomeDialog from '@/components/organisms/WelcomeDialog.vue'
 import { modelFontUrls } from '@/domain/fonts.js'
 import { LOCALES } from '@/domain/locales.js'
+import { useSettingsStore } from '@/stores/settings.js'
+import App from '@/App.vue'
+import DemoScreen from '@/styleguide/DemoScreen.vue'
+import { FIRST_VISIT, WITH_USERS } from '@/styleguide/demoData.js'
 
 // Demo data only: organisms that read stores are shown on their own pages.
 const demoUser = { id: 'demo', name: 'Ulysse', firstTry: 12, total: 15 }
@@ -35,10 +45,29 @@ const lastScore = ref(null)
 const threshold = ref(95)
 const locale = ref('fr')
 const celebration = ref(0)
+// Demos speak the language the styleguide reader chose in the app.
+const demoLocale = useSettingsStore().activeLocale
+
+const organisms = [
+  { name: 'LeaderboardBoard', purpose: 'Podium and ranking of the children on this device.', component: LeaderboardBoard, seed: WITH_USERS },
+  { name: 'PracticeSession', purpose: 'Prompt, model, tracing and success for one series.', component: PracticeSession, seed: WITH_USERS },
+  { name: 'SettingsPanel', purpose: 'Order, threshold, characters, font and score.', component: SettingsPanel, seed: WITH_USERS },
+  { name: 'TopBar', purpose: 'Current child, score and navigation.', component: TopBar, seed: WITH_USERS },
+  { name: 'UserDialog', purpose: 'Choose, rename or add a child, and change the language.', component: UserDialog, seed: WITH_USERS },
+  { name: 'WelcomeDialog', purpose: 'Asks the first name and the language on the first visit.', component: WelcomeDialog, seed: FIRST_VISIT },
+]
+
+const screens = [
+  { name: 'First visit', purpose: 'No child yet: the app asks for a first name.', route: '/', seed: FIRST_VISIT },
+  { name: 'PracticeView', purpose: 'Trace the character the prompt asks for.', route: '/', seed: WITH_USERS },
+  { name: 'SettingsView', purpose: 'Settings for the whole device.', route: '/reglages', seed: WITH_USERS },
+  { name: 'LeaderboardView', purpose: 'Ranking by first-try success rate.', route: '/classement', seed: WITH_USERS },
+  { name: 'ChangelogView', purpose: 'What changed in each version.', route: '/nouveautes', seed: WITH_USERS },
+]
 </script>
 
 <template>
-  <div class="mx-auto grid w-full max-w-3xl gap-10 overflow-y-auto p-4">
+  <div class="mx-auto grid w-full max-w-5xl gap-10 overflow-y-auto p-4">
     <h1 class="text-3xl font-extrabold">Styleguide</h1>
 
     <section class="grid gap-6">
@@ -170,23 +199,33 @@ const celebration = ref(0)
 
     <section class="grid gap-6">
       <h2 class="text-2xl font-bold">Organisms</h2>
-      <article class="grid gap-2">
-        <h3 class="font-semibold">TracingBoard</h3>
-        <p class="text-sm text-muted">Model letter and drawing area. Last score: {{ lastScore === null ? '—' : Math.round(lastScore * 100) + ' %' }}</p>
-        <div class="flex h-80 flex-col rounded-xl bg-soft p-2">
-          <TracingBoard character="a" :fonts="fonts" @score="lastScore = $event" />
-        </div>
-      </article>
-      <p class="text-sm text-muted">TopBar, UserDialog, WelcomeDialog, PracticeSession, SettingsPanel and LeaderboardBoard read the stores: see them in the app.</p>
+      <p class="text-sm text-muted">Each organism below runs in its own demo app, with sample children kept in memory: the device's real data stays untouched.</p>
+      <div class="grid gap-8 sm:grid-cols-2">
+        <article v-for="demo in organisms" :key="demo.name" class="grid content-start gap-2">
+          <h3 class="font-semibold">{{ demo.name }}</h3>
+          <p class="text-sm text-muted">{{ demo.purpose }}</p>
+          <DemoScreen :component="demo.component" :seed="demo.seed" :locale="demoLocale" />
+        </article>
+        <article class="grid content-start gap-2">
+          <h3 class="font-semibold">TracingBoard</h3>
+          <p class="text-sm text-muted">Model letter and drawing area. Last score: {{ lastScore === null ? '—' : Math.round(lastScore * 100) + ' %' }}</p>
+          <div class="flex h-80 flex-col rounded-xl bg-soft p-2">
+            <TracingBoard character="a" :fonts="fonts" @score="lastScore = $event" />
+          </div>
+        </article>
+      </div>
     </section>
 
     <section class="grid gap-6">
       <h2 class="text-2xl font-bold">Views</h2>
-      <ul class="list-disc pl-5">
-        <li><RouterLink class="text-primary underline" :to="{ name: 'practice' }">PracticeView</RouterLink></li>
-        <li><RouterLink class="text-primary underline" :to="{ name: 'settings' }">SettingsView</RouterLink></li>
-        <li><RouterLink class="text-primary underline" :to="{ name: 'leaderboard' }">LeaderboardView</RouterLink></li>
-      </ul>
+      <p class="text-sm text-muted">Whole screens, as a child sees them on a phone. Draw on the practice screen to see the success state.</p>
+      <div class="grid gap-8 sm:grid-cols-2">
+        <article v-for="screen in screens" :key="screen.name" class="grid content-start gap-2">
+          <h3 class="font-semibold">{{ screen.name }}</h3>
+          <p class="text-sm text-muted">{{ screen.purpose }}</p>
+          <DemoScreen :component="App" :seed="screen.seed" :route="screen.route" :locale="demoLocale" />
+        </article>
+      </div>
     </section>
   </div>
 </template>

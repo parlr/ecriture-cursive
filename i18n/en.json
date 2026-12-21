@@ -57,5 +57,7 @@
   "practice-session-prompt": "Write “$1”",
   "settings-panel-threshold": "Minimum success threshold",
   "settings-panel-threshold-hint": "Likeness needed to move on to the next character, from $1 % to $2 %.",
-  "locale-select-label": "Language"
+  "locale-select-label": "Language",
+  "changelog-view-entry-0-2-0": "A “Write A” prompt guides the child, each success at 95 % (adjustable) throws confetti, and a flag picks the language.",
+  "changelog-view-entry-0-1-0": "Trace letters and digits over the Marelle LIGNES model: at 80 % likeness, the next one comes."
 }
