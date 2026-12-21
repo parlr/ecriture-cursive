@@ -38,4 +38,24 @@ describe('SettingsPanel', () => {
     await wrapper.find('[data-test=reset-score]').trigger('click')
     expect(users.current.total).toBe(0)
   })
+
+  it('says the settings belong to the current child', () => {
+    expect(mountPanel().find('[data-test=scope]').text()).toBe('settings-panel-scope(Ulysse)')
+  })
+
+  it('changes the theme color', async () => {
+    const wrapper = mountPanel()
+    await wrapper.findAll('[role=radio]')[1].trigger('click')
+    expect(useSettingsStore().color).not.toBe('#3b2fc9')
+  })
+
+  it('changes the language', async () => {
+    const wrapper = mountPanel()
+    await wrapper.find('select[aria-label=locale-select-label]').setValue('fr')
+    expect(useSettingsStore().locale).toBe('fr')
+  })
+
+  it('previews the model font', () => {
+    expect(mountPanel().find('[data-test=font-preview]').exists()).toBe(true)
+  })
 })

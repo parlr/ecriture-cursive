@@ -70,5 +70,11 @@
   "changelog-view-entry-0-3-0": "Touche la lettre de la consigne pour choisir le caractère à tracer dans la liste.",
   "practice-session-check": "Vérifier",
   "practice-session-try-again": "Efface et réessaie",
-  "changelog-view-entry-0-4-0": "Trace en entier puis touche « Vérifier » ; la liste des caractères montre 26 caractères par page."
+  "changelog-view-entry-0-4-0": "Trace en entier puis touche « Vérifier » ; la liste des caractères montre 26 caractères par page.",
+  "settings-view-title-user": "Réglages $1",
+  "settings-panel-scope": "Ces réglages ne valent que pour $1.",
+  "settings-panel-color": "Couleur",
+  "color-swatches-label": "Couleur de l’interface",
+  "font-preview-sample": "Le chat écrit 123",
+  "changelog-view-entry-0-5-0": "Chaque enfant a ses propres réglages : caractères, police, seuil, langue et couleur. Un aperçu montre la police choisie."
 }

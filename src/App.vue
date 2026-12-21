@@ -17,6 +17,16 @@ watch(
   },
   { immediate: true },
 )
+
+// The current child's color paints the interface; lighter tints derive from it in main.css.
+watch(
+  () => settings.color,
+  (color) => {
+    document.documentElement.style.setProperty('--color-primary', color)
+    document.querySelector('meta[name=theme-color]')?.setAttribute('content', color)
+  },
+  { immediate: true },
+)
 </script>
 
 <template>

@@ -4,6 +4,8 @@ import BaseButton from '@/components/atoms/BaseButton.vue'
 import BaseInput from '@/components/atoms/BaseInput.vue'
 import BaseRange from '@/components/atoms/BaseRange.vue'
 import CelebrationBurst from '@/components/atoms/CelebrationBurst.vue'
+import ColorSwatches from '@/components/atoms/ColorSwatches.vue'
+import FontPreview from '@/components/atoms/FontPreview.vue'
 import IconButton from '@/components/atoms/IconButton.vue'
 import LocaleSelect from '@/components/atoms/LocaleSelect.vue'
 import PracticePrompt from '@/components/atoms/PracticePrompt.vue'
@@ -27,6 +29,7 @@ import TopBar from '@/components/organisms/TopBar.vue'
 import TracingBoard from '@/components/organisms/TracingBoard.vue'
 import UserDialog from '@/components/organisms/UserDialog.vue'
 import WelcomeDialog from '@/components/organisms/WelcomeDialog.vue'
+import { DEFAULT_COLOR, THEME_COLORS } from '@/domain/colors.js'
 import { modelFontUrls } from '@/domain/fonts.js'
 import { LOCALES } from '@/domain/locales.js'
 import { useSettingsStore } from '@/stores/settings.js'
@@ -47,6 +50,7 @@ const fonts = modelFontUrls({ source: 'default' }, import.meta.env.BASE_URL)
 const lastScore = ref(null)
 const threshold = ref(95)
 const locale = ref('fr')
+const color = ref(DEFAULT_COLOR)
 const celebration = ref(0)
 const demoSucceeded = ref(false)
 const demoCharacters = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789']
@@ -105,6 +109,16 @@ const screens = [
           <CelebrationBurst :key="celebration" />
           <BaseButton label-key="practice-session-next" class="absolute top-2 left-2" @click="celebration++" />
         </div>
+      </article>
+      <article class="grid gap-2">
+        <h3 class="font-semibold">ColorSwatches</h3>
+        <p class="text-sm text-muted">Accent colour picker. Every swatch keeps white text readable.</p>
+        <ColorSwatches v-model="color" :colors="THEME_COLORS" />
+      </article>
+      <article class="grid gap-2">
+        <h3 class="font-semibold">FontPreview</h3>
+        <p class="text-sm text-muted">Sample text in the chosen font, under the font picker.</p>
+        <FontPreview :url="fonts.display" />
       </article>
       <article class="grid gap-2">
         <h3 class="font-semibold">IconButton</h3>

@@ -38,3 +38,15 @@ describe('App', () => {
     expect(document.documentElement.lang).toBe('fr')
   })
 })
+
+describe('App theme', () => {
+  it('paints the interface with the current child color', async () => {
+    const wrapper = await mountApp()
+    await wrapper.find('[role=dialog] input').setValue('Léa')
+    await wrapper.find('[role=dialog] form').trigger('submit')
+    const { useSettingsStore } = await import('../src/stores/settings.js')
+    useSettingsStore().setColor('#be185d')
+    await wrapper.vm.$nextTick()
+    expect(document.documentElement.style.getPropertyValue('--color-primary')).toBe('#be185d')
+  })
+})

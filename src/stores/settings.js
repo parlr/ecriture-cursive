@@ -1,60 +1,57 @@
 import { defineStore } from 'pinia'
-import { computed, reactive, toRefs, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import {
   CHARACTER_GROUPS,
-  DEFAULT_CHARACTERS,
   hasGroup,
   parseCharacters,
   toggleGroup as toggleGroupIn,
 } from '../domain/characters.js'
+import { isThemeColor } from '../domain/colors.js'
 import { resolveLocale } from '../domain/locales.js'
-import { DEFAULT_THRESHOLD, clampThreshold } from '../domain/threshold.js'
+import { clampThreshold } from '../domain/threshold.js'
+import { migrate, settingsFor, updateFor } from '../domain/userSettings.js'
 import { useStorage } from './storage.js'
+import { useUsersStore } from './users.js'
 
 const KEY = 'settings'
 
+/** Settings of the current child; before the first child exists, the defaults. */
 export const useSettingsStore = defineStore('settings', () => {
   const { load, save } = useStorage()
-  const state = reactive(
-    load(KEY, {
-      order: 'alphabetical',
-      characters: DEFAULT_CHARACTERS,
-      font: { source: 'default' },
-      threshold: DEFAULT_THRESHOLD,
-      locale: null,
-    }),
-  )
-  watch(state, () => save(KEY, state), { deep: true, flush: 'sync' })
+  const users = useUsersStore()
+  const state = ref(migrate(load(KEY, {})))
+  watch(state, () => save(KEY, state.value), { deep: true, flush: 'sync' })
 
-  const characterList = computed(() => parseCharacters(state.characters))
+  const current = computed(() => settingsFor(state.value, users.currentId))
+  const update = (patch) => (state.value = updateFor(state.value, users.currentId, patch))
+  const field = (name) => computed(() => current.value[name])
+
+  const characters = field('characters')
+  const characterList = computed(() => parseCharacters(characters.value))
   const groups = computed(() =>
-    Object.fromEntries(Object.keys(CHARACTER_GROUPS).map((g) => [g, hasGroup(state.characters, g)])),
+    Object.fromEntries(Object.keys(CHARACTER_GROUPS).map((g) => [g, hasGroup(characters.value, g)])),
   )
-
-  const activeLocale = computed(() => resolveLocale(state.locale, globalThis.navigator?.language))
-
-  const setOrder = (order) => (state.order = order)
-  const setCharacters = (text) => (state.characters = text)
-  const toggleGroup = (group, enabled) =>
-    (state.characters = toggleGroupIn(state.characters, group, enabled))
-  const setThreshold = (percent) => (state.threshold = clampThreshold(percent))
-  const setLocale = (code) => (state.locale = code)
-  const useDefaultFont = () => (state.font = { source: 'default' })
-  const useFontUrl = (url) => (state.font = { source: 'url', url: url.trim() })
-  const useFontFile = (name, url) => (state.font = { source: 'file', name, url })
+  const locale = field('locale')
+  const activeLocale = computed(() => resolveLocale(locale.value, globalThis.navigator?.language))
 
   return {
-    ...toRefs(state),
+    order: field('order'),
+    characters,
+    font: field('font'),
+    threshold: field('threshold'),
+    locale,
+    color: field('color'),
     characterList,
     groups,
     activeLocale,
-    setOrder,
-    setThreshold,
-    setLocale,
-    setCharacters,
-    toggleGroup,
-    useDefaultFont,
-    useFontUrl,
-    useFontFile,
+    setOrder: (order) => update({ order }),
+    setCharacters: (text) => update({ characters: text }),
+    toggleGroup: (group, enabled) => update({ characters: toggleGroupIn(characters.value, group, enabled) }),
+    setThreshold: (percent) => update({ threshold: clampThreshold(percent) }),
+    setLocale: (code) => update({ locale: code }),
+    setColor: (color) => isThemeColor(color) && update({ color }),
+    useDefaultFont: () => update({ font: { source: 'default' } }),
+    useFontUrl: (url) => update({ font: { source: 'url', url: url.trim() } }),
+    useFontFile: (name, url) => update({ font: { source: 'file', name, url } }),
   }
 })

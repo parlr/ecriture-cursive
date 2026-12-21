@@ -3,9 +3,16 @@ import { storeToRefs } from 'pinia'
 import { computed } from 'vue'
 import BaseButton from '@/components/atoms/BaseButton.vue'
 import BaseRange from '@/components/atoms/BaseRange.vue'
+import ColorSwatches from '@/components/atoms/ColorSwatches.vue'
+import FontPreview from '@/components/atoms/FontPreview.vue'
+import LocaleSelect from '@/components/atoms/LocaleSelect.vue'
+import UserAvatar from '@/components/atoms/UserAvatar.vue'
 import SegmentedControl from '@/components/atoms/SegmentedControl.vue'
 import CharacterPicker from '@/components/molecules/CharacterPicker.vue'
 import FontPicker from '@/components/molecules/FontPicker.vue'
+import { THEME_COLORS } from '@/domain/colors.js'
+import { modelFontUrls } from '@/domain/fonts.js'
+import { LOCALES } from '@/domain/locales.js'
 import { MAX_THRESHOLD, MIN_THRESHOLD } from '@/domain/threshold.js'
 import { useSettingsStore } from '@/stores/settings.js'
 import { useUsersStore } from '@/stores/users.js'
@@ -17,6 +24,9 @@ const { current } = storeToRefs(users)
 
 const order = computed({ get: () => settings.order, set: settings.setOrder })
 const threshold = computed({ get: () => settings.threshold, set: settings.setThreshold })
+const color = computed({ get: () => settings.color, set: settings.setColor })
+const locale = computed({ get: () => settings.activeLocale, set: settings.setLocale })
+const previewUrl = computed(() => modelFontUrls(font.value, import.meta.env.BASE_URL).display)
 const ORDERS = [
   { value: 'alphabetical', labelKey: 'settings-panel-alphabetical' },
   { value: 'random', labelKey: 'settings-panel-random' },
@@ -24,7 +34,11 @@ const ORDERS = [
 </script>
 
 <template>
-  <div class="grid gap-4">
+  <div class="grid grid-cols-1 gap-4">
+    <p v-if="current" class="flex items-center gap-3 rounded-2xl border-2 border-accent bg-white p-3 text-sm">
+      <UserAvatar :name="current.name" tone="accent" />
+      <span data-test="scope">{{ $i18n('settings-panel-scope', current.name) }}</span>
+    </p>
     <section class="rounded-2xl bg-soft p-4">
       <h2 class="mb-2 font-extrabold">{{ $i18n('settings-panel-order') }}</h2>
       <SegmentedControl v-model="order" :options="ORDERS" />
@@ -51,6 +65,15 @@ const ORDERS = [
         @use-url="settings.useFontUrl"
         @use-file="settings.useFontFile"
       />
+      <FontPreview data-test="font-preview" :url="previewUrl" class="mt-2" />
+    </section>
+    <section class="rounded-2xl bg-soft p-4">
+      <h2 class="mb-2 font-extrabold">{{ $i18n('settings-panel-color') }}</h2>
+      <ColorSwatches v-model="color" :colors="THEME_COLORS" />
+    </section>
+    <section class="flex items-center justify-between gap-2 rounded-2xl bg-soft p-4">
+      <h2 class="font-extrabold">{{ $i18n('locale-select-label') }}</h2>
+      <LocaleSelect v-model="locale" :locales="LOCALES" />
     </section>
     <section v-if="current" class="rounded-2xl bg-soft p-4">
       <h2 class="mb-2 font-extrabold">{{ $i18n('settings-panel-score', current.name) }}</h2>
