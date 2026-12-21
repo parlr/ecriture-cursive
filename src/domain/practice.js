@@ -1,0 +1,29 @@
+import { PASS_THRESHOLD } from './similarity.js'
+
+export function createPractice(queue) {
+  return { queue, index: 0, attempt: 1, status: 'tracing', score: null }
+}
+
+export const currentCharacter = (p) => p.queue[p.index]
+
+export function submitScore(p, score) {
+  if (p.status === 'success') return { practice: p, result: null }
+  if (score < PASS_THRESHOLD) return { practice: { ...p, score }, result: null }
+  return {
+    practice: { ...p, score, status: 'success' },
+    result: { firstTry: p.attempt === 1 },
+  }
+}
+
+export function retry(p) {
+  if (p.status === 'success') return { ...p, score: null }
+  return { ...p, attempt: p.attempt + 1, score: null }
+}
+
+export function nextCharacter(p) {
+  return { ...p, index: (p.index + 1) % p.queue.length, attempt: 1, status: 'tracing', score: null }
+}
+
+export function skip(p) {
+  return { practice: nextCharacter(p), result: { firstTry: false } }
+}
