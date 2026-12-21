@@ -48,11 +48,11 @@ describe('settings store', () => {
     expect(store.color).toBe('#be185d')
   })
 
-  it('moves the old device-wide settings to every child', () => {
-    localStorage.setItem('ecriture-cursive:settings', JSON.stringify({ order: 'random', threshold: 88 }))
-    setActivePinia(createPinia())
+  it('restores each child settings on the next visit', () => {
     useUsersStore().addUser('Ulysse')
-    expect(useSettingsStore()).toMatchObject({ order: 'random', threshold: 88 })
+    useSettingsStore().setThreshold(88)
+    setActivePinia(createPinia())
+    expect(useSettingsStore().threshold).toBe(88)
   })
 
   it('sets the success threshold inside 80-99 %', () => {
