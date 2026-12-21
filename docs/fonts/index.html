@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Polices cursives pour Ulysse</title>
+<meta name="claude:search" content="Comparateur de cinq polices d'écriture cursive scolaire pour une application d'entraînement à l'écriture. Chaque carte montre un prénom, l'alphabet en majuscules et minuscules, les chiffres et une lettre modèle en gris clair sur des lignes de cahier. On choisit la police qui servira de modèle à repasser.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playwrite+FR+Moderne&family=Playwrite+FR+Trad&family=Playwrite+BE+WAL&family=Playwrite+CA&family=Learning+Curve:wght@400;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#1b1830);--card:light-dark(#fff,#262242);--ink:light-dark(#1d1a33,#f4f1ff);--mut:light-dark(#5d587a,#b9b3d9);--line:light-dark(#9ec5ff,#3d5b8f);--red:light-dark(#ef8c8c,#a25858);--ghost:light-dark(#cfcfd6,#57537a);--acc:#ff6b3d;--band:#3b2fc9}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--band);color:#fff;padding:28px 16px 34px}
+header div,main{max-width:1240px;margin:auto}
+h1{font:800 clamp(32px,6vw,48px)/1.05 Nunito,sans-serif;margin:0 0 10px}
+header p{margin:0;max-width:62ch;opacity:.92}
+main{padding:24px 16px 48px;display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr))}
+article{background:var(--card);border-radius:18px;padding:18px;box-shadow:0 2px 0 #0001,0 8px 24px #3b2fc914;display:grid;gap:10px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+h2{font-size:20px;margin:0}
+.n{font-weight:800;color:var(--acc);margin-right:6px}
+.tag{font-size:13px;color:var(--mut)}
+.sheet{position:relative;height:150px;border-radius:10px;overflow:hidden;display:flex;align-items:center;gap:22px;padding-left:56px;
+ background:repeating-linear-gradient(to bottom,transparent 0 23px,var(--line) 23px 24px);border-left:3px solid var(--red)}
+.sheet span{font-size:92px;line-height:1;color:var(--ghost)}
+.sheet .hint{position:absolute;right:10px;bottom:6px;font:13px Nunito,sans-serif;color:var(--mut)}
+.row{font-size:24px;line-height:1.6;overflow-wrap:anywhere}
+.name{font-size:38px}
+ul{margin:0;padding-left:20px;color:var(--mut);font-size:15px}
+footer{max-width:1240px;margin:auto;padding:0 16px 40px;color:var(--mut);font-size:14px}
+</style>
+</head>
+<body>
+<header><div><h1>Quelle écriture pour Ulysse ?</h1><p>Cinq polices cursives, toutes libres (licence OFL), donc utilisables aussi dans une future app Android/iOS. La lettre en gris clair montre le modèle à repasser.</p></div></header>
+<main id="list"></main>
+<footer>Les modèles « Playwrite » existent aussi en version « Guides », avec les lignes d'écriture intégrées.</footer>
+<script>
+{
+const fonts=[
+ ['Playwrite FR Moderne','Modèle scolaire français actuel','Proche de ce qu’on enseigne en CP aujourd’hui.|Majuscules simplifiées, faciles à reproduire.|Mon choix recommandé.'],
+ ['Playwrite FR Trad','Modèle scolaire français traditionnel','Cursive « à l’ancienne », boucles marquées.|Majuscules ornées, plus difficiles pour un débutant.'],
+ ['Playwrite BE WAL','Modèle scolaire belge (Wallonie)','Cursive francophone, plus droite et ronde.|Bonne lisibilité des minuscules.'],
+ ['Playwrite CA','Modèle scolaire canadien','Inclinaison légère, formes simples.|Majuscules proches de l’écriture d’imprimerie.'],
+ ['Learning Curve','Cursive d’apprentissage générale','Trait régulier, pensé pour l’enseignement.|Style anglo-saxon, moins proche du cahier français.']
+];
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+document.getElementById('list').innerHTML=fonts.map(([f,t,notes],i)=>`
+<article>
+ <div class="top"><h2><span class="n">${i+1}</span>${esc(f)}</h2><span class="tag">${esc(t)}</span></div>
+ <div class="sheet" style="font-family:'${f}',cursive"><span>A</span><span>a</span><span>g</span><span>7</span><span class="hint">modèle à repasser</span></div>
+ <div class="row name" style="font-family:'${f}',cursive">Ulysse</div>
+ <div class="row" style="font-family:'${f}',cursive">ABCDEFGHIJKLMNOPQRSTUVWXYZ</div>
+ <div class="row" style="font-family:'${f}',cursive">abcdefghijklmnopqrstuvwxyz</div>
+ <div class="row" style="font-family:'${f}',cursive">0123456789</div>
+ <ul>${notes.split('|').map(n=>`<li>${esc(n)}</li>`).join('')}</ul>
+</article>`).join('');
+}
+</script>
+</body>
+</html>
