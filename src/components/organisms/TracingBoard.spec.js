@@ -6,29 +6,36 @@ const fonts = { display: '/d.woff2', mask: '/m.woff2' }
 
 // jsdom has no canvas: a stub context lets the board draw and grade.
 let pens = []
-const stubContext = () => {
+let byCanvas = new WeakMap()
+// Like a real canvas, each canvas keeps one context.
+function stubContext() {
+  if (byCanvas.has(this)) return byCanvas.get(this)
   const pen = {
-  setTransform() {}, beginPath() {}, moveTo() {}, lineTo() {}, stroke() {}, clearRect() {}, fillText() {}, drawImage() {},
+  setTransform() {}, beginPath() {}, moveTo: vi.fn(), lineTo() {}, stroke() {}, clearRect: vi.fn(), fillText() {}, drawImage() {},
   measureText: () => ({ width: 50, actualBoundingBoxAscent: 70, actualBoundingBoxDescent: 30, actualBoundingBoxLeft: 0, actualBoundingBoxRight: 50 }),
   getImageData: (x, y, w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }),
   }
   pens.push(pen)
+  byCanvas.set(this, pen)
   return pen
 }
 beforeEach(() => {
   pens = []
+  byCanvas = new WeakMap()
   vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(stubContext)
   vi.spyOn(Element.prototype, 'setPointerCapture').mockImplementation(() => {})
 })
 afterEach(() => vi.restoreAllMocks())
 
-async function drawStroke(wrapper) {
+async function drawStroke(wrapper, at = 10) {
   await flushPromises() // fonts load, then the board renders
   const canvas = wrapper.find('canvas[aria-label]')
-  await canvas.trigger('pointerdown', { clientX: 10, clientY: 10 })
-  await canvas.trigger('pointermove', { clientX: 20, clientY: 20 })
+  await canvas.trigger('pointerdown', { clientX: at, clientY: at })
+  await canvas.trigger('pointermove', { clientX: at + 10, clientY: at + 10 })
   await canvas.trigger('pointerup')
 }
+
+const drawPen = () => pens[1] // pens[0] draws the model, pens[1] the child's ink
 
 describe('TracingBoard', () => {
   it('names the drawing area after the character to trace', () => {
@@ -67,5 +74,40 @@ describe('TracingBoard', () => {
     await flushPromises()
     await wrapper.setProps({ ink: '#2e7d32' })
     expect(pens.at(-1).strokeStyle).toBe('#2e7d32')
+  })
+
+  it('undoes the last stroke and redraws the ones before it', async () => {
+    const wrapper = mount(TracingBoard, { props: { character: 'a', fonts } })
+    await drawStroke(wrapper, 10)
+    await drawStroke(wrapper, 50)
+    drawPen().moveTo.mockClear()
+    drawPen().clearRect.mockClear()
+    wrapper.vm.undo()
+    expect(drawPen().clearRect).toHaveBeenCalled()
+    expect(drawPen().moveTo.mock.calls).toEqual([[10, 10]])
+    expect(wrapper.emitted('undone')).toEqual([[1]])
+  })
+
+  it('undoes stroke after stroke, down to a blank board that has nothing to check', async () => {
+    const wrapper = mount(TracingBoard, { props: { character: 'a', fonts } })
+    await drawStroke(wrapper)
+    wrapper.vm.undo()
+    wrapper.vm.undo()
+    expect(wrapper.emitted('undone')).toEqual([[0], [0]])
+    wrapper.vm.check()
+    expect(wrapper.emitted('score')).toBeUndefined()
+  })
+
+  it('ignores a second finger, such as a palm, while a stroke is in progress', async () => {
+    const wrapper = mount(TracingBoard, { props: { character: 'a', fonts } })
+    await flushPromises()
+    const canvas = wrapper.find('canvas[aria-label]')
+    await canvas.trigger('pointerdown', { pointerId: 1, clientX: 10, clientY: 10 })
+    await canvas.trigger('pointerdown', { pointerId: 2, clientX: 90, clientY: 90 })
+    await canvas.trigger('pointerup', { pointerId: 2 })
+    expect(wrapper.emitted('stroke')).toBeUndefined()
+    await canvas.trigger('pointerup', { pointerId: 1 })
+    expect(wrapper.emitted('stroke')).toHaveLength(1)
+    expect(drawPen().moveTo.mock.calls).toEqual([[10, 10]])
   })
 })

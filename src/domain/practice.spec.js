@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { addStroke, createPractice, currentCharacter, jumpTo, nextCharacter, retry, skip, submitScore } from './practice.js'
+import { addStroke, createPractice, currentCharacter, jumpTo, nextCharacter, retry, skip, submitScore, undoStroke } from './practice.js'
 
 describe('practice', () => {
   const start = () => createPractice(['a', 'b'])
@@ -85,5 +85,21 @@ describe('after a failed check', () => {
   it('a stroke changes nothing once the character succeeded', () => {
     const done = submitScore(createPractice(['a']), 0.99).practice
     expect(addStroke(done)).toBe(done)
+  })
+
+  it('undoing a stroke allows another check while some ink is left, in the same attempt', () => {
+    expect(undoStroke(failed(), true)).toMatchObject({ status: 'tracing', attempt: 1, score: null })
+  })
+
+  it('undoing the last stroke leaves the failed check as it is', () => {
+    const p = failed()
+    expect(undoStroke(p, false)).toBe(p)
+  })
+})
+
+describe('undoing a stroke', () => {
+  it('changes nothing while tracing', () => {
+    const p = createPractice(['a'])
+    expect(undoStroke(p, true)).toBe(p)
   })
 })

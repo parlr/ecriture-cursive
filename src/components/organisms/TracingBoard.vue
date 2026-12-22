@@ -10,7 +10,7 @@ const props = defineProps({
   fonts: { type: Object, required: true },
   ink: { type: String, default: '#6236ff' },
 })
-const emit = defineEmits(['score', 'cleared', 'stroke'])
+const emit = defineEmits(['score', 'cleared', 'stroke', 'undone'])
 
 const GRADING_SCALE = 0.25
 const GHOST = '#c9c7d6'
@@ -25,8 +25,10 @@ const fontError = ref(false)
 const families = { display: 'cursive', mask: 'cursive' }
 let layout = null
 let size = { width: 0, height: 0 }
-let drawing = false
-let hasInk = false
+// Each stroke is the list of points from finger down to finger up, so the last one can be undone.
+let strokes = []
+// The finger drawing the current stroke; any other touch meanwhile, such as a palm, is ignored.
+let activePointer = null
 let observer = null
 
 const context = (canvas) => canvas?.getContext?.('2d') ?? null
@@ -79,7 +81,8 @@ function render() {
     pen.lineJoin = 'round'
     pen.strokeStyle = props.ink
   }
-  hasInk = false
+  strokes = []
+  activePointer = null
 }
 
 async function loadFonts() {
@@ -119,42 +122,70 @@ function point(event) {
   return [event.clientX - rect.left, event.clientY - rect.top]
 }
 
+const pointerOf = (event) => event.pointerId ?? 0
+const isActive = (event) => activePointer !== null && pointerOf(event) === activePointer
+
 function start(event) {
+  if (activePointer !== null) return
   const pen = context(drawCanvas.value)
   if (!pen) return
-  drawing = true
+  activePointer = pointerOf(event)
   drawCanvas.value.setPointerCapture?.(event.pointerId)
+  const at = point(event)
+  strokes.push([at])
   pen.beginPath()
-  pen.moveTo(...point(event))
-  pen.lineTo(...point(event))
+  pen.moveTo(...at)
+  pen.lineTo(...at)
   pen.stroke()
-  hasInk = true
 }
 
 function move(event) {
-  if (!drawing) return
+  if (!isActive(event)) return
+  const at = point(event)
+  strokes.at(-1).push(at)
   const pen = context(drawCanvas.value)
-  pen.lineTo(...point(event))
+  pen.lineTo(...at)
   pen.stroke()
 }
 
-function end() {
-  if (!drawing) return
-  drawing = false
-  if (hasInk) emit('stroke')
+function end(event) {
+  if (!isActive(event)) return
+  activePointer = null
+  emit('stroke')
 }
 
 function check() {
-  if (hasInk) grade()
+  if (strokes.length) grade()
+}
+
+function redraw() {
+  const pen = context(drawCanvas.value)
+  if (!pen) return
+  pen.clearRect(0, 0, size.width, size.height)
+  for (const [first, ...rest] of strokes) {
+    pen.beginPath()
+    pen.moveTo(...first)
+    for (const at of [first, ...rest]) pen.lineTo(...at)
+    pen.stroke()
+  }
+}
+
+/** Removes the last stroke and reports how many are left. */
+function undo() {
+  if (activePointer !== null) return
+  strokes.pop()
+  redraw()
+  emit('undone', strokes.length)
 }
 
 function clear() {
   context(drawCanvas.value)?.clearRect(0, 0, size.width, size.height)
-  hasInk = false
+  strokes = []
+  activePointer = null
   emit('cleared')
 }
 
-defineExpose({ clear, check })
+defineExpose({ clear, check, undo })
 
 onMounted(() => {
   loadFonts()

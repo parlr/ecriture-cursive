@@ -8,6 +8,7 @@ import {
   SkipForward,
   Trash2,
   Trophy,
+  Undo,
   X,
 } from '@lucide/vue'
 
@@ -20,6 +21,7 @@ export const ICONS = {
   previous: ChevronLeft,
   next: ChevronRight,
   broom: BroomSparkles,
+  undo: Undo,
   skip: SkipForward,
   plus: Plus,
   trash: Trash2,

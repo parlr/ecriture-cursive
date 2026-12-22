@@ -18,7 +18,8 @@
   "user-dialog-add": "Button that adds a new user.",
   "user-dialog-hint": "Help text in the user dialog.",
   "practice-session-progress": "Accessible label of the progress bar.",
-  "practice-session-clear": "Button that clears the drawing and starts a new attempt.",
+  "practice-session-undo": "Button under the tracing area that removes the last stroke, without starting a new attempt.",
+  "practice-session-clear-hold": "Accessible label and tooltip of the round broom button on the tracing area: a 2 second long press clears the drawing and starts a new attempt.",
   "practice-session-skip": "Button that skips the current character.",
   "practice-session-next": "Button that moves to the next character after a success.",
   "practice-session-success": "Message after a successful tracing that needed several attempts.",
@@ -86,5 +87,6 @@
   "changelog-view-entry-0-6-0": "Changelog entry for version 0.6.0: add button, settings gear and swipe to delete.",
   "settings-panel-name": "Title of the section that renames the current child in SettingsPanel.",
   "settings-panel-name-save": "Button that saves the new first name.",
-  "changelog-view-entry-0-7-0": "Changelog entry for version 0.7.0: kid-friendly colours, Lucide icons, labelled clear and skip buttons, language flag buttons, simpler wording."
+  "changelog-view-entry-0-7-0": "Changelog entry for version 0.7.0: kid-friendly colours, Lucide icons, labelled clear and skip buttons, language flag buttons, simpler wording.",
+  "changelog-view-entry-0-8-0": "Changelog entry for version 0.8.0: undo the last stroke, clear with a long press, a second finger is ignored while drawing."
 }

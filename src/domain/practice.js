@@ -39,3 +39,9 @@ export function jumpTo(p, index) {
   if (index < 0 || index >= p.queue.length) return p
   return { ...p, index, attempt: 1, status: 'tracing', score: null }
 }
+
+/** Undoing a stroke after a failed check allows another check while some ink is left, in the same attempt. */
+export function undoStroke(p, inkLeft) {
+  if (p.status !== 'failed' || !inkLeft) return p
+  return { ...p, status: 'tracing', score: null }
+}

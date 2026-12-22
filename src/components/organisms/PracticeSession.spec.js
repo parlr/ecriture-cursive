@@ -8,10 +8,10 @@ import PracticeSession from './PracticeSession.vue'
 const TracingBoardStub = {
   name: 'TracingBoard',
   props: ['character', 'fonts'],
-  emits: ['score', 'cleared', 'stroke'],
+  emits: ['score', 'cleared', 'stroke', 'undone'],
   template: '<div data-test="board">{{ character }}</div>',
-  data: () => ({ checks: 0 }),
-  methods: { clear() {}, check() { this.checks++ } },
+  data: () => ({ checks: 0, clears: 0, undos: 0 }),
+  methods: { clear() { this.clears++ }, check() { this.checks++ }, undo() { this.undos++ } },
 }
 
 function mountSession() {
@@ -180,5 +180,63 @@ describe('PracticeSession', () => {
     board().vm.$emit('score', 0.97)
     await flushPromises()
     expect(wrapper.find('[data-test=success-toast]').classes()).toContain('animate-toast-in')
+  })
+
+  it('undoes the last stroke from the undo button, enabled once there is a stroke', async () => {
+    const { wrapper, board } = mountSession()
+    const undo = () => wrapper.find('[data-test=undo]')
+    expect(undo().attributes('disabled')).toBeDefined()
+    board().vm.$emit('stroke')
+    await flushPromises()
+    await undo().trigger('click')
+    expect(board().vm.undos).toBe(1)
+  })
+
+  it('disables undo and check once the last stroke is undone', async () => {
+    const { wrapper, board } = mountSession()
+    board().vm.$emit('stroke')
+    board().vm.$emit('undone', 0)
+    await flushPromises()
+    expect(wrapper.find('[data-test=undo]').attributes('disabled')).toBeDefined()
+    expect(wrapper.find('[data-test=check]').attributes('disabled')).toBeDefined()
+  })
+
+  it('after a failed check, undoing a stroke allows another check and keeps the first try', async () => {
+    const { users, wrapper, board } = mountSession()
+    board().vm.$emit('stroke')
+    board().vm.$emit('stroke')
+    board().vm.$emit('score', 0.9)
+    board().vm.$emit('undone', 1)
+    await flushPromises()
+    expect(wrapper.find('[data-test=check]').attributes('disabled')).toBeUndefined()
+    board().vm.$emit('score', 0.96)
+    await flushPromises()
+    expect(users.current).toMatchObject({ firstTry: 1, total: 1 })
+  })
+
+  it('clears the board only after a long press on the clear button', async () => {
+    vi.useFakeTimers()
+    try {
+      const { wrapper, board } = mountSession()
+      const clear = wrapper.find('[data-test=clear]')
+      expect(clear.attributes('aria-label')).toBe('practice-session-clear-hold')
+      await clear.trigger('pointerdown')
+      await clear.trigger('pointerup')
+      expect(board().vm.clears).toBe(0)
+      await clear.trigger('pointerdown')
+      vi.advanceTimersByTime(2000)
+      expect(board().vm.clears).toBe(1)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('on success, removes the clear and undo buttons', async () => {
+    const { wrapper, board } = mountSession()
+    board().vm.$emit('stroke')
+    board().vm.$emit('score', 0.97)
+    await flushPromises()
+    expect(wrapper.find('[data-test=clear]').exists()).toBe(false)
+    expect(wrapper.find('[data-test=undo]').exists()).toBe(false)
   })
 })

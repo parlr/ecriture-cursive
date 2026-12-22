@@ -6,6 +6,7 @@ import BaseRange from '@/components/atoms/BaseRange.vue'
 import CelebrationBurst from '@/components/atoms/CelebrationBurst.vue'
 import ColorSwatches from '@/components/atoms/ColorSwatches.vue'
 import FontPreview from '@/components/atoms/FontPreview.vue'
+import HoldButton from '@/components/atoms/HoldButton.vue'
 import IconButton from '@/components/atoms/IconButton.vue'
 import LocaleToggle from '@/components/atoms/LocaleToggle.vue'
 import PracticePrompt from '@/components/atoms/PracticePrompt.vue'
@@ -55,6 +56,7 @@ const color = ref(DEFAULT_COLOR)
 const deleteOpen = ref(false)
 const celebration = ref(0)
 const demoSucceeded = ref(false)
+const demoHolds = ref(0)
 const demoCharacters = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789']
 const pickedIndex = ref(4)
 const dialogOpen = ref(false)
@@ -90,7 +92,7 @@ const screens = [
         <p class="text-sm text-muted">Main and secondary actions.</p>
         <div class="flex flex-wrap gap-2">
           <BaseButton label-key="practice-session-next" />
-          <BaseButton variant="secondary" label-key="practice-session-clear" />
+          <BaseButton variant="secondary" label-key="practice-session-undo" />
           <BaseButton label-key="welcome-dialog-start" disabled />
         </div>
       </article>
@@ -121,6 +123,11 @@ const screens = [
         <h3 class="font-semibold">FontPreview</h3>
         <p class="text-sm text-muted">Sample text in the chosen font, under the font picker.</p>
         <FontPreview :url="fonts.display" />
+      </article>
+      <article class="grid gap-2">
+        <h3 class="font-semibold">HoldButton</h3>
+        <p class="text-sm text-muted">Round button that must be held for 2 s: water fills it, then it acts. Released early, it drains. Clears the tracing board.</p>
+        <div><HoldButton icon="broom" label-key="practice-session-clear-hold" @hold="demoHolds++" /> <span class="text-sm text-muted">{{ demoHolds }}</span></div>
       </article>
       <article class="grid gap-2">
         <h3 class="font-semibold">IconButton</h3>
@@ -241,11 +248,11 @@ const screens = [
       </article>
       <article class="grid gap-2">
         <h3 class="font-semibold">PracticeActions</h3>
-        <p class="text-sm text-muted">Clear and skip (15 % each) around the check button; on success, next grows over skip.</p>
+        <p class="text-sm text-muted">Undo and skip (24 % each) around the check button; undo is greyed out on a blank board. On success, next grows over both.</p>
         <div class="grid max-w-sm gap-2 rounded-xl bg-white">
-          <PracticeActions :can-check="false" :succeeded="false" />
-          <PracticeActions :can-check="true" :succeeded="false" />
-          <PracticeActions :can-check="true" :succeeded="demoSucceeded" @next="demoSucceeded = false" @check="demoSucceeded = true" />
+          <PracticeActions :can-check="false" :can-undo="false" :succeeded="false" />
+          <PracticeActions :can-check="true" :can-undo="true" :succeeded="false" />
+          <PracticeActions :can-check="true" :can-undo="true" :succeeded="demoSucceeded" @next="demoSucceeded = false" @check="demoSucceeded = true" />
         </div>
       </article>
       <article class="grid gap-2">
