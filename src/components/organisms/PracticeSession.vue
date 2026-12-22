@@ -3,6 +3,7 @@ import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import CelebrationBurst from '@/components/atoms/CelebrationBurst.vue'
 import PracticePrompt from '@/components/atoms/PracticePrompt.vue'
 import ProgressBar from '@/components/atoms/ProgressBar.vue'
+import HoldButton from '@/components/atoms/HoldButton.vue'
 import ResultBadge from '@/components/atoms/ResultBadge.vue'
 import CharacterDialog from '@/components/molecules/CharacterDialog.vue'
 import PracticeActions from '@/components/molecules/PracticeActions.vue'
@@ -17,6 +18,7 @@ import {
   retry,
   skip as skipCharacter,
   submitScore,
+  undoStroke,
 } from '@/domain/practice.js'
 import { toRatio } from '@/domain/threshold.js'
 import { useSettingsStore } from '@/stores/settings.js'
@@ -31,7 +33,9 @@ const practice = ref(newPractice())
 const turn = ref(0)
 const board = ref(null)
 const picking = ref(false)
-const hasInk = ref(false)
+// Strokes on the board, so undo and check know when it is blank.
+const strokes = ref(0)
+const hasInk = computed(() => strokes.value > 0)
 
 const character = computed(() => currentCharacter(practice.value))
 const fonts = computed(() => modelFontUrls(settings.font, import.meta.env.BASE_URL))
@@ -39,6 +43,7 @@ const succeeded = computed(() => practice.value.status === 'success')
 const firstTrySuccess = computed(() => succeeded.value && practice.value.attempt === 1)
 const failed = computed(() => practice.value.status === 'failed')
 const canCheck = computed(() => hasInk.value && practice.value.status === 'tracing')
+const canUndo = computed(() => hasInk.value && !succeeded.value)
 
 // The success message steps aside after a while, or when touched; "next" stays.
 const TOAST_MS = 5000
@@ -57,7 +62,7 @@ watch(succeeded, (now) => {
 onBeforeUnmount(() => clearTimeout(toastTimer))
 
 // A new character starts on a blank board.
-watch(turn, () => (hasInk.value = false))
+watch(turn, () => (strokes.value = 0))
 
 watch(
   () => [settings.characters, settings.order],
@@ -80,12 +85,17 @@ function onScore(score) {
 }
 
 function onStroke() {
-  hasInk.value = true
+  strokes.value++
   practice.value = addStroke(practice.value)
 }
 
+function onUndone(left) {
+  strokes.value = left
+  practice.value = undoStroke(practice.value, left > 0)
+}
+
 function onCleared() {
-  hasInk.value = false
+  strokes.value = 0
   practice.value = retry(practice.value)
 }
 const next = () => moveOn(nextCharacter(practice.value))
@@ -130,6 +140,16 @@ function skip() {
         @score="onScore"
         @stroke="onStroke"
         @cleared="onCleared"
+        @undone="onUndone"
+      />
+      <!-- A long press clears everything, so a palm cannot wipe the board by accident. -->
+      <HoldButton
+        v-if="!succeeded"
+        data-test="clear"
+        icon="broom"
+        label-key="practice-session-clear-hold"
+        class="absolute bottom-3 left-6 z-10"
+        @hold="board?.clear()"
       />
       <CelebrationBurst v-if="succeeded" />
       <div
@@ -146,7 +166,7 @@ function skip() {
         v-if="failed"
         data-test="retry-toast"
         role="status"
-        class="absolute inset-x-6 bottom-3 flex animate-toast-in items-center justify-between gap-3 rounded-2xl bg-accent px-4 py-3 font-extrabold text-white motion-reduce:animate-none"
+        class="absolute right-6 bottom-3 left-22 flex animate-toast-in items-center justify-between gap-3 rounded-2xl bg-accent px-4 py-3 font-extrabold text-white motion-reduce:animate-none"
       >
         <span>{{ $i18n('practice-session-try-again') }}</span>
         <ResultBadge :score="practice.score" tone="retry" />
@@ -154,8 +174,9 @@ function skip() {
     </div>
     <PracticeActions
       :can-check="canCheck"
+      :can-undo="canUndo"
       :succeeded="succeeded"
-      @clear="board?.clear()"
+      @undo="board?.undo()"
       @check="board?.check()"
       @skip="skip"
       @next="next"
