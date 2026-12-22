@@ -110,4 +110,49 @@ describe('TracingBoard', () => {
     expect(wrapper.emitted('stroke')).toHaveLength(1)
     expect(drawPen().moveTo.mock.calls).toEqual([[10, 10]])
   })
+
+  describe('when the board changes size, such as entering fullscreen', () => {
+    let box
+    let resized
+    beforeEach(() => {
+      box = { left: 0, top: 0, width: 200, height: 100 }
+      vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(() => ({ ...box }))
+      vi.stubGlobal(
+        'ResizeObserver',
+        class {
+          constructor(callback) {
+            resized = callback
+          }
+          observe() {}
+          disconnect() {}
+        },
+      )
+    })
+    afterEach(() => vi.unstubAllGlobals())
+
+    async function resizeTo(width, height) {
+      box = { ...box, width, height }
+      drawPen().moveTo.mockClear()
+      resized()
+    }
+
+    // At 200 × 100 the glyph is 94 px tall, centred on x 100, baseline 69; at 400 × 200, twice that.
+    it('keeps the ink on the letter, scaled with it', async () => {
+      const wrapper = mount(TracingBoard, { props: { character: 'a', fonts } })
+      await drawStroke(wrapper, 90) // 10 px left of the centre, 21 px under the baseline
+      await resizeTo(400, 200)
+      expect(drawPen().moveTo.mock.calls).toEqual([[180, 180]])
+      expect(drawPen().lineWidth).toBe(13)
+    })
+
+    it('can still undo and check the ink it kept', async () => {
+      const wrapper = mount(TracingBoard, { props: { character: 'a', fonts } })
+      await drawStroke(wrapper, 100)
+      await resizeTo(400, 200)
+      wrapper.vm.check()
+      expect(wrapper.emitted('score')).toHaveLength(1)
+      wrapper.vm.undo()
+      expect(wrapper.emitted('undone')).toEqual([[0]])
+    })
+  })
 })

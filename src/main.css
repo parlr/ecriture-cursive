@@ -91,3 +91,25 @@
 #app {
   height: 100dvh;
 }
+
+/*
+ * Kids pinch, double-tap and pull the page by accident: lock zoom and those gestures on every
+ * screen (#13). Scrolling stays; the board (touch-none) and swipe-to-delete (touch-pan-y) narrow
+ * this further. Safari also needs the gesturestart listener in services/zoomLock.js.
+ */
+html {
+  touch-action: pan-x pan-y;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* A name still has to be typed and corrected. */
+input,
+textarea {
+  user-select: text;
+  -webkit-user-select: text;
+}

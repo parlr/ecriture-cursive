@@ -6,6 +6,7 @@ describe('ChangelogView', () => {
   it('translates every entry, newest first', () => {
     const items = mount(ChangelogView).findAll('li')
     expect(items.map((li) => li.find('p:last-child').text())).toEqual([
+      'changelog-view-entry-0-9-0',
       'changelog-view-entry-0-8-0',
       'changelog-view-entry-0-7-0',
       'changelog-view-entry-0-6-0',

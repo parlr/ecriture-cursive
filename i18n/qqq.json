@@ -88,5 +88,8 @@
   "settings-panel-name": "Title of the section that renames the current child in SettingsPanel.",
   "settings-panel-name-save": "Button that saves the new first name.",
   "changelog-view-entry-0-7-0": "Changelog entry for version 0.7.0: kid-friendly colours, Lucide icons, labelled clear and skip buttons, language flag buttons, simpler wording.",
-  "changelog-view-entry-0-8-0": "Changelog entry for version 0.8.0: undo the last stroke, clear with a long press, a second finger is ignored while drawing."
+  "changelog-view-entry-0-8-0": "Changelog entry for version 0.8.0: undo the last stroke, clear with a long press, a second finger is ignored while drawing.",
+  "fullscreen-button-enter": "Accessible label and tooltip of the round button at the bottom right of the tracing area that puts the whole app in full screen.",
+  "fullscreen-button-exit": "Accessible label and tooltip of the same round button while the app is in full screen: it leaves full screen.",
+  "changelog-view-entry-0-9-0": "Changelog entry for version 0.9.0: full screen button on the practice screen, zoom and accidental gestures locked, ink kept when the board changes size."
 }
