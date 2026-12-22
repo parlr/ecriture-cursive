@@ -1,6 +1,7 @@
 <script setup>
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import CelebrationBurst from '@/components/atoms/CelebrationBurst.vue'
+import FullscreenButton from '@/components/atoms/FullscreenButton.vue'
 import PracticePrompt from '@/components/atoms/PracticePrompt.vue'
 import ProgressBar from '@/components/atoms/ProgressBar.vue'
 import HoldButton from '@/components/atoms/HoldButton.vue'
@@ -151,12 +152,16 @@ function skip() {
         class="absolute bottom-3 left-6 z-10"
         @hold="board?.clear()"
       />
+      <!-- Above skip, and still there after a success, when next takes the whole row. -->
+      <div data-test="fullscreen" class="absolute right-6 bottom-3 z-10">
+        <FullscreenButton />
+      </div>
       <CelebrationBurst v-if="succeeded" />
       <div
         v-if="succeeded && toastVisible"
         data-test="success-toast"
         role="status"
-        class="absolute inset-x-6 bottom-3 flex animate-toast-in cursor-pointer items-center justify-between gap-3 rounded-2xl bg-ok px-4 py-3 font-extrabold text-white motion-reduce:animate-none"
+        class="absolute inset-x-6 bottom-3 z-20 flex animate-toast-in cursor-pointer items-center justify-between gap-3 rounded-2xl bg-ok px-4 py-3 font-extrabold text-white motion-reduce:animate-none"
         @click="hideToast"
       >
         <span>{{ $i18n(firstTrySuccess ? 'practice-session-success-first-try' : 'practice-session-success') }}</span>
@@ -166,7 +171,7 @@ function skip() {
         v-if="failed"
         data-test="retry-toast"
         role="status"
-        class="absolute right-6 bottom-3 left-22 flex animate-toast-in items-center justify-between gap-3 rounded-2xl bg-accent px-4 py-3 font-extrabold text-white motion-reduce:animate-none"
+        class="absolute inset-x-6 bottom-3 z-20 flex animate-toast-in items-center justify-between gap-3 rounded-2xl bg-accent px-4 py-3 font-extrabold text-white motion-reduce:animate-none"
       >
         <span>{{ $i18n('practice-session-try-again') }}</span>
         <ResultBadge :score="practice.score" tone="retry" />

@@ -3,6 +3,8 @@ import {
   BroomSparkles,
   ChevronLeft,
   ChevronRight,
+  Expand,
+  Minimize2,
   Plus,
   Settings,
   SkipForward,
@@ -24,5 +26,7 @@ export const ICONS = {
   undo: Undo,
   skip: SkipForward,
   plus: Plus,
+  expand: Expand,
+  minimize: Minimize2,
   trash: Trash2,
 }

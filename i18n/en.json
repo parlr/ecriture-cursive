@@ -88,5 +88,8 @@
   "settings-panel-name": "First name",
   "settings-panel-name-save": "Save",
   "changelog-view-entry-0-7-0": "Brighter colours, new icons, “Clear” and “Skip” written on their buttons, a flag button for each language, and simpler words.",
-  "changelog-view-entry-0-8-0": "An “Undo” button removes the last stroke, as many times as needed. To clear everything, keep your finger on the broom until it fills with water. A second finger put down during a stroke is ignored."
+  "changelog-view-entry-0-8-0": "An “Undo” button removes the last stroke, as many times as needed. To clear everything, keep your finger on the broom until it fills with water. A second finger put down during a stroke is ignored.",
+  "fullscreen-button-enter": "Full screen",
+  "fullscreen-button-exit": "Exit full screen",
+  "changelog-view-entry-0-9-0": "A round button, at the bottom right of the drawing area, puts the app in full screen. Zoom and accidental gestures (pinch, double tap, pulling the page) are blocked on every screen. The ink stays in place when the screen size changes."
 }

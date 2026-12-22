@@ -52,6 +52,11 @@ Les deux tolèrent un petit décalage. Le score est leur moyenne harmonique ; 95
 Le score est calculé quand l'enfant touche « Vérifier ». Sous le seuil, « Vérifier » est grisé jusqu'au trait suivant.
 « Annuler » retire le dernier trait, autant de fois qu'il faut, sans compter un nouvel essai : la paume posée par erreur ne coûte rien. « Effacer », le balai rond dans la zone de dessin, demande un appui long de 2 s et compte un nouvel essai. Un deuxième doigt posé pendant un trait est ignoré.
 
+### Écran tactile
+
+Le zoom est bloqué sur tous les écrans : viewport `user-scalable=no`, `touch-action: pan-x pan-y` sur la page (le défilement reste), `gesturestart` annulé pour Safari. Tirer la page pour la recharger, sélectionner du texte et le menu de l'appui long sont bloqués aussi.
+Sur l'écran d'entraînement, un bouton rond en bas à droite de la zone de dessin met toute l'application en plein écran (caché si le navigateur n'a pas l'API Fullscreen, comme Safari sur iPhone). Le tracé suit la lettre quand la zone change de taille.
+
 ## Choix techniques
 
 - Vue.js 3, mobile first, TDD et clean code.

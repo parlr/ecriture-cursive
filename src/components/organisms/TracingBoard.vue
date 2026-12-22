@@ -64,11 +64,23 @@ function measure(ctx) {
   }
 }
 
+/**
+ * Moves a point drawn on the old layout to the same place on the new one, so the ink stays on
+ * the letter when the board changes size, such as entering fullscreen.
+ */
+function relayout(from, to) {
+  const scale = from?.fontSize ? to.fontSize / from.fontSize : 1
+  const origin = from ?? to
+  return ([x, y]) => [to.x + (x - origin.x) * scale, to.baseline + (y - origin.baseline) * scale]
+}
+
 function render() {
   if (!frame.value) return
   const { width, height } = frame.value.getBoundingClientRect()
   size = { width, height }
+  const previous = layout
   layout = glyphLayout(width, height, measure(context(modelCanvas.value)))
+  strokes = strokes.map((stroke) => stroke.map(relayout(previous, layout)))
   const model = fitCanvas(modelCanvas.value)
   if (model) {
     model.fillStyle = GHOST
@@ -81,8 +93,8 @@ function render() {
     pen.lineJoin = 'round'
     pen.strokeStyle = props.ink
   }
-  strokes = []
-  activePointer = null
+  // A stroke in progress goes on: redraw leaves its path open for the next point.
+  redraw()
 }
 
 async function loadFonts() {

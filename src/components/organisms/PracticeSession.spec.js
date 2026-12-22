@@ -239,4 +239,27 @@ describe('PracticeSession', () => {
     expect(wrapper.find('[data-test=clear]').exists()).toBe(false)
     expect(wrapper.find('[data-test=undo]').exists()).toBe(false)
   })
+
+  it('offers fullscreen in the bottom-right corner of the board, also after a success', async () => {
+    const { wrapper, board } = mountSession()
+    const corner = () => wrapper.find('[data-test=fullscreen]')
+    expect(corner().findComponent({ name: 'FullscreenButton' }).exists()).toBe(true)
+    expect(corner().classes()).toEqual(expect.arrayContaining(['absolute', 'right-6', 'bottom-3']))
+    board().vm.$emit('score', 0.97)
+    await flushPromises()
+    expect(corner().findComponent({ name: 'FullscreenButton' }).exists()).toBe(true)
+  })
+
+  it('lets the result messages cover the corner buttons', async () => {
+    const { wrapper, board } = mountSession()
+    const layer = (selector) => Number(wrapper.find(selector).classes().find((c) => c.startsWith('z-')).slice(2))
+    board().vm.$emit('stroke')
+    board().vm.$emit('score', 0.5)
+    await flushPromises()
+    expect(layer('[data-test=retry-toast]')).toBeGreaterThan(layer('[data-test=fullscreen]'))
+    expect(layer('[data-test=retry-toast]')).toBeGreaterThan(layer('[data-test=clear]'))
+    board().vm.$emit('score', 0.97)
+    await flushPromises()
+    expect(layer('[data-test=success-toast]')).toBeGreaterThan(layer('[data-test=fullscreen]'))
+  })
 })

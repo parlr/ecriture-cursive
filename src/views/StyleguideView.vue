@@ -6,6 +6,7 @@ import BaseRange from '@/components/atoms/BaseRange.vue'
 import CelebrationBurst from '@/components/atoms/CelebrationBurst.vue'
 import ColorSwatches from '@/components/atoms/ColorSwatches.vue'
 import FontPreview from '@/components/atoms/FontPreview.vue'
+import FullscreenButton from '@/components/atoms/FullscreenButton.vue'
 import HoldButton from '@/components/atoms/HoldButton.vue'
 import IconButton from '@/components/atoms/IconButton.vue'
 import LocaleToggle from '@/components/atoms/LocaleToggle.vue'
@@ -123,6 +124,11 @@ const screens = [
         <h3 class="font-semibold">FontPreview</h3>
         <p class="text-sm text-muted">Sample text in the chosen font, under the font picker.</p>
         <FontPreview :url="fonts.display" />
+      </article>
+      <article class="grid gap-2">
+        <h3 class="font-semibold">FullscreenButton</h3>
+        <p class="text-sm text-muted">Round button in the bottom-right corner of the tracing board: puts the whole app in full screen, and follows the real state. Hidden where the browser has no Fullscreen API, such as Safari on iPhone.</p>
+        <div><FullscreenButton /></div>
       </article>
       <article class="grid gap-2">
         <h3 class="font-semibold">HoldButton</h3>
