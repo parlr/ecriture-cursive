@@ -1,9 +1,16 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-primary: #3b2fc9;
+  --color-primary: #6236ff;
   --color-accent: #ff6b3d;
   --color-ok: #1f9d6a;
+  /* Cheerful extras: a cream page, a sunny yellow and a sky blue, all under dark ink. */
+  --color-paper: #fff7e3;
+  --color-sun: #ffd23f;
+  --color-sky: #7fd8ff;
+  --color-gold: #ffc21a;
+  --color-silver: #d9dde8;
+  --color-bronze: #f0a46b;
   --color-soft: color-mix(in srgb, var(--color-primary) 7%, white);
   --color-line: color-mix(in srgb, var(--color-primary) 20%, white);
   --color-danger: #c62828;
@@ -16,6 +23,10 @@
   --animate-toast-in: toast-in 0.45s cubic-bezier(0.3, 1.4, 0.5, 1) both;
   /* A solid edge under a button, so it looks pressable. */
   --shadow-raised: 0 4px 0 var(--color-primary);
+  --shadow-raised-primary: 0 4px 0 color-mix(in srgb, var(--color-primary) 60%, black);
+  --shadow-raised-ok: 0 4px 0 #13704a;
+  --shadow-raised-sun: 0 4px 0 #d19d00;
+  --shadow-raised-sky: 0 4px 0 #2b9fd1;
   --shadow-raised-accent: 0 4px 0 #b4400f, 0 6px 12px rgb(0 0 0 / 0.35);
   --animate-grow: grow 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
 
@@ -69,6 +80,11 @@
       transform: translateY(0);
     }
   }
+}
+
+/* A rainbow ribbon, for a touch of party. */
+@utility bg-rainbow {
+  background-image: linear-gradient(90deg, #ff5e7e, #ff9f43, #ffd23f, #3ddc97, #4cc3ff, #9b6bff);
 }
 
 /* The app fills the screen; in the styleguide it fills its phone frame instead. */

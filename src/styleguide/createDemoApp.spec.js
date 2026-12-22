@@ -21,7 +21,7 @@ describe('createDemoApp', () => {
     app.mount(host)
     await flushPromises()
     expect(host.querySelector('header').textContent).toContain('Ulysse')
-    expect(host.textContent).toContain('Minimum success threshold')
+    expect(host.textContent).toContain('Level to succeed')
     app.unmount()
   })
 

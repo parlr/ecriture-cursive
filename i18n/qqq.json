@@ -55,7 +55,7 @@
   "practice-session-prompt": "Instruction above the tracing area in PracticeSession. $1: the character to write, shown in uppercase so children recognise it.",
   "settings-panel-threshold": "Title of the success threshold section in SettingsPanel, also the slider label.",
   "settings-panel-threshold-hint": "Help under the success threshold slider. $1: lowest percent. $2: highest percent.",
-  "locale-select-label": "Label of the language picker (LocaleSelect) in the welcome and user dialogs.",
+  "locale-select-label": "Label of the language picker (LocaleToggle, one flag button per language) in the welcome and user dialogs and the settings.",
   "practice-prompt-change": "Accessible label of the clickable letter in the PracticePrompt atom. $1: the current character.",
   "character-dialog-title": "Title of CharacterDialog, the list of characters to practise.",
   "character-dialog-close": "Label of the close button of CharacterDialog.",
@@ -85,5 +85,6 @@
   "delete-user-dialog-confirm": "Button that deletes the child, enabled once the name is typed.",
   "changelog-view-entry-0-6-0": "Changelog entry for version 0.6.0: add button, settings gear and swipe to delete.",
   "settings-panel-name": "Title of the section that renames the current child in SettingsPanel.",
-  "settings-panel-name-save": "Button that saves the new first name."
+  "settings-panel-name-save": "Button that saves the new first name.",
+  "changelog-view-entry-0-7-0": "Changelog entry for version 0.7.0: kid-friendly colours, Lucide icons, labelled clear and skip buttons, language flag buttons, simpler wording."
 }

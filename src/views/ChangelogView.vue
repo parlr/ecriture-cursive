@@ -1,6 +1,13 @@
 <script setup>
 const entries = [
   {
+    date: '2026-12-22',
+    version: '0.7.0',
+    textKey: 'changelog-view-entry-0-7-0',
+    type: 'feat',
+    scope: 'ui',
+  },
+  {
     date: '2026-12-21',
     version: '0.6.0',
     textKey: 'changelog-view-entry-0-6-0',

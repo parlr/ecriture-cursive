@@ -15,6 +15,8 @@ const podium = computed(() =>
     .filter(Boolean),
 )
 const STEP_HEIGHT = { 1: 'h-16', 2: 'h-11', 3: 'h-7' }
+// Gold, silver and bronze steps, under dark ink.
+const STEP_COLOR = { 1: 'bg-gold', 2: 'bg-silver', 3: 'bg-bronze' }
 </script>
 
 <template>
@@ -24,7 +26,7 @@ const STEP_HEIGHT = { 1: 'h-16', 2: 'h-11', 3: 'h-7' }
       <div v-for="{ user, rank } in podium" :key="user.id" class="grid w-24 justify-items-center gap-1 text-center text-sm font-extrabold">
         <UserAvatar :name="user.name" :tone="rank === 1 ? 'accent' : 'light'" class="size-10" />
         <span class="max-w-full truncate">{{ user.name }}</span>
-        <span class="grid w-full place-items-center rounded-t-xl bg-white/15 text-xl" :class="STEP_HEIGHT[rank]">{{ rank }}</span>
+        <span class="grid w-full place-items-center rounded-t-xl text-xl text-ink" :class="[STEP_HEIGHT[rank], STEP_COLOR[rank]]">{{ rank }}</span>
       </div>
     </div>
     <ol class="grid gap-2">

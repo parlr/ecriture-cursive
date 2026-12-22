@@ -42,7 +42,7 @@ if (!isDemo) {
 </script>
 
 <template>
-  <div class="flex h-full flex-col bg-white text-ink" :style="theme">
+  <div class="flex h-full flex-col bg-paper text-ink" :style="theme">
     <TopBar />
     <main class="flex min-h-0 flex-1 flex-col">
       <RouterView />

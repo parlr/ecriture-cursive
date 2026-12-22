@@ -6,12 +6,12 @@ const mountActions = (props) => mount(PracticeActions, { props: { canCheck: true
 const button = (wrapper, test) => wrapper.find(`[data-test=${test}]`)
 
 describe('PracticeActions', () => {
-  it('puts a wide check button between two small clear and skip buttons', () => {
+  it('puts a wide check button between labelled clear and skip buttons', () => {
     const wrapper = mountActions()
     expect(wrapper.findAll('button').map((b) => b.attributes('data-test'))).toEqual(['clear', 'check', 'skip'])
-    expect(wrapper.classes()).toContain('grid-cols-[15%_1fr_15%]')
-    expect(button(wrapper, 'clear').attributes('aria-label')).toBe('practice-session-clear')
-    expect(button(wrapper, 'skip').attributes('aria-label')).toBe('practice-session-skip')
+    expect(wrapper.classes()).toContain('grid-cols-[24%_1fr_24%]')
+    expect(button(wrapper, 'clear').text()).toBe('practice-session-clear')
+    expect(button(wrapper, 'skip').text()).toBe('practice-session-skip')
   })
 
   it('emits each action', async () => {
@@ -29,7 +29,7 @@ describe('PracticeActions', () => {
     const wrapper = mountActions({ succeeded: true })
     expect(button(wrapper, 'skip').exists()).toBe(false)
     expect(button(wrapper, 'check').exists()).toBe(false)
-    expect(wrapper.classes()).toContain('grid-cols-[15%_1fr_0%]')
+    expect(wrapper.classes()).toContain('grid-cols-[24%_1fr_0%]')
     await button(wrapper, 'next').trigger('click')
     expect(wrapper.emitted('next')).toHaveLength(1)
   })

@@ -46,12 +46,12 @@ describe('SettingsPanel', () => {
   it('changes the theme color', async () => {
     const wrapper = mountPanel()
     await wrapper.findAll('[role=radio]')[1].trigger('click')
-    expect(useSettingsStore().color).not.toBe('#3b2fc9')
+    expect(useSettingsStore().color).not.toBe('#6236ff')
   })
 
   it('changes the language', async () => {
     const wrapper = mountPanel()
-    await wrapper.find('select[aria-label=locale-select-label]').setValue('fr')
+    await wrapper.find('[aria-label=locale-select-label] button[lang=fr]').trigger('click')
     expect(useSettingsStore().locale).toBe('fr')
   })
 

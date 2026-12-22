@@ -76,7 +76,7 @@ describe('UserDialog', () => {
   it('changes the language', async () => {
     const { wrapper } = mountDialog()
     // jsdom's browser language is English: choosing French is a change.
-    await wrapper.find('select').setValue('fr')
+    await wrapper.find('button[lang=fr]').trigger('click')
     expect(useSettingsStore().locale).toBe('fr')
   })
 })

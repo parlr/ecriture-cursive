@@ -10,7 +10,7 @@ describe('user settings', () => {
       font: { source: 'default' },
       threshold: 95,
       locale: null,
-      color: '#3b2fc9',
+      color: '#6236ff',
     })
     expect(settingsFor(readSettings({}), 'ulysse')).toEqual(DEFAULT_SETTINGS)
   })
