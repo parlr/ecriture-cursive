@@ -1,7 +1,7 @@
 {
   "name": "ecriture-cursive",
   "private": true,
-  "version": "0.6.0",
+  "version": "0.7.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -11,6 +11,7 @@
     "test:watch": "vitest"
   },
   "dependencies": {
+    "@lucide/vue": "^1.95.0",
     "pinia": "^4.1.1",
     "vue": "^3.5.48",
     "vue-banana-i18n": "^2.3.0",

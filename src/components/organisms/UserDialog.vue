@@ -2,7 +2,7 @@
 import { storeToRefs } from 'pinia'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import LocaleSelect from '@/components/atoms/LocaleSelect.vue'
+import LocaleToggle from '@/components/atoms/LocaleToggle.vue'
 import IconButton from '@/components/atoms/IconButton.vue'
 import DeleteUserDialog from '@/components/molecules/DeleteUserDialog.vue'
 import NameForm from '@/components/molecules/NameForm.vue'
@@ -79,10 +79,7 @@ const locale = computed({ get: () => settings.activeLocale, set: settings.setLoc
         />
       </ul>
       <NameForm ref="addForm" data-test="add-user" submit-key="user-dialog-add" clear-on-submit @submit="add" />
-      <div class="flex items-center gap-2">
-        <span class="flex-1 text-sm text-muted">{{ $i18n('locale-select-label') }}</span>
-        <LocaleSelect v-model="locale" :locales="LOCALES" />
-      </div>
+      <LocaleToggle v-model="locale" :locales="LOCALES" class="justify-center" />
       <p class="text-sm text-muted">{{ $i18n('user-dialog-hint') }}</p>
     </div>
     <DeleteUserDialog v-if="deleting" :name="deleting.name" @confirm="remove" @cancel="deleting = null" />

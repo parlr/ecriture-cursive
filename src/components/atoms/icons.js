@@ -1,12 +1,26 @@
+import {
+  ArrowLeft,
+  BroomSparkles,
+  ChevronLeft,
+  ChevronRight,
+  Plus,
+  Settings,
+  SkipForward,
+  Trash2,
+  Trophy,
+  X,
+} from '@lucide/vue'
+
+// Lucide icons (https://lucide.dev), by the name the app uses for them.
 export const ICONS = {
-  gear: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm8.9 5.4-1.8-.3a7 7 0 0 1-.6 1.5l1.1 1.5-1.9 1.9-1.5-1.1a7 7 0 0 1-1.5.6l-.3 1.8h-2.8l-.3-1.8a7 7 0 0 1-1.5-.6l-1.5 1.1-1.9-1.9 1.1-1.5a7 7 0 0 1-.6-1.5l-1.8-.3v-2.8l1.8-.3a7 7 0 0 1 .6-1.5L4.4 6.7l1.9-1.9 1.5 1.1a7 7 0 0 1 1.5-.6l.3-1.8h2.8l.3 1.8a7 7 0 0 1 1.5.6l1.5-1.1 1.9 1.9-1.1 1.5a7 7 0 0 1 .6 1.5l1.8.3v2.8Z',
-  trophy: 'M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3Zm0 4H6v1a2 2 0 0 0 1 1.7Zm10 0v2.7A2 2 0 0 0 18 8V7Z',
-  back: 'M10.8 5.3 4.1 12l6.7 6.7 1.4-1.4L7.9 13H20v-2H7.9l4.3-4.3-1.4-1.4Z',
-  close: 'M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4 17.6 5 12 10.6 6.4 5Z',
-  previous: 'M15.4 6.4 14 5l-7 7 7 7 1.4-1.4L9.8 12l5.6-5.6Z',
-  next: 'M8.6 6.4 10 5l7 7-7 7-1.4-1.4 5.6-5.6-5.6-5.6Z',
-  eraser: 'm16.2 3.6 4.2 4.2a1.5 1.5 0 0 1 0 2.1L12 18.3h7v2H8.4l-4.8-4.8a1.5 1.5 0 0 1 0-2.1l10.5-9.8a1.5 1.5 0 0 1 2.1 0ZM9.3 9.4l-4.2 4.1 4 4h1.6l3.2-3.3-4.6-4.8Z',
-  skip: 'M4 5.5v13l8.5-6.5L4 5.5Zm9 0v13l8.5-6.5L13 5.5Z',
-  plus: 'M11 4h2v7h7v2h-7v7h-2v-7H4v-2h7V4Z',
-  trash: 'M9 3h6l1 2h4v2H4V5h4l1-2Zm-3 6h12l-1 12H7L6 9Zm4 2v8h1.5v-8H10Zm2.5 0v8H14v-8h-1.5Z',
+  gear: Settings,
+  trophy: Trophy,
+  back: ArrowLeft,
+  close: X,
+  previous: ChevronLeft,
+  next: ChevronRight,
+  broom: BroomSparkles,
+  skip: SkipForward,
+  plus: Plus,
+  trash: Trash2,
 }

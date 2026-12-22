@@ -5,7 +5,7 @@ import BaseButton from '@/components/atoms/BaseButton.vue'
 import BaseRange from '@/components/atoms/BaseRange.vue'
 import ColorSwatches from '@/components/atoms/ColorSwatches.vue'
 import FontPreview from '@/components/atoms/FontPreview.vue'
-import LocaleSelect from '@/components/atoms/LocaleSelect.vue'
+import LocaleToggle from '@/components/atoms/LocaleToggle.vue'
 import UserAvatar from '@/components/atoms/UserAvatar.vue'
 import SegmentedControl from '@/components/atoms/SegmentedControl.vue'
 import CharacterPicker from '@/components/molecules/CharacterPicker.vue'
@@ -82,9 +82,9 @@ const ORDERS = [
       <h2 class="mb-2 font-extrabold">{{ $i18n('settings-panel-color') }}</h2>
       <ColorSwatches v-model="color" :colors="THEME_COLORS" />
     </section>
-    <section class="flex items-center justify-between gap-2 rounded-2xl bg-soft p-4">
-      <h2 class="font-extrabold">{{ $i18n('locale-select-label') }}</h2>
-      <LocaleSelect v-model="locale" :locales="LOCALES" />
+    <section class="rounded-2xl bg-soft p-4">
+      <h2 class="mb-2 font-extrabold">{{ $i18n('locale-select-label') }}</h2>
+      <LocaleToggle v-model="locale" :locales="LOCALES" />
     </section>
     <section v-if="current" class="rounded-2xl bg-soft p-4">
       <h2 class="mb-2 font-extrabold">{{ $i18n('settings-panel-score', current.name) }}</h2>

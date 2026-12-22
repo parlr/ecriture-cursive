@@ -33,7 +33,7 @@ describe('App', () => {
   it('switches the interface to the chosen language', async () => {
     const wrapper = await mountApp()
     expect(wrapper.setLocale).toHaveBeenLastCalledWith('en') // jsdom's browser language
-    await wrapper.find('[role=dialog] select').setValue('fr')
+    await wrapper.find('[role=dialog] button[lang=fr]').trigger('click')
     expect(wrapper.setLocale).toHaveBeenLastCalledWith('fr')
     expect(document.documentElement.lang).toBe('fr')
   })
@@ -45,9 +45,9 @@ describe('App theme', () => {
     await wrapper.find('[role=dialog] input').setValue('Léa')
     await wrapper.find('[role=dialog] form').trigger('submit')
     const { useSettingsStore } = await import('../src/stores/settings.js')
-    useSettingsStore().setColor('#be185d')
+    useSettingsStore().setColor('#db2777')
     await wrapper.vm.$nextTick()
-    expect(document.documentElement.style.getPropertyValue('--color-primary')).toBe('#be185d')
+    expect(document.documentElement.style.getPropertyValue('--color-primary')).toBe('#db2777')
   })
 
   it('keeps a styleguide demo color inside its own screen', async () => {
@@ -61,9 +61,9 @@ describe('App theme', () => {
     const wrapper = mount(App, {
       global: { plugins: [pinia, router], provide: { setLocale: () => {}, [STORAGE]: createMemoryStorage() } },
     })
-    useSettingsStore().setColor('#be185d')
+    useSettingsStore().setColor('#db2777')
     await flushPromises()
     expect(document.documentElement.style.getPropertyValue('--color-primary')).toBe('#3b2fc9')
-    expect(wrapper.attributes('style')).toContain('--color-primary: #be185d')
+    expect(wrapper.attributes('style')).toContain('--color-primary: #db2777')
   })
 })

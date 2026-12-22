@@ -64,9 +64,7 @@ const translate = () => (offset.value ? offset.value : open.value ? -TRASH_WIDTH
         @focus="open = true"
         @click="emit('delete', user.id)"
       >
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
-          <path :d="ICONS.trash" />
-        </svg>
+        <component :is="ICONS.trash" :size="22" :stroke-width="2.5" aria-hidden="true" />
       </button>
     </div>
     <div

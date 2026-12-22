@@ -8,7 +8,7 @@ import { loadFontFace } from '@/services/fontFaces.js'
 const props = defineProps({
   character: { type: String, required: true },
   fonts: { type: Object, required: true },
-  ink: { type: String, default: '#3b2fc9' },
+  ink: { type: String, default: '#6236ff' },
 })
 const emit = defineEmits(['score', 'cleared', 'stroke'])
 

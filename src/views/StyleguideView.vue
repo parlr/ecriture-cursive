@@ -7,7 +7,7 @@ import CelebrationBurst from '@/components/atoms/CelebrationBurst.vue'
 import ColorSwatches from '@/components/atoms/ColorSwatches.vue'
 import FontPreview from '@/components/atoms/FontPreview.vue'
 import IconButton from '@/components/atoms/IconButton.vue'
-import LocaleSelect from '@/components/atoms/LocaleSelect.vue'
+import LocaleToggle from '@/components/atoms/LocaleToggle.vue'
 import PracticePrompt from '@/components/atoms/PracticePrompt.vue'
 import ProgressBar from '@/components/atoms/ProgressBar.vue'
 import ResultBadge from '@/components/atoms/ResultBadge.vue'
@@ -133,9 +133,9 @@ const screens = [
         </div>
       </article>
       <article class="grid gap-2">
-        <h3 class="font-semibold">LocaleSelect</h3>
+        <h3 class="font-semibold">LocaleToggle</h3>
         <p class="text-sm text-muted">Language picker with flags, in the welcome and user dialogs.</p>
-        <div><LocaleSelect v-model="locale" :locales="LOCALES" /></div>
+        <div><LocaleToggle v-model="locale" :locales="LOCALES" /></div>
       </article>
       <article class="grid gap-2">
         <h3 class="font-semibold">PracticePrompt</h3>

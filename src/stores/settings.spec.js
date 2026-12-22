@@ -17,7 +17,7 @@ describe('settings store', () => {
     expect(store.font).toEqual({ source: 'default' })
     expect(store.threshold).toBe(95)
     expect(store.locale).toBeNull()
-    expect(store.color).toBe('#3b2fc9')
+    expect(store.color).toBe('#6236ff')
   })
 
   it('keeps settings for each child', () => {
@@ -42,10 +42,10 @@ describe('settings store', () => {
 
   it('offers only readable theme colors', () => {
     const store = useSettingsStore()
-    store.setColor('#be185d')
-    expect(store.color).toBe('#be185d')
+    store.setColor('#db2777')
+    expect(store.color).toBe('#db2777')
     store.setColor('#ffff00')
-    expect(store.color).toBe('#be185d')
+    expect(store.color).toBe('#db2777')
   })
 
   it('restores each child settings on the next visit', () => {

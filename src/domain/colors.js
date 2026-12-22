@@ -1,8 +1,23 @@
-// Theme colors a child can pick. Each keeps white text readable (WCAG AA).
-export const THEME_COLORS = ['#3b2fc9', '#0f62a8', '#0e7c86', '#2e7d32', '#b45309', '#be185d', '#7e22ce', '#334155']
+// Theme colors a child can pick: bright, and each keeps white text readable (WCAG AA).
+export const THEME_COLORS = ['#6236ff', '#2563eb', '#0f766e', '#15803d', '#c2410c', '#db2777', '#9333ea', '#dc2626']
 export const DEFAULT_COLOR = THEME_COLORS[0]
 
+// The duller colors offered before, mapped to their brighter replacement.
+const FORMER_COLORS = {
+  '#3b2fc9': '#6236ff',
+  '#0f62a8': '#2563eb',
+  '#0e7c86': '#0f766e',
+  '#2e7d32': '#15803d',
+  '#b45309': '#c2410c',
+  '#be185d': '#db2777',
+  '#7e22ce': '#9333ea',
+  '#334155': '#dc2626',
+}
+
 export const isThemeColor = (color) => THEME_COLORS.includes(color)
+
+/** A saved color as it shows today: a former color becomes its replacement. */
+export const themeColor = (color) => FORMER_COLORS[color] ?? (isThemeColor(color) ? color : DEFAULT_COLOR)
 
 const channel = (value) => {
   const c = value / 255

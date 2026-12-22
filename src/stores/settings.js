@@ -6,7 +6,7 @@ import {
   parseCharacters,
   toggleGroup as toggleGroupIn,
 } from '../domain/characters.js'
-import { isThemeColor } from '../domain/colors.js'
+import { isThemeColor, themeColor } from '../domain/colors.js'
 import { resolveLocale } from '../domain/locales.js'
 import { clampThreshold } from '../domain/threshold.js'
 import { forgetUser, readSettings, settingsFor, updateFor } from '../domain/userSettings.js'
@@ -40,7 +40,7 @@ export const useSettingsStore = defineStore('settings', () => {
     font: field('font'),
     threshold: field('threshold'),
     locale,
-    color: field('color'),
+    color: computed(() => themeColor(current.value.color)),
     characterList,
     groups,
     activeLocale,

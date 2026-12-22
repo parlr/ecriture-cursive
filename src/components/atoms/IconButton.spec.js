@@ -13,4 +13,15 @@ describe('IconButton', () => {
     await wrapper.trigger('click')
     expect(wrapper.emitted('click')).toHaveLength(1)
   })
+
+  it('draws a Lucide icon', () => {
+    const wrapper = mount(IconButton, { props: { labelKey: 'settings', icon: 'gear' } })
+    expect(wrapper.find('svg').classes()).toContain('lucide-settings')
+  })
+
+  it('can write its label under the icon', () => {
+    const wrapper = mount(IconButton, { props: { labelKey: 'clear', icon: 'broom', showLabel: true } })
+    expect(wrapper.text()).toBe('clear')
+    expect(wrapper.attributes('aria-label')).toBeUndefined()
+  })
 })
