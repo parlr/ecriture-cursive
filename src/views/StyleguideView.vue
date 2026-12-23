@@ -24,6 +24,7 @@ import FontPicker from '@/components/molecules/FontPicker.vue'
 import LeaderboardRow from '@/components/molecules/LeaderboardRow.vue'
 import NameForm from '@/components/molecules/NameForm.vue'
 import PracticeActions from '@/components/molecules/PracticeActions.vue'
+import ResultToast from '@/components/molecules/ResultToast.vue'
 import UserRow from '@/components/molecules/UserRow.vue'
 import LeaderboardBoard from '@/components/organisms/LeaderboardBoard.vue'
 import PracticeSession from '@/components/organisms/PracticeSession.vue'
@@ -259,6 +260,14 @@ const screens = [
           <PracticeActions :can-check="false" :can-undo="false" :succeeded="false" />
           <PracticeActions :can-check="true" :can-undo="true" :succeeded="false" />
           <PracticeActions :can-check="true" :can-undo="true" :succeeded="demoSucceeded" @next="demoSucceeded = false" @check="demoSucceeded = true" />
+        </div>
+      </article>
+      <article class="grid gap-2">
+        <h3 class="font-semibold">ResultToast</h3>
+        <p class="text-sm text-muted">Result message over the bottom of the board, with the score. Tap it to close it.</p>
+        <div class="grid max-w-sm gap-2">
+          <ResultToast message-key="practice-session-success-first-try" :score="0.97" />
+          <ResultToast message-key="practice-session-try-again" :score="0.62" tone="retry" />
         </div>
       </article>
       <article class="grid gap-2">
