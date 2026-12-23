@@ -6,7 +6,7 @@ const props = defineProps({
   labelKey: { type: String, required: true },
   icon: { type: String, required: true, validator: (v) => v in ICONS },
   // How long the button must be held, in milliseconds.
-  duration: { type: Number, default: 2000 },
+  duration: { type: Number, default: 1000 },
 })
 const emit = defineEmits(['hold'])
 
@@ -38,7 +38,7 @@ onBeforeUnmount(release)
     type="button"
     :aria-label="$i18n(labelKey)"
     :title="$i18n(labelKey)"
-    class="relative grid size-14 cursor-pointer touch-none place-content-center overflow-hidden rounded-full bg-sun text-ink shadow-raised-sun select-none focus-visible:outline-3 focus-visible:outline-accent [-webkit-touch-callout:none]"
+    class="relative grid size-14 cursor-pointer touch-none place-content-center overflow-hidden rounded-full bg-sun text-ink shadow-raised-sun select-none active:translate-y-1 active:shadow-none focus-visible:outline-3 focus-visible:outline-accent [-webkit-touch-callout:none]"
     @pointerdown.prevent="press"
     @pointerup="release"
     @pointerleave="release"

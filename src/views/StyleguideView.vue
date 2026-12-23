@@ -132,7 +132,7 @@ const screens = [
       </article>
       <article class="grid gap-2">
         <h3 class="font-semibold">HoldButton</h3>
-        <p class="text-sm text-muted">Round button that must be held for 2 s: water fills it, then it acts. Released early, it drains. Clears the tracing board.</p>
+        <p class="text-sm text-muted">Round button that must be held for 1 s: water fills it, then it acts. Released early, it drains. Clears the tracing board.</p>
         <div><HoldButton icon="broom" label-key="practice-session-clear-hold" @hold="demoHolds++" /> <span class="text-sm text-muted">{{ demoHolds }}</span></div>
       </article>
       <article class="grid gap-2">

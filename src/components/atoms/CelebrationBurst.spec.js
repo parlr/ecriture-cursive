@@ -13,4 +13,10 @@ describe('CelebrationBurst', () => {
     expect(screen.getAllByTestId('confetti').length).toBeGreaterThanOrEqual(10)
     expect(screen.getByText('⭐')).toBeInTheDocument()
   })
+
+  it('can leave the star out, keeping the confetti', () => {
+    render(CelebrationBurst, { props: { star: false } })
+    expect(screen.queryByText('⭐')).not.toBeInTheDocument()
+    expect(screen.getAllByTestId('confetti').length).toBeGreaterThan(0)
+  })
 })

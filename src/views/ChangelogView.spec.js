@@ -6,6 +6,7 @@ describe('ChangelogView', () => {
   it('translates every entry, newest first', () => {
     render(ChangelogView)
     expect(screen.getAllByText(/^changelog-view-entry-/).map((entry) => entry.textContent.trim())).toEqual([
+      'changelog-view-entry-0-9-1',
       'changelog-view-entry-0-9-0',
       'changelog-view-entry-0-8-0',
       'changelog-view-entry-0-7-0',

@@ -1,4 +1,9 @@
 <script setup>
+defineProps({
+  // The star leaves with the success message; the confetti has already fallen by then.
+  star: { type: Boolean, default: true },
+})
+
 // Each piece flies to its own spot (x, y in px) while it spins (r in deg).
 const CONFETTI = [
   { x: -120, y: -260, r: 400, color: '#ff6b3d', delay: 0 },
@@ -32,6 +37,6 @@ const pieceStyle = ({ x, y, r, color, delay }) => ({
       class="absolute bottom-24 left-1/2 h-3.5 w-2.5 animate-confetti rounded-sm opacity-0"
       :style="pieceStyle(piece)"
     />
-    <span data-test="star" class="absolute right-6 bottom-28 origin-bottom animate-hop text-5xl">⭐</span>
+    <span v-if="star" data-test="star" class="absolute right-6 bottom-28 origin-bottom animate-hop text-5xl">⭐</span>
   </div>
 </template>

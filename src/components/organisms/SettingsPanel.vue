@@ -92,7 +92,7 @@ const ORDERS = [
         <span class="text-3xl font-extrabold text-primary">{{ current.firstTry }} / {{ current.total }}</span>
         <span class="text-sm text-muted">{{ $i18n('settings-panel-score-hint') }}</span>
       </p>
-      <BaseButton data-test="reset-score" variant="secondary" label-key="settings-panel-reset" class="mt-2 w-full bg-white" @click="users.resetScore" />
+      <BaseButton data-test="reset-score" variant="secondary" label-key="settings-panel-reset" class="mt-2 w-full" @click="users.resetScore" />
     </section>
   </div>
 </template>

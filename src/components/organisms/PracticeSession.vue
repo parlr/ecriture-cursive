@@ -5,9 +5,9 @@ import FullscreenButton from '@/components/atoms/FullscreenButton.vue'
 import PracticePrompt from '@/components/atoms/PracticePrompt.vue'
 import ProgressBar from '@/components/atoms/ProgressBar.vue'
 import HoldButton from '@/components/atoms/HoldButton.vue'
-import ResultBadge from '@/components/atoms/ResultBadge.vue'
 import CharacterDialog from '@/components/molecules/CharacterDialog.vue'
 import PracticeActions from '@/components/molecules/PracticeActions.vue'
+import ResultToast from '@/components/molecules/ResultToast.vue'
 import { orderCharacters, promptLetter } from '@/domain/characters.js'
 import { modelFontUrls } from '@/domain/fonts.js'
 import {
@@ -46,7 +46,7 @@ const failed = computed(() => practice.value.status === 'failed')
 const canCheck = computed(() => hasInk.value && practice.value.status === 'tracing')
 const canUndo = computed(() => hasInk.value && !succeeded.value)
 
-// The success message steps aside after a while, or when touched; "next" stays.
+// The success message, and its star, step aside after a while or when touched; "next" stays.
 const TOAST_MS = 5000
 const toastVisible = ref(false)
 let toastTimer = null
@@ -61,6 +61,10 @@ watch(succeeded, (now) => {
   toastTimer = setTimeout(hideToast, TOAST_MS)
 })
 onBeforeUnmount(() => clearTimeout(toastTimer))
+
+// The retry message stays until touched, or until the next stroke or undo lifts the failure.
+const retryVisible = ref(false)
+watch(failed, (now) => (retryVisible.value = now))
 
 // A new character starts on a blank board.
 watch(turn, () => (strokes.value = 0))
@@ -156,26 +160,24 @@ function skip() {
       <div data-test="fullscreen" class="absolute right-6 bottom-3 z-10">
         <FullscreenButton />
       </div>
-      <CelebrationBurst v-if="succeeded" />
-      <div
+      <CelebrationBurst v-if="succeeded" :star="toastVisible" />
+      <ResultToast
         v-if="succeeded && toastVisible"
         data-test="success-toast"
-        role="status"
-        class="absolute inset-x-6 bottom-3 z-20 flex animate-toast-in cursor-pointer items-center justify-between gap-3 rounded-2xl bg-ok px-4 py-3 font-extrabold text-white motion-reduce:animate-none"
-        @click="hideToast"
-      >
-        <span>{{ $i18n(firstTrySuccess ? 'practice-session-success-first-try' : 'practice-session-success') }}</span>
-        <ResultBadge :score="practice.score" />
-      </div>
-      <div
-        v-if="failed"
+        :message-key="firstTrySuccess ? 'practice-session-success-first-try' : 'practice-session-success'"
+        :score="practice.score"
+        class="absolute inset-x-6 bottom-3 z-20"
+        @dismiss="hideToast"
+      />
+      <ResultToast
+        v-if="failed && retryVisible"
         data-test="retry-toast"
-        role="status"
-        class="absolute inset-x-6 bottom-3 z-20 flex animate-toast-in items-center justify-between gap-3 rounded-2xl bg-accent px-4 py-3 font-extrabold text-white motion-reduce:animate-none"
-      >
-        <span>{{ $i18n('practice-session-try-again') }}</span>
-        <ResultBadge :score="practice.score" tone="retry" />
-      </div>
+        message-key="practice-session-try-again"
+        :score="practice.score"
+        tone="retry"
+        class="absolute inset-x-6 bottom-3 z-20"
+        @dismiss="retryVisible = false"
+      />
     </div>
     <PracticeActions
       :can-check="canCheck"
