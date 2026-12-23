@@ -1,11 +1,12 @@
-import { mount } from '@vue/test-utils'
+import { render, screen } from '@testing-library/vue'
 import { describe, expect, it } from 'vitest'
 import ProgressBar from './ProgressBar.vue'
 
 describe('ProgressBar', () => {
   it('fills to the given share', () => {
-    const wrapper = mount(ProgressBar, { props: { value: 0.25, labelKey: 'progress' } })
-    expect(wrapper.attributes('aria-valuenow')).toBe('25')
-    expect(wrapper.find('span').attributes('style')).toContain('width: 25%')
+    render(ProgressBar, { props: { value: 0.25, labelKey: 'progress' } })
+    const bar = screen.getByRole('progressbar', { name: 'progress' })
+    expect(bar).toHaveAttribute('aria-valuenow', '25')
+    expect(bar.firstElementChild).toHaveStyle({ width: '25%' })
   })
 })

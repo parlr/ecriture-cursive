@@ -1,57 +1,63 @@
-import { mount } from '@vue/test-utils'
+import { fireEvent, render, screen } from '@testing-library/vue'
+import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import UserRow from './UserRow.vue'
 
 const user = { id: 'u1', name: 'Ulysse', firstTry: 12, total: 15 }
+const renderRow = () => render(UserRow, { props: { user, current: false } })
+const row = () => screen.getByTestId('swipe')
+const selectButton = () => screen.getByRole('button', { name: /Ulysse/ })
+const trash = () => screen.getByRole('button', { name: 'user-row-delete' })
 
-async function swipe(wrapper, dx) {
-  const row = wrapper.find('[data-test=swipe]')
-  await row.trigger('pointerdown', { clientX: 200, clientY: 10, pointerId: 1 })
-  await row.trigger('pointermove', { clientX: 200 + dx, clientY: 12, pointerId: 1 })
-  await row.trigger('pointerup', { clientX: 200 + dx, clientY: 12, pointerId: 1 })
+// A finger drag: user-event cannot move a pointer by a given distance with coordinates.
+async function swipe(dx) {
+  await fireEvent.pointerDown(row(), { clientX: 200, clientY: 10, pointerId: 1 })
+  await fireEvent.pointerMove(row(), { clientX: 200 + dx, clientY: 12, pointerId: 1 })
+  await fireEvent.pointerUp(row(), { clientX: 200 + dx, clientY: 12, pointerId: 1 })
 }
 
 describe('UserRow', () => {
   it('selects the user', async () => {
-    const wrapper = mount(UserRow, { props: { user, current: false } })
-    await wrapper.find('[data-test=select]').trigger('click')
-    expect(wrapper.emitted('select')).toEqual([['u1']])
+    const { emitted } = renderRow()
+    await userEvent.click(selectButton())
+    expect(emitted('select')).toEqual([['u1']])
   })
 
   it('opens the settings of the user with the gear', async () => {
-    const wrapper = mount(UserRow, { props: { user, current: false } })
-    expect(wrapper.find('[data-test=rename]').exists()).toBe(false)
-    await wrapper.find('[aria-label=user-row-settings]').trigger('click')
-    expect(wrapper.emitted('settings')).toEqual([['u1']])
+    const { emitted } = renderRow()
+    expect(screen.queryByRole('textbox')).not.toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'user-row-settings' }))
+    expect(emitted('settings')).toEqual([['u1']])
   })
 
   it('reveals the trash when swiped left', async () => {
-    const wrapper = mount(UserRow, { props: { user, current: false } })
-    expect(wrapper.find('[data-test=swipe]').attributes('data-open')).toBe('false')
-    await swipe(wrapper, -80)
-    expect(wrapper.find('[data-test=swipe]').attributes('data-open')).toBe('true')
-    expect(wrapper.find('[data-test=swipe]').classes()).toContain('rounded-r-none')
-    await swipe(wrapper, 80)
-    expect(wrapper.find('[data-test=swipe]').attributes('data-open')).toBe('false')
+    renderRow()
+    expect(row()).toHaveAttribute('data-open', 'false')
+    await swipe(-80)
+    expect(row()).toHaveAttribute('data-open', 'true')
+    expect(row()).toHaveClass('rounded-r-none')
+    await swipe(80)
+    expect(row()).toHaveAttribute('data-open', 'false')
   })
 
   it('does not select the user at the end of a swipe', async () => {
-    const wrapper = mount(UserRow, { props: { user, current: false } })
-    await swipe(wrapper, -80)
-    await wrapper.find('[data-test=select]').trigger('click')
-    expect(wrapper.emitted('select')).toBeUndefined()
+    const { emitted } = renderRow()
+    await swipe(-80)
+    await fireEvent.click(selectButton())
+    expect(emitted('select')).toBeUndefined()
   })
 
   it('asks to delete the user with the trash', async () => {
-    const wrapper = mount(UserRow, { props: { user, current: false } })
-    await swipe(wrapper, -80)
-    await wrapper.find('[aria-label=user-row-delete]').trigger('click')
-    expect(wrapper.emitted('delete')).toEqual([['u1']])
+    const { emitted } = renderRow()
+    await swipe(-80)
+    await userEvent.click(trash())
+    expect(emitted('delete')).toEqual([['u1']])
   })
 
   it('reveals the trash for keyboard users when it gets focus', async () => {
-    const wrapper = mount(UserRow, { props: { user, current: false } })
-    await wrapper.find('[aria-label=user-row-delete]').trigger('focus')
-    expect(wrapper.find('[data-test=swipe]').attributes('data-open')).toBe('true')
+    renderRow()
+    await userEvent.tab()
+    expect(trash()).toHaveFocus()
+    expect(row()).toHaveAttribute('data-open', 'true')
   })
 })

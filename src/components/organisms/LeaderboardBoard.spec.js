@@ -1,4 +1,4 @@
-import { mount } from '@vue/test-utils'
+import { render, screen, within } from '@testing-library/vue'
 import { describe, expect, it } from 'vitest'
 import { useUsersStore } from '@/stores/users.js'
 import { setupApp } from './testing.js'
@@ -12,14 +12,15 @@ describe('LeaderboardBoard', () => {
     users.recordResult({ firstTry: false })
     users.addUser('Ulysse')
     users.recordResult({ firstTry: true })
-    const wrapper = mount(LeaderboardBoard, { global: { plugins } })
-    const names = wrapper.findAll('ol > li').map((li) => li.find('span').text())
-    expect(names).toEqual(['Ulysse', 'Noé'])
+    render(LeaderboardBoard, { global: { plugins } })
+    const rows = within(screen.getByRole('list')).getAllByRole('listitem')
+    expect(rows[0]).toHaveTextContent('Ulysse')
+    expect(rows[1]).toHaveTextContent('Noé')
   })
 
   it('says when nobody has played yet', () => {
     const { plugins } = setupApp()
-    const wrapper = mount(LeaderboardBoard, { global: { plugins } })
-    expect(wrapper.text()).toContain('leaderboard-empty')
+    render(LeaderboardBoard, { global: { plugins } })
+    expect(screen.getByText('leaderboard-empty')).toBeInTheDocument()
   })
 })

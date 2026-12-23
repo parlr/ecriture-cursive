@@ -1,8 +1,30 @@
-import { flushPromises, mount } from '@vue/test-utils'
+import { fireEvent, render, screen } from '@testing-library/vue'
+import userEvent from '@testing-library/user-event'
+import { flushPromises } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import TracingBoard from './TracingBoard.vue'
 
 const fonts = { display: '/d.woff2', mask: '/m.woff2' }
+
+// The practice screen drives the board through its exposed methods: this host does the same with buttons.
+const Host = {
+  components: { TracingBoard },
+  inheritAttrs: false,
+  template: `
+    <TracingBoard ref="board" v-bind="$attrs" />
+    <button @click="$refs.board.check()">check</button>
+    <button @click="$refs.board.undo()">undo</button>
+    <button @click="$refs.board.clear()">clear</button>
+  `,
+}
+let events
+function renderBoard(attrs = {}) {
+  events = { score: vi.fn(), stroke: vi.fn(), cleared: vi.fn(), undone: vi.fn() }
+  const listeners = { onScore: events.score, onStroke: events.stroke, onCleared: events.cleared, onUndone: events.undone }
+  return render(Host, { attrs: { character: 'a', fonts, ...listeners, ...attrs } })
+}
+const board = () => screen.getByRole('img', { name: 'tracing-board-label(a)' })
+const press = (name) => userEvent.click(screen.getByRole('button', { name }))
 
 // jsdom has no canvas: a stub context lets the board draw and grade.
 let pens = []
@@ -27,87 +49,86 @@ beforeEach(() => {
 })
 afterEach(() => vi.restoreAllMocks())
 
-async function drawStroke(wrapper, at = 10) {
+// A finger stroke at given coordinates: user-event cannot place a pointer at client coordinates.
+async function drawStroke(at = 10) {
   await flushPromises() // fonts load, then the board renders
-  const canvas = wrapper.find('canvas[aria-label]')
-  await canvas.trigger('pointerdown', { clientX: at, clientY: at })
-  await canvas.trigger('pointermove', { clientX: at + 10, clientY: at + 10 })
-  await canvas.trigger('pointerup')
+  await fireEvent.pointerDown(board(), { clientX: at, clientY: at })
+  await fireEvent.pointerMove(board(), { clientX: at + 10, clientY: at + 10 })
+  await fireEvent.pointerUp(board())
 }
 
 const drawPen = () => pens[1] // pens[0] draws the model, pens[1] the child's ink
 
 describe('TracingBoard', () => {
   it('names the drawing area after the character to trace', () => {
-    const wrapper = mount(TracingBoard, { props: { character: 'a', fonts } })
-    expect(wrapper.find('canvas[aria-label]').attributes('aria-label')).toBe('tracing-board-label(a)')
+    renderBoard()
+    expect(board()).toBeInTheDocument()
   })
 
-  it('emits cleared when the drawing is cleared', () => {
-    const wrapper = mount(TracingBoard, { props: { character: 'a', fonts } })
-    wrapper.vm.clear()
-    expect(wrapper.emitted('cleared')).toHaveLength(1)
+  it('emits cleared when the drawing is cleared', async () => {
+    renderBoard()
+    await press('clear')
+    expect(events.cleared).toHaveBeenCalledTimes(1)
   })
 
   it('reports each finished stroke without grading it', async () => {
-    const wrapper = mount(TracingBoard, { props: { character: 'a', fonts } })
-    await drawStroke(wrapper)
-    expect(wrapper.emitted('stroke')).toHaveLength(1)
-    expect(wrapper.emitted('score')).toBeUndefined()
+    renderBoard()
+    await drawStroke()
+    expect(events.stroke).toHaveBeenCalledTimes(1)
+    expect(events.score).not.toHaveBeenCalled()
   })
 
   it('grades the drawing only when asked to check', async () => {
-    const wrapper = mount(TracingBoard, { props: { character: 'a', fonts } })
-    await drawStroke(wrapper)
-    wrapper.vm.check()
-    expect(wrapper.emitted('score')).toHaveLength(1)
+    renderBoard()
+    await drawStroke()
+    await press('check')
+    expect(events.score).toHaveBeenCalledTimes(1)
   })
 
-  it('does not grade an empty drawing', () => {
-    const wrapper = mount(TracingBoard, { props: { character: 'a', fonts } })
-    wrapper.vm.check()
-    expect(wrapper.emitted('score')).toBeUndefined()
+  it('does not grade an empty drawing', async () => {
+    renderBoard()
+    await press('check')
+    expect(events.score).not.toHaveBeenCalled()
   })
 
   it('draws in the new ink color when it changes, such as another child', async () => {
-    const wrapper = mount(TracingBoard, { props: { character: 'a', fonts, ink: '#3b2fc9' } })
+    const { rerender } = renderBoard({ ink: '#3b2fc9' })
     await flushPromises()
-    await wrapper.setProps({ ink: '#2e7d32' })
+    await rerender({ ink: '#2e7d32' })
     expect(pens.at(-1).strokeStyle).toBe('#2e7d32')
   })
 
   it('undoes the last stroke and redraws the ones before it', async () => {
-    const wrapper = mount(TracingBoard, { props: { character: 'a', fonts } })
-    await drawStroke(wrapper, 10)
-    await drawStroke(wrapper, 50)
+    renderBoard()
+    await drawStroke(10)
+    await drawStroke(50)
     drawPen().moveTo.mockClear()
     drawPen().clearRect.mockClear()
-    wrapper.vm.undo()
+    await press('undo')
     expect(drawPen().clearRect).toHaveBeenCalled()
     expect(drawPen().moveTo.mock.calls).toEqual([[10, 10]])
-    expect(wrapper.emitted('undone')).toEqual([[1]])
+    expect(events.undone.mock.calls).toEqual([[1]])
   })
 
   it('undoes stroke after stroke, down to a blank board that has nothing to check', async () => {
-    const wrapper = mount(TracingBoard, { props: { character: 'a', fonts } })
-    await drawStroke(wrapper)
-    wrapper.vm.undo()
-    wrapper.vm.undo()
-    expect(wrapper.emitted('undone')).toEqual([[0], [0]])
-    wrapper.vm.check()
-    expect(wrapper.emitted('score')).toBeUndefined()
+    renderBoard()
+    await drawStroke()
+    await press('undo')
+    await press('undo')
+    expect(events.undone.mock.calls).toEqual([[0], [0]])
+    await press('check')
+    expect(events.score).not.toHaveBeenCalled()
   })
 
   it('ignores a second finger, such as a palm, while a stroke is in progress', async () => {
-    const wrapper = mount(TracingBoard, { props: { character: 'a', fonts } })
+    renderBoard()
     await flushPromises()
-    const canvas = wrapper.find('canvas[aria-label]')
-    await canvas.trigger('pointerdown', { pointerId: 1, clientX: 10, clientY: 10 })
-    await canvas.trigger('pointerdown', { pointerId: 2, clientX: 90, clientY: 90 })
-    await canvas.trigger('pointerup', { pointerId: 2 })
-    expect(wrapper.emitted('stroke')).toBeUndefined()
-    await canvas.trigger('pointerup', { pointerId: 1 })
-    expect(wrapper.emitted('stroke')).toHaveLength(1)
+    await fireEvent.pointerDown(board(), { pointerId: 1, clientX: 10, clientY: 10 })
+    await fireEvent.pointerDown(board(), { pointerId: 2, clientX: 90, clientY: 90 })
+    await fireEvent.pointerUp(board(), { pointerId: 2 })
+    expect(events.stroke).not.toHaveBeenCalled()
+    await fireEvent.pointerUp(board(), { pointerId: 1 })
+    expect(events.stroke).toHaveBeenCalledTimes(1)
     expect(drawPen().moveTo.mock.calls).toEqual([[10, 10]])
   })
 
@@ -138,21 +159,21 @@ describe('TracingBoard', () => {
 
     // At 200 × 100 the glyph is 94 px tall, centred on x 100, baseline 69; at 400 × 200, twice that.
     it('keeps the ink on the letter, scaled with it', async () => {
-      const wrapper = mount(TracingBoard, { props: { character: 'a', fonts } })
-      await drawStroke(wrapper, 90) // 10 px left of the centre, 21 px under the baseline
+      renderBoard()
+      await drawStroke(90) // 10 px left of the centre, 21 px under the baseline
       await resizeTo(400, 200)
       expect(drawPen().moveTo.mock.calls).toEqual([[180, 180]])
       expect(drawPen().lineWidth).toBe(13)
     })
 
     it('can still undo and check the ink it kept', async () => {
-      const wrapper = mount(TracingBoard, { props: { character: 'a', fonts } })
-      await drawStroke(wrapper, 100)
+      renderBoard()
+      await drawStroke(100)
       await resizeTo(400, 200)
-      wrapper.vm.check()
-      expect(wrapper.emitted('score')).toHaveLength(1)
-      wrapper.vm.undo()
-      expect(wrapper.emitted('undone')).toEqual([[0]])
+      await press('check')
+      expect(events.score).toHaveBeenCalledTimes(1)
+      await press('undo')
+      expect(events.undone.mock.calls).toEqual([[0]])
     })
   })
 })

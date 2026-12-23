@@ -1,38 +1,45 @@
-import { mount } from '@vue/test-utils'
+import { fireEvent, render, screen } from '@testing-library/vue'
+import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import DeleteUserDialog from './DeleteUserDialog.vue'
 
-const mountDialog = () => mount(DeleteUserDialog, { props: { name: 'Léa' } })
-const confirm = (wrapper) => wrapper.find('[data-test=confirm-delete]')
+const renderDialog = () => render(DeleteUserDialog, { props: { name: 'Léa' } })
+const field = () => screen.getByRole('textbox', { name: 'delete-user-dialog-label' })
+const confirm = () => screen.getByRole('button', { name: 'delete-user-dialog-confirm' })
+
+async function typeName(name) {
+  await userEvent.clear(field())
+  await userEvent.type(field(), name)
+}
 
 describe('DeleteUserDialog', () => {
   it('asks to type the name to confirm', () => {
-    const wrapper = mountDialog()
-    expect(wrapper.find('[role=alertdialog]').exists()).toBe(true)
-    expect(wrapper.text()).toContain('delete-user-dialog-title(Léa)')
-    expect(confirm(wrapper).attributes('disabled')).toBeDefined()
+    renderDialog()
+    expect(screen.getByRole('alertdialog', { name: 'delete-user-dialog-title(Léa)' })).toBeInTheDocument()
+    expect(confirm()).toBeDisabled()
   })
 
   it('confirms only once the exact name is typed', async () => {
-    const wrapper = mountDialog()
-    await wrapper.find('input').setValue('Lea')
-    expect(confirm(wrapper).attributes('disabled')).toBeDefined()
-    await wrapper.find('input').setValue(' Léa ')
-    expect(confirm(wrapper).attributes('disabled')).toBeUndefined()
-    await wrapper.find('form').trigger('submit')
-    expect(wrapper.emitted('confirm')).toHaveLength(1)
+    const { emitted } = renderDialog()
+    await typeName('Lea')
+    expect(confirm()).toBeDisabled()
+    await typeName(' Léa ')
+    expect(confirm()).toBeEnabled()
+    await userEvent.click(confirm())
+    expect(emitted('confirm')).toHaveLength(1)
   })
 
   it('does not confirm a wrong name on submit', async () => {
-    const wrapper = mountDialog()
-    await wrapper.find('input').setValue('Noé')
-    await wrapper.find('form').trigger('submit')
-    expect(wrapper.emitted('confirm')).toBeUndefined()
+    const { emitted } = renderDialog()
+    await typeName('Noé')
+    // The disabled confirm button blocks Enter: submit the form itself to test the dialog's own guard.
+    await fireEvent.submit(field().form)
+    expect(emitted('confirm')).toBeUndefined()
   })
 
   it('cancels', async () => {
-    const wrapper = mountDialog()
-    await wrapper.find('[data-test=cancel-delete]').trigger('click')
-    expect(wrapper.emitted('cancel')).toHaveLength(1)
+    const { emitted } = renderDialog()
+    await userEvent.click(screen.getByRole('button', { name: 'delete-user-dialog-cancel' }))
+    expect(emitted('cancel')).toHaveLength(1)
   })
 })

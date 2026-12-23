@@ -1,3 +1,4 @@
+import { within } from '@testing-library/vue'
 import { flushPromises } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import App from '@/App.vue'
@@ -20,8 +21,8 @@ describe('createDemoApp', () => {
     const app = await createDemoApp(App, { seed, route: '/reglages', locale: 'en' })
     app.mount(host)
     await flushPromises()
-    expect(host.querySelector('header').textContent).toContain('Ulysse')
-    expect(host.textContent).toContain('Level to succeed')
+    expect(within(host).getByRole('banner')).toHaveTextContent('Ulysse')
+    expect(within(host).getByText('Level to succeed')).toBeInTheDocument()
     app.unmount()
   })
 
