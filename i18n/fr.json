@@ -19,7 +19,7 @@
   "user-dialog-hint": "Touche ton prénom pour écrire. Glisse vers la gauche pour supprimer.",
   "practice-session-progress": "Progression de la série",
   "practice-session-undo": "Annuler",
-  "practice-session-clear-hold": "Effacer tout : garde le doigt appuyé",
+  "practice-session-clear-hold": "Tout effacer : garde le doigt appuyé",
   "practice-session-skip": "Passer",
   "practice-session-next": "Suivante",
   "practice-session-success": "Bravo !",
@@ -68,7 +68,7 @@
   "changelog-view-entry-0-1-0": "Trace les lettres et les chiffres sur le modèle Marelle LIGNES : à 80 % de ressemblance, on passe au suivant.",
   "changelog-view-entry-0-3-0": "Touche la lettre de la consigne pour choisir le caractère à tracer dans la liste.",
   "practice-session-check": "Vérifier",
-  "practice-session-try-again": "Efface et réessaie",
+  "practice-session-try-again": "Pas encore ! Réessaie.",
   "changelog-view-entry-0-4-0": "Trace en entier puis touche « Vérifier » ; la liste des caractères montre 26 caractères par page.",
   "settings-view-title-user": "Réglages $1",
   "settings-panel-scope": "Ces réglages ne valent que pour $1.",
@@ -91,5 +91,7 @@
   "changelog-view-entry-0-8-0": "Un bouton « Annuler » retire le dernier trait, autant de fois qu’il faut. Pour tout effacer, garde le doigt appuyé sur le balai jusqu’à ce qu’il se remplisse d’eau. Un deuxième doigt posé pendant un trait est ignoré.",
   "fullscreen-button-enter": "Plein écran",
   "fullscreen-button-exit": "Quitter le plein écran",
-  "changelog-view-entry-0-9-0": "Un bouton rond, en bas à droite de la zone de dessin, met l’application en plein écran. Le zoom et les gestes involontaires (pincer, double toucher, tirer la page) sont bloqués sur tous les écrans. Le tracé reste en place quand la taille de l’écran change."
+  "changelog-view-entry-0-9-0": "Un bouton rond, en bas à droite de la zone de dessin, met l’application en plein écran. Le zoom et les gestes involontaires (pincer, double toucher, tirer la page) sont bloqués sur tous les écrans. Le tracé reste en place quand la taille de l’écran change.",
+  "result-toast-dismiss": "Touche pour fermer",
+  "changelog-view-entry-0-9-1": "Touche un message pour le fermer, et l’étoile part avec « Bravo ! ». Le balai efface tout en 1 seconde. Tous les boutons ont maintenant du relief et s’enfoncent quand on appuie."
 }

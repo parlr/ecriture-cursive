@@ -27,6 +27,11 @@
   --shadow-raised-ok: 0 4px 0 #13704a;
   --shadow-raised-sun: 0 4px 0 #d19d00;
   --shadow-raised-sky: 0 4px 0 #2b9fd1;
+  --shadow-raised-gold: 0 4px 0 #b88400;
+  --shadow-raised-danger: 0 4px 0 #8e1c1c;
+  --shadow-raised-soft: 0 4px 0 var(--color-line);
+  /* For a see-through button on the coloured top bar. */
+  --shadow-raised-glass: 0 4px 0 rgb(0 0 0 / 0.25);
   --shadow-raised-accent: 0 4px 0 #b4400f, 0 6px 12px rgb(0 0 0 / 0.35);
   --animate-grow: grow 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
 

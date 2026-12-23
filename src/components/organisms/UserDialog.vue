@@ -65,7 +65,7 @@ const locale = computed({ get: () => settings.activeLocale, set: settings.setLoc
     <div role="dialog" aria-modal="true" aria-labelledby="user-dialog-title" class="mx-auto grid w-full max-w-md gap-3 rounded-2xl bg-white p-5 text-ink">
       <div class="flex items-center justify-between">
         <h2 id="user-dialog-title" class="text-2xl font-extrabold">{{ $i18n('user-dialog-title') }}</h2>
-        <IconButton icon="close" label-key="user-dialog-close" class="bg-soft text-primary" @click="emit('close')" />
+        <IconButton icon="close" label-key="user-dialog-close" tone="soft" @click="emit('close')" />
       </div>
       <ul class="grid gap-2">
         <UserRow

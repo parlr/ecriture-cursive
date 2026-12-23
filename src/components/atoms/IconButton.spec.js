@@ -20,6 +20,19 @@ describe('IconButton', () => {
     expect(screen.getByRole('button').querySelector('svg')).toHaveClass('lucide-settings')
   })
 
+  it('is raised, glass by default, and sinks in when pressed', () => {
+    render(IconButton, { props: { labelKey: 'settings', icon: 'gear' } })
+    render(IconButton, { props: { labelKey: 'leaderboard', icon: 'trophy', tone: 'gold' } })
+    expect(screen.getByRole('button', { name: 'settings' })).toHaveClass('shadow-raised-glass', 'active:translate-y-1', 'active:shadow-none')
+    expect(screen.getByRole('button', { name: 'leaderboard' })).toHaveClass('bg-gold', 'shadow-raised-gold')
+  })
+
+  it('can be disabled, flat', () => {
+    render(IconButton, { props: { labelKey: 'undo', icon: 'undo', disabled: true } })
+    expect(screen.getByRole('button', { name: 'undo' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'undo' })).toHaveClass('disabled:shadow-none')
+  })
+
   it('can write its label under the icon', () => {
     render(IconButton, { props: { labelKey: 'clear', icon: 'broom', showLabel: true } })
     const button = screen.getByRole('button', { name: 'clear' })

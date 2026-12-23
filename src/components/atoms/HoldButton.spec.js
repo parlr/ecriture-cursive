@@ -16,11 +16,11 @@ describe('HoldButton', () => {
     expect(button().querySelector('svg')).toHaveClass('lucide-broom-sparkles')
   })
 
-  it('fills with water while pressed, and emits hold after 2 s', async () => {
+  it('fills with water while pressed, and emits hold after 1 s', async () => {
     const { emitted } = renderHold()
     await fireEvent.pointerDown(button())
     expect(water()).toHaveStyle({ height: '100%' })
-    vi.advanceTimersByTime(1999)
+    vi.advanceTimersByTime(999)
     expect(emitted('hold')).toBeUndefined()
     vi.advanceTimersByTime(1)
     expect(emitted('hold')).toHaveLength(1)
@@ -29,7 +29,7 @@ describe('HoldButton', () => {
   it('drains and does nothing when released too early', async () => {
     const { emitted } = renderHold()
     await fireEvent.pointerDown(button())
-    vi.advanceTimersByTime(1000)
+    vi.advanceTimersByTime(500)
     await fireEvent.pointerUp(button())
     expect(water()).toHaveStyle({ height: '0%' })
     vi.advanceTimersByTime(2000)

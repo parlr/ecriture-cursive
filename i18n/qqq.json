@@ -19,7 +19,7 @@
   "user-dialog-hint": "Help text in the user dialog.",
   "practice-session-progress": "Accessible label of the progress bar.",
   "practice-session-undo": "Button under the tracing area that removes the last stroke, without starting a new attempt.",
-  "practice-session-clear-hold": "Accessible label and tooltip of the round broom button on the tracing area: a 2 second long press clears the drawing and starts a new attempt.",
+  "practice-session-clear-hold": "Accessible label and tooltip of the round broom button on the tracing area: a 1 second long press clears the drawing and starts a new attempt.",
   "practice-session-skip": "Button that skips the current character.",
   "practice-session-next": "Button that moves to the next character after a success.",
   "practice-session-success": "Message after a successful tracing that needed several attempts.",
@@ -68,7 +68,7 @@
   "changelog-view-entry-0-1-0": "Changelog entry of version 0.1.0, for parents and children.",
   "changelog-view-entry-0-3-0": "Changelog entry of version 0.3.0, for parents and children.",
   "practice-session-check": "Main button under the tracing area: grades the drawing.",
-  "practice-session-try-again": "Shown with the score when a check is under the success threshold.",
+  "practice-session-try-again": "Shown with the score when a check is under the success threshold. Tapping the message closes it.",
   "changelog-view-entry-0-4-0": "Changelog entry of version 0.4.0, for parents and children.",
   "settings-view-title-user": "Title of the settings page. $1: \"of\" + the child’s first name as the language needs it (French: d’Ulysse, de Léa; English: Ulysse).",
   "settings-panel-scope": "Banner at the top of the settings. $1: the current child’s first name.",
@@ -91,5 +91,7 @@
   "changelog-view-entry-0-8-0": "Changelog entry for version 0.8.0: undo the last stroke, clear with a long press, a second finger is ignored while drawing.",
   "fullscreen-button-enter": "Accessible label and tooltip of the round button at the bottom right of the tracing area that puts the whole app in full screen.",
   "fullscreen-button-exit": "Accessible label and tooltip of the same round button while the app is in full screen: it leaves full screen.",
-  "changelog-view-entry-0-9-0": "Changelog entry for version 0.9.0: full screen button on the practice screen, zoom and accidental gestures locked, ink kept when the board changes size."
+  "changelog-view-entry-0-9-0": "Changelog entry for version 0.9.0: full screen button on the practice screen, zoom and accidental gestures locked, ink kept when the board changes size.",
+  "result-toast-dismiss": "Tooltip of the success and try-again messages: tapping one closes it.",
+  "changelog-view-entry-0-9-1": "Changelog entry for version 0.9.1: tap to close messages, star leaves with the success message, 1 second clear, raised buttons."
 }

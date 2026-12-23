@@ -61,7 +61,7 @@ function openDialog(toAdd) {
       <IconButton
         icon="trophy"
         label-key="top-bar-leaderboard"
-        class="bg-gold! text-ink"
+        tone="gold"
         @click="router.push({ name: 'leaderboard' })"
       />
       <IconButton icon="gear" label-key="top-bar-settings" @click="router.push({ name: 'settings' })" />

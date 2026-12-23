@@ -96,7 +96,7 @@ const translate = () => (offset.value ? offset.value : open.value ? -TRASH_WIDTH
       <IconButton
         icon="gear"
         label-key="user-row-settings"
-        class="bg-white text-primary"
+        tone="white"
         @click="emit('settings', user.id)"
       />
     </div>

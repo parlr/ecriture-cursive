@@ -50,7 +50,7 @@ Le modèle et le tracé sont réduits en masques de pixels.
 Le rappel mesure la part du modèle couverte par le tracé ; la précision, la part du tracé posée sur le modèle.
 Les deux tolèrent un petit décalage. Le score est leur moyenne harmonique ; 95 % valide le caractère par défaut (réglable de 80 % à 99 %).
 Le score est calculé quand l'enfant touche « Vérifier ». Sous le seuil, « Vérifier » est grisé jusqu'au trait suivant.
-« Annuler » retire le dernier trait, autant de fois qu'il faut, sans compter un nouvel essai : la paume posée par erreur ne coûte rien. « Effacer », le balai rond dans la zone de dessin, demande un appui long de 2 s et compte un nouvel essai. Un deuxième doigt posé pendant un trait est ignoré.
+« Annuler » retire le dernier trait, autant de fois qu'il faut, sans compter un nouvel essai : la paume posée par erreur ne coûte rien. « Effacer », le balai rond dans la zone de dessin, demande un appui long de 1 s et compte un nouvel essai. Un deuxième doigt posé pendant un trait est ignoré.
 
 ### Écran tactile
 

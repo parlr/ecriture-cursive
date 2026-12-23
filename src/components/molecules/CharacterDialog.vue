@@ -29,7 +29,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', closeOnEscape))
     >
       <div class="flex items-center justify-between">
         <h2 id="character-dialog-title" class="text-2xl font-extrabold">{{ $i18n('character-dialog-title') }}</h2>
-        <IconButton data-test="close" icon="close" label-key="character-dialog-close" class="bg-soft text-primary" @click="emit('close')" />
+        <IconButton data-test="close" icon="close" label-key="character-dialog-close" tone="soft" @click="emit('close')" />
       </div>
       <ul class="grid grid-cols-6 gap-1.5">
         <li v-for="{ item, index } in shown" :key="index">
@@ -50,7 +50,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', closeOnEscape))
           data-test="previous"
           icon="previous"
           label-key="character-dialog-previous"
-          class="bg-soft text-primary disabled:cursor-not-allowed disabled:opacity-40"
+          tone="soft"
           :disabled="page === 0"
           @click="page--"
         />
@@ -59,7 +59,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', closeOnEscape))
           data-test="next"
           icon="next"
           label-key="character-dialog-next"
-          class="bg-soft text-primary disabled:cursor-not-allowed disabled:opacity-40"
+          tone="soft"
           :disabled="page === pages - 1"
           @click="page++"
         />

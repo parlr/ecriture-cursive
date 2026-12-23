@@ -22,7 +22,8 @@ defineEmits(['undo', 'check', 'skip', 'next'])
       icon="undo"
       label-key="practice-session-undo"
       show-label
-      class="size-full bg-sun! text-ink shadow-raised-sun active:translate-y-1 active:shadow-none disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none disabled:active:translate-y-0"
+      tone="sun"
+      class="size-full"
       :disabled="!canUndo"
       @click="$emit('undo')"
     />
@@ -31,14 +32,14 @@ defineEmits(['undo', 'check', 'skip', 'next'])
       data-test="next"
       variant="success"
       label-key="practice-session-next"
-      class="col-start-2 min-h-16 animate-grow text-2xl shadow-raised-ok active:translate-y-1 active:shadow-none motion-reduce:animate-none"
+      class="col-start-2 min-h-16 animate-grow text-2xl motion-reduce:animate-none"
       @click="$emit('next')"
     />
     <BaseButton
       v-else
       data-test="check"
       label-key="practice-session-check"
-      class="min-h-16 text-2xl shadow-raised-primary active:translate-y-1 active:shadow-none disabled:shadow-none"
+      class="min-h-16 text-2xl"
       :disabled="!canCheck"
       @click="$emit('check')"
     />
@@ -48,7 +49,8 @@ defineEmits(['undo', 'check', 'skip', 'next'])
       icon="skip"
       label-key="practice-session-skip"
       show-label
-      class="size-full bg-sky! text-ink shadow-raised-sky active:translate-y-1 active:shadow-none"
+      tone="sky"
+      class="size-full"
       @click="$emit('skip')"
     />
   </div>

@@ -168,6 +168,23 @@ describe('PracticeSession', () => {
       expect(button('next')).toBeInTheDocument()
     })
 
+    it('takes the star away with it', async () => {
+      vi.useFakeTimers()
+      renderSession()
+      await boardSays('score', 0.97)
+      expect(screen.getByText('⭐')).toBeInTheDocument()
+      vi.advanceTimersByTime(5000)
+      await flushPromises()
+      expect(screen.queryByText('⭐')).not.toBeInTheDocument()
+    })
+
+    it('takes the star away when touched', async () => {
+      renderSession()
+      await boardSays('score', 0.97)
+      await userEvent.click(message())
+      expect(screen.queryByText('⭐')).not.toBeInTheDocument()
+    })
+
     it('goes away when touched', async () => {
       renderSession()
       await boardSays('score', 0.97)
@@ -182,6 +199,27 @@ describe('PracticeSession', () => {
       await userEvent.click(button('next'))
       await boardSays('score', 0.97)
       expect(successToast()).toBeInTheDocument()
+    })
+  })
+
+  describe('retry message', () => {
+    it('goes away when touched, showing the clear button again', async () => {
+      renderSession()
+      board.$emit('stroke')
+      await boardSays('score', 0.5)
+      await userEvent.click(message())
+      expect(screen.queryByRole('status')).not.toBeInTheDocument()
+      expect(button('clear-hold')).toBeInTheDocument()
+    })
+
+    it('comes back on the next failed check', async () => {
+      renderSession()
+      board.$emit('stroke')
+      await boardSays('score', 0.5)
+      await userEvent.click(message())
+      await boardSays('stroke')
+      await boardSays('score', 0.5)
+      expect(message()).toHaveTextContent('practice-session-try-again')
     })
   })
 
@@ -231,7 +269,7 @@ describe('PracticeSession', () => {
       await fireEvent.pointerUp(clear)
       expect(board.clears).toBe(0)
       await fireEvent.pointerDown(clear)
-      vi.advanceTimersByTime(2000)
+      vi.advanceTimersByTime(1000)
       expect(board.clears).toBe(1)
     } finally {
       vi.useRealTimers()
