@@ -1,3 +1,15 @@
+<script>
+// Module scope: defineProps is hoisted out of setup, so its validator can only see module-level names.
+const TONES = {
+  glass: 'bg-white/15 text-current shadow-raised-glass',
+  soft: 'bg-soft text-primary shadow-raised-soft',
+  white: 'bg-white text-primary shadow-raised-soft',
+  gold: 'bg-gold text-ink shadow-raised-gold',
+  sun: 'bg-sun text-ink shadow-raised-sun',
+  sky: 'bg-sky text-ink shadow-raised-sky',
+}
+</script>
+
 <script setup>
 // Raised like every button of the app: a solid edge below, pushed in when pressed.
 import { ICONS } from './icons.js'
@@ -12,15 +24,6 @@ defineProps({
   disabled: { type: Boolean, default: false },
 })
 defineEmits(['click'])
-
-const TONES = {
-  glass: 'bg-white/15 text-current shadow-raised-glass',
-  soft: 'bg-soft text-primary shadow-raised-soft',
-  white: 'bg-white text-primary shadow-raised-soft',
-  gold: 'bg-gold text-ink shadow-raised-gold',
-  sun: 'bg-sun text-ink shadow-raised-sun',
-  sky: 'bg-sky text-ink shadow-raised-sky',
-}
 </script>
 
 <template>
