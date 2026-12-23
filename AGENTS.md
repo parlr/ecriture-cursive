@@ -1,0 +1,47 @@
+# AGENTS.md
+
+Cursive handwriting practice app for children aged 5 to 8. Vue 3, Pinia, Tailwind 4, vue-banana-i18n, Vitest. See `README.md` for the architecture.
+
+## Working rules
+
+- Test first (TDD: red, green, refactor), then clean code. `npm test` and `npm run build` must pass.
+- Tests use Vue Testing Library: find elements by role, accessible name or text, act with `user-event`.
+- Atomic design: `atoms/`, `molecules/`, `organisms/`, `views/`. Atoms and molecules never import a store. Each component has its `*.spec.js` next to it.
+- Every visible text goes through i18n, in `i18n/fr.json`, `en.json` and `qqq.json`.
+- The styleguide (`#/styleguide`) is the living mockup. Add new components and screens to it. There are no HTML mockups.
+- One topic per PR. Base every PR on `main`, never on another PR. Rebase on `main` before merging, and merge with "rebase and merge".
+- For a GitHub issue: ask questions first, update the issue description, and write code only after the owner says go.
+- Conventional Commits. A feature or fix bumps `package.json` and adds an entry in `ChangelogView.vue`.
+- Work in a git worktree, and detach its HEAD once the commits are pushed, so the branch can be checked out in the main folder.
+- Never link to private conversations in commits, PRs or files.
+
+## UI for children aged 5 to 8
+
+- Short, simple words. Name each action with one word, the same everywhere, and write it next to its icon: "Clear", "Skip", "Undo".
+- Lucide icons only (`@lucide/vue`).
+- Joyful, bright colours. Text stays readable on each colour.
+- Raised style for every button, sinking when pressed (`IconButton` `tone`).
+- Toggle buttons instead of dropdowns, for example the language flags.
+- Targets: iPad, Android tablets and phones. Mobile first.
+- Zoom and other accidental gestures (pull to refresh, text selection, long-press menu) are blocked on every screen. Swipe to delete a user keeps working.
+
+## Decisions
+
+Newest first. A new decision replaces any older one it contradicts.
+
+- 2026-12-23: Hold the broom 1 s to clear (was 2 s). Tapping a result message closes it. The star leaves with the success message.
+- 2026-12-22: Fullscreen on the practice screen only: a round button in the drawing area's bottom-right corner, above Skip, with the `expand` and `minimize-2` icons. The whole app goes fullscreen and stays so on other screens. The button is hidden where the browser can't do it. The app never enters fullscreen on its own. The ink survives the resize. A result message may cover the corner buttons.
+- 2026-12-22: Undo sits bottom left and removes one stroke per tap, as many times as needed. It does not count as a new attempt. Clear is a round broom floating in the drawing area's bottom-left corner, cleared by a long press while water fills it, and it counts as a new attempt. A second finger during a stroke is ignored. After a success, Undo and Clear disappear and Next grows.
+- 2026-12-21: The score is computed only when the child taps Check. Below the threshold, Check is greyed until the next stroke. On success, Skip disappears and Next widens with a short animation.
+- 2026-12-21: The success message hides after 5 s or on tap.
+- 2026-12-21: Users: a raised "+" in the top bar adds a child. A gear on each row opens that child's settings, where the name can be changed. Swipe left shows a trash button, and deleting asks the child's name to be typed.
+- 2026-12-21: Settings belong to each child: order, threshold, characters, font, language, accent colour. No migration code: there are no users yet.
+- 2026-12-21: Tapping the prompt letter opens a character picker, 26 characters per page.
+- 2026-12-21: The prompt shows only "Écris un A", the letter in upper case. Success at 95 % by default, adjustable from 80 % to 99 %, with confetti and a jumping star.
+- 2026-12-21: Language: French or English, chosen with flags. Without a choice, the app follows the browser.
+- 2026-12-21: Font: Marelle LIGNES for the model, Marelle for grading. A custom font (file or URL) can replace it.
+- 2026-12-21: Score: characters traced right on the first try over all characters, shown in the top bar.
+
+## In progress
+
+- Issue 14, Chinese, Japanese and Korean sets. Agreed so far: Noto Serif KR, JP and TC subsets loaded only when needed; traditional Chinese, HSK 3.0 levels 1 to 3; the 46 basic kana of each script, one button each; the 24 basic hangul jamo; gojūon and dictionary order; no stroke order; no pinyin or romaji. Other questions are still open.
