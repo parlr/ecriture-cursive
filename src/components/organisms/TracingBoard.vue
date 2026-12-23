@@ -1,7 +1,7 @@
 <script setup>
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { DEFAULT_CHARACTERS } from '@/domain/characters.js'
-import { alphaMask, glyphLayout } from '@/domain/glyph.js'
+import { alphaMask, glyphLayout, sideSpaces } from '@/domain/glyph.js'
 import { compareMasks } from '@/domain/similarity.js'
 import { loadFontFace } from '@/services/fontFaces.js'
 
@@ -42,11 +42,18 @@ function fitCanvas(canvas) {
   return ctx
 }
 
-function drawGlyph(ctx, family, scale = 1) {
+function drawGlyph(ctx, family, text, scale = 1) {
   ctx.font = `${layout.fontSize * scale}px "${family}"`
   ctx.textAlign = 'center'
   ctx.textBaseline = 'alphabetic'
-  ctx.fillText(props.character, layout.x * scale, layout.baseline * scale)
+  ctx.fillText(text, layout.x * scale, layout.baseline * scale)
+}
+
+/** The letter with spaces around it: they carry the writing lines past the letter. */
+function modelText(ctx) {
+  ctx.font = `${layout.fontSize}px "${families.display}"`
+  const spaces = ' '.repeat(sideSpaces(size.width, ctx.measureText(' ').width))
+  return `${spaces}${props.character}${spaces}`
 }
 
 function measure(ctx) {
@@ -84,7 +91,7 @@ function render() {
   const model = fitCanvas(modelCanvas.value)
   if (model) {
     model.fillStyle = GHOST
-    drawGlyph(model, families.display)
+    drawGlyph(model, families.display, modelText(model))
   }
   const pen = fitCanvas(drawCanvas.value)
   if (pen) {
@@ -120,7 +127,7 @@ function grade() {
   canvas.height = height
   const ctx = context(canvas)
   if (!ctx) return
-  drawGlyph(ctx, families.mask, GRADING_SCALE)
+  drawGlyph(ctx, families.mask, props.character, GRADING_SCALE)
   const model = alphaMask(ctx.getImageData(0, 0, width, height).data)
   ctx.clearRect(0, 0, width, height)
   ctx.drawImage(drawCanvas.value, 0, 0, width, height)

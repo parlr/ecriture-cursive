@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { alphaMask, glyphLayout } from './glyph.js'
+import { alphaMask, glyphLayout, sideSpaces } from './glyph.js'
 
 describe('glyphLayout', () => {
   // Font metrics in em: the tallest and deepest glyphs of the set, and the current glyph's width.
@@ -20,6 +20,21 @@ describe('glyphLayout', () => {
     const { lineWidth, tolerance } = glyphLayout(400, 400, metrics)
     expect(lineWidth).toBe(13)
     expect(tolerance).toBe(11)
+  })
+})
+
+describe('sideSpaces', () => {
+  it('puts one space on each side of the letter on a tablet', () => {
+    expect(sideSpaces(1000, 80)).toBe(1)
+  })
+
+  it('puts enough spaces to reach both edges on a phone, even beside a thin letter', () => {
+    expect(sideSpaces(350, 80)).toBe(3)
+    expect(sideSpaces(350, 20)).toBe(9)
+  })
+
+  it('keeps one space when the font gives spaces no width', () => {
+    expect(sideSpaces(350, 0)).toBe(1)
   })
 })
 

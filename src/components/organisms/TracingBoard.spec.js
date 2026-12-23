@@ -33,7 +33,7 @@ let byCanvas = new WeakMap()
 function stubContext() {
   if (byCanvas.has(this)) return byCanvas.get(this)
   const pen = {
-  setTransform() {}, beginPath() {}, moveTo: vi.fn(), lineTo() {}, stroke() {}, clearRect: vi.fn(), fillText() {}, drawImage() {},
+  setTransform() {}, beginPath() {}, moveTo: vi.fn(), lineTo() {}, stroke() {}, clearRect: vi.fn(), fillText: vi.fn(), drawImage() {},
   measureText: () => ({ width: 50, actualBoundingBoxAscent: 70, actualBoundingBoxDescent: 30, actualBoundingBoxLeft: 0, actualBoundingBoxRight: 50 }),
   getImageData: (x, y, w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }),
   }
@@ -164,6 +164,28 @@ describe('TracingBoard', () => {
       await resizeTo(400, 200)
       expect(drawPen().moveTo.mock.calls).toEqual([[180, 180]])
       expect(drawPen().lineWidth).toBe(13)
+    })
+
+    // The stub measures every text 50 px wide, so two spaces cover each half of a 200 px board.
+    it('rules the lines to both edges on a phone, with the letter as big as the board allows', async () => {
+      renderBoard()
+      await flushPromises()
+      expect(pens[0].font).toContain('94px')
+      expect(pens[0].fillText).toHaveBeenLastCalledWith('  a  ', 100, 69)
+    })
+
+    it('surrounds the letter with one space on each side on a tablet', async () => {
+      box = { ...box, width: 1000 }
+      renderBoard()
+      await flushPromises()
+      expect(pens[0].fillText).toHaveBeenLastCalledWith(' a ', 500, 69)
+    })
+
+    it('grades against the letter alone, without its spaces', async () => {
+      renderBoard()
+      await drawStroke(100)
+      await press('check')
+      expect(pens.at(-1).fillText.mock.calls.map(([text]) => text)).toEqual(['a'])
     })
 
     it('can still undo and check the ink it kept', async () => {
