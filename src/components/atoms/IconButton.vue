@@ -12,9 +12,7 @@ defineProps({
   disabled: { type: Boolean, default: false },
 })
 defineEmits(['click'])
-</script>
 
-<script>
 const TONES = {
   glass: 'bg-white/15 text-current shadow-raised-glass',
   soft: 'bg-soft text-primary shadow-raised-soft',
