@@ -1,4 +1,6 @@
 const FILL = 0.94
+// Boards narrower than this, in px, are phones held upright.
+const PHONE_WIDTH = 640
 
 /**
  * Where and how big to draw the model glyph on a board, and how thick the pen is.
@@ -16,6 +18,15 @@ export function glyphLayout(width, height, { ascent, descent, width: glyphWidth 
     lineWidth: Math.round(fontSize * 0.07),
     tolerance: Math.round(fontSize * 0.06),
   }
+}
+
+/**
+ * How many spaces to draw on each side of the model glyph. The display font rules its spaces too,
+ * so they extend the writing lines: a little past the letter, or to both edges on a phone.
+ */
+export function sideSpaces(boardWidth, spaceWidth) {
+  if (boardWidth >= PHONE_WIDTH || !spaceWidth) return 1
+  return Math.ceil(boardWidth / 2 / spaceWidth)
 }
 
 /** Turns RGBA pixels into a mask: 1 where a pixel is painted, 0 elsewhere. */

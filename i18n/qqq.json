@@ -93,5 +93,6 @@
   "fullscreen-button-exit": "Accessible label and tooltip of the same round button while the app is in full screen: it leaves full screen.",
   "changelog-view-entry-0-9-0": "Changelog entry for version 0.9.0: full screen button on the practice screen, zoom and accidental gestures locked, ink kept when the board changes size.",
   "result-toast-dismiss": "Tooltip of the success and try-again messages: tapping one closes it.",
+  "changelog-view-entry-0-10-0": "Changelog entry for version 0.10.0: writing lines extend past the letter, to both edges on phones.",
   "changelog-view-entry-0-9-1": "Changelog entry for version 0.9.1: tap to close messages, star leaves with the success message, 1 second clear, raised buttons."
 }

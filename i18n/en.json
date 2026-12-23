@@ -93,5 +93,6 @@
   "fullscreen-button-exit": "Exit full screen",
   "changelog-view-entry-0-9-0": "A round button, at the bottom right of the drawing area, puts the app in full screen. Zoom and accidental gestures (pinch, double tap, pulling the page) are blocked on every screen. The ink stays in place when the screen size changes.",
   "result-toast-dismiss": "Tap to close",
+  "changelog-view-entry-0-10-0": "The writing lines now go past the letter on each side. On a phone, they reach both edges.",
   "changelog-view-entry-0-9-1": "Tap a message to close it, and the star leaves with “Well done!”. The broom clears everything after 1 second. Every button now looks raised and sinks in when pressed."
 }
