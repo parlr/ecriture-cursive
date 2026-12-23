@@ -1,21 +1,20 @@
-import { flushPromises, mount } from '@vue/test-utils'
+import { render, screen, waitFor } from '@testing-library/vue'
 import { describe, expect, it, vi } from 'vitest'
 import * as fontFaces from '@/services/fontFaces.js'
 import FontPreview from './FontPreview.vue'
 
+const sample = () => screen.getByText('font-preview-sample')
+
 describe('FontPreview', () => {
   it('shows a short sample text in the font', async () => {
-    const wrapper = mount(FontPreview, { props: { url: '/fonts/a.woff2' } })
-    await flushPromises()
-    expect(wrapper.text()).toBe('font-preview-sample')
-    expect(wrapper.attributes('style')).toContain('font-family')
+    render(FontPreview, { props: { url: '/fonts/a.woff2' } })
+    await waitFor(() => expect(sample().style.fontFamily).not.toBe(''))
   })
 
   it('updates when the font changes', async () => {
-    const wrapper = mount(FontPreview, { props: { url: '/fonts/a.woff2' } })
-    await wrapper.setProps({ url: '/fonts/b.woff2' })
-    await flushPromises()
-    expect(wrapper.attributes('data-url')).toBe('/fonts/b.woff2')
+    const { rerender } = render(FontPreview, { props: { url: '/fonts/a.woff2' } })
+    await rerender({ url: '/fonts/b.woff2' })
+    expect(sample()).toHaveAttribute('data-url', '/fonts/b.woff2')
   })
 
   it('keeps the latest font when an older one finishes loading later', async () => {
@@ -23,13 +22,13 @@ describe('FontPreview', () => {
     vi.spyOn(fontFaces, 'loadFontFace').mockImplementation(
       (url) => new Promise((resolve) => (pending[url] = () => resolve(`family-${url}`))),
     )
-    const wrapper = mount(FontPreview, { props: { url: 'a' } })
-    await wrapper.setProps({ url: 'b' })
+    const { rerender } = render(FontPreview, { props: { url: 'a' } })
+    await rerender({ url: 'b' })
     pending.b()
-    await flushPromises()
+    await waitFor(() => expect(sample().style.fontFamily).toContain('family-b'))
     pending.a()
-    await flushPromises()
-    expect(wrapper.attributes('style')).toContain('family-b')
+    await new Promise((resolve) => setTimeout(resolve))
+    expect(sample().style.fontFamily).toContain('family-b')
     vi.restoreAllMocks()
   })
 })

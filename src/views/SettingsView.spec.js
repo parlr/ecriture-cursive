@@ -1,4 +1,4 @@
-import { mount } from '@vue/test-utils'
+import { render, screen } from '@testing-library/vue'
 import { describe, expect, it } from 'vitest'
 import { setupApp } from '@/components/organisms/testing.js'
 import { useSettingsStore } from '@/stores/settings.js'
@@ -10,7 +10,7 @@ describe('SettingsView', () => {
     const { plugins } = setupApp()
     useUsersStore().addUser('Ulysse')
     useSettingsStore().setLocale('fr')
-    const wrapper = mount(SettingsView, { global: { plugins } })
-    expect(wrapper.find('h1').text()).toBe('settings-view-title-user(d’Ulysse)')
+    render(SettingsView, { global: { plugins } })
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('settings-view-title-user(d’Ulysse)')
   })
 })

@@ -1,134 +1,155 @@
-import { flushPromises, mount } from '@vue/test-utils'
+import { fireEvent, render, screen, within } from '@testing-library/vue'
+import userEvent from '@testing-library/user-event'
+import { flushPromises } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { useSettingsStore } from '@/stores/settings.js'
 import { useUsersStore } from '@/stores/users.js'
 import { setupApp } from './testing.js'
 import PracticeSession from './PracticeSession.vue'
 
+// jsdom has no Fullscreen API: pretend the browser has one, so the button shows.
+vi.mock('@/composables/useFullscreen.js', async () => {
+  const { ref } = await import('vue')
+  return { useFullscreen: () => ({ isSupported: true, isFullscreen: ref(false), toggle: () => {} }) }
+})
+
+// A stand-in for the drawing board: the test plays the child's drawing through `board`.
+let board
 const TracingBoardStub = {
   name: 'TracingBoard',
-  props: ['character', 'fonts'],
+  props: ['character', 'fonts', 'ink'],
   emits: ['score', 'cleared', 'stroke', 'undone'],
   template: '<div data-test="board">{{ character }}</div>',
   data: () => ({ checks: 0, clears: 0, undos: 0 }),
-  methods: { clear() { this.clears++ }, check() { this.checks++ }, undo() { this.undos++ } },
+  created() {
+    board = this
+  },
+  methods: {
+    clear() {
+      this.clears++
+    },
+    check() {
+      this.checks++
+    },
+    undo() {
+      this.undos++
+    },
+  },
 }
 
-function mountSession() {
+/** The board reports something, then the session re-renders. */
+async function boardSays(event, ...args) {
+  board.$emit(event, ...args)
+  await flushPromises()
+}
+
+function renderSession() {
   const { plugins } = setupApp()
   useSettingsStore().setCharacters('ab')
   const users = useUsersStore()
   users.addUser('Ulysse')
-  const wrapper = mount(PracticeSession, {
-    global: { plugins, stubs: { TracingBoard: TracingBoardStub } },
-  })
-  const board = () => wrapper.findComponent({ name: 'TracingBoard' })
-  return { users, wrapper, board }
+  render(PracticeSession, { global: { plugins, stubs: { TracingBoard: TracingBoardStub } } })
+  return { users }
 }
+
+const button = (name) => screen.getByRole('button', { name: `practice-session-${name}` })
+const queryButton = (name) => screen.queryByRole('button', { name: `practice-session-${name}` })
+const message = () => screen.getByRole('status')
+const successToast = () => screen.queryByTestId('success-toast')
+const layer = (element) => Number([...element.classList].find((c) => c.startsWith('z-')).slice(2))
 
 describe('PracticeSession', () => {
   it('starts with the first character', () => {
-    const { board } = mountSession()
-    expect(board().props('character')).toBe('a')
+    renderSession()
+    expect(screen.getByTestId('board')).toHaveTextContent('a')
   })
 
   it('celebrates a first-try success and scores it', async () => {
-    const { users, wrapper, board } = mountSession()
-    board().vm.$emit('score', 0.96)
-    await flushPromises()
-    expect(wrapper.find('[role=status]').text()).toContain('96 %')
+    const { users } = renderSession()
+    await boardSays('score', 0.96)
+    expect(message()).toHaveTextContent('96 %')
     expect(users.current).toMatchObject({ firstTry: 1, total: 1 })
   })
 
   it('moves to the next character after a success', async () => {
-    const { wrapper, board } = mountSession()
-    board().vm.$emit('score', 0.96)
-    await flushPromises()
-    await wrapper.find('[data-test=next]').trigger('click')
-    expect(board().props('character')).toBe('b')
+    renderSession()
+    await boardSays('score', 0.96)
+    await userEvent.click(button('next'))
+    expect(screen.getByTestId('board')).toHaveTextContent('b')
   })
 
   it('counts a success after clearing as not first try', async () => {
-    const { users, board } = mountSession()
-    board().vm.$emit('cleared')
-    board().vm.$emit('score', 0.96)
-    await flushPromises()
+    const { users } = renderSession()
+    board.$emit('cleared')
+    await boardSays('score', 0.96)
     expect(users.current).toMatchObject({ firstTry: 0, total: 1 })
   })
 
   it('skips a character and counts it', async () => {
-    const { users, wrapper, board } = mountSession()
-    await wrapper.find('[data-test=skip]').trigger('click')
-    expect(board().props('character')).toBe('b')
+    const { users } = renderSession()
+    await userEvent.click(button('skip'))
+    expect(screen.getByTestId('board')).toHaveTextContent('b')
     expect(users.current.total).toBe(1)
   })
 
   it('asks to write the character, named in uppercase', () => {
-    const { wrapper } = mountSession()
-    expect(wrapper.find('h2').text()).toContain('practice-session-prompt')
-    expect(wrapper.find('h2 button').text()).toContain('A')
+    renderSession()
+    const heading = screen.getByRole('heading', { name: /practice-session-prompt/ })
+    expect(within(heading).getByRole('button')).toHaveTextContent('A')
   })
 
   it('switches to the character picked in the list', async () => {
-    const { wrapper, board } = mountSession()
-    await wrapper.find('h2 button').trigger('click')
-    expect(wrapper.find('[role=dialog]').exists()).toBe(true)
-    const b = wrapper.findAll('[data-test=character]').find((c) => c.text() === 'b')
-    await b.trigger('click')
-    expect(board().props('character')).toBe('b')
-    expect(wrapper.find('[role=dialog]').exists()).toBe(false)
+    renderSession()
+    await userEvent.click(screen.getByRole('button', { name: 'practice-prompt-change(A)' }))
+    const dialog = screen.getByRole('dialog', { name: 'character-dialog-title' })
+    await userEvent.click(within(dialog).getByRole('button', { name: 'b' }))
+    expect(screen.getByTestId('board')).toHaveTextContent('b')
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
 
   it('no longer shows the position or the attempt', () => {
-    const { wrapper } = mountSession()
-    expect(wrapper.text()).not.toContain('practice-session-position')
-    expect(wrapper.text()).not.toContain('practice-session-attempt')
+    renderSession()
+    expect(screen.queryByText(/practice-session-position/)).not.toBeInTheDocument()
+    expect(screen.queryByText(/practice-session-attempt/)).not.toBeInTheDocument()
   })
 
   it('checks the drawing only when asked, once there is a stroke', async () => {
-    const { wrapper, board } = mountSession()
-    const check = () => wrapper.find('[data-test=check]')
-    expect(check().attributes('disabled')).toBeDefined()
-    board().vm.$emit('stroke')
-    await flushPromises()
-    await check().trigger('click')
-    expect(board().vm.checks).toBe(1)
+    renderSession()
+    expect(button('check')).toBeDisabled()
+    await boardSays('stroke')
+    await userEvent.click(button('check'))
+    expect(board.checks).toBe(1)
   })
 
   it('under the 95 % default threshold, asks to clear and try again and disables check', async () => {
-    const { wrapper, board } = mountSession()
-    board().vm.$emit('stroke')
-    board().vm.$emit('score', 0.9)
-    await flushPromises()
-    expect(wrapper.find('[role=status]').text()).toContain('practice-session-try-again')
-    expect(wrapper.find('[data-test=check]').attributes('disabled')).toBeDefined()
-    board().vm.$emit('stroke')
-    await flushPromises()
-    expect(wrapper.find('[data-test=check]').attributes('disabled')).toBeUndefined()
+    renderSession()
+    board.$emit('stroke')
+    await boardSays('score', 0.9)
+    expect(message()).toHaveTextContent('practice-session-try-again')
+    expect(button('check')).toBeDisabled()
+    await boardSays('stroke')
+    expect(button('check')).toBeEnabled()
   })
 
   it('on success, replaces skip and check with a wide next button', async () => {
-    const { wrapper, board } = mountSession()
-    board().vm.$emit('score', 0.97)
-    await flushPromises()
-    expect(wrapper.find('[data-test=skip]').exists()).toBe(false)
-    expect(wrapper.find('[data-test=next]').exists()).toBe(true)
+    renderSession()
+    await boardSays('score', 0.97)
+    expect(queryButton('skip')).not.toBeInTheDocument()
+    expect(button('next')).toBeInTheDocument()
   })
 
   it('uses the threshold from the settings', async () => {
-    const { wrapper, board } = mountSession()
+    renderSession()
     useSettingsStore().setThreshold(85)
-    board().vm.$emit('score', 0.9)
-    await flushPromises()
-    expect(wrapper.find('[role=status]').text()).toContain('practice-session-success')
+    await boardSays('score', 0.9)
+    expect(message()).toHaveTextContent('practice-session-success')
   })
 
   it('throws confetti on success', async () => {
-    const { wrapper, board } = mountSession()
-    expect(wrapper.findComponent({ name: 'CelebrationBurst' }).exists()).toBe(false)
-    board().vm.$emit('score', 0.97)
-    await flushPromises()
-    expect(wrapper.findComponent({ name: 'CelebrationBurst' }).exists()).toBe(true)
+    renderSession()
+    expect(screen.queryByTestId('confetti')).not.toBeInTheDocument()
+    await boardSays('score', 0.97)
+    expect(screen.getAllByTestId('confetti').length).toBeGreaterThan(0)
   })
 
   describe('success message', () => {
@@ -136,130 +157,112 @@ describe('PracticeSession', () => {
 
     it('goes away after 5 seconds, leaving the next button', async () => {
       vi.useFakeTimers()
-      const { wrapper, board } = mountSession()
-      board().vm.$emit('score', 0.97)
-      await flushPromises()
+      renderSession()
+      await boardSays('score', 0.97)
       vi.advanceTimersByTime(4900)
       await flushPromises()
-      expect(wrapper.find('[data-test=success-toast]').exists()).toBe(true)
+      expect(successToast()).toBeInTheDocument()
       vi.advanceTimersByTime(200)
       await flushPromises()
-      expect(wrapper.find('[data-test=success-toast]').exists()).toBe(false)
-      expect(wrapper.find('[data-test=next]').exists()).toBe(true)
+      expect(successToast()).not.toBeInTheDocument()
+      expect(button('next')).toBeInTheDocument()
     })
 
     it('goes away when touched', async () => {
-      const { wrapper, board } = mountSession()
-      board().vm.$emit('score', 0.97)
-      await flushPromises()
-      await wrapper.find('[data-test=success-toast]').trigger('click')
-      expect(wrapper.find('[data-test=success-toast]').exists()).toBe(false)
+      renderSession()
+      await boardSays('score', 0.97)
+      await userEvent.click(message())
+      expect(successToast()).not.toBeInTheDocument()
     })
 
     it('comes back on the next success', async () => {
-      const { wrapper, board } = mountSession()
-      board().vm.$emit('score', 0.97)
-      await flushPromises()
-      await wrapper.find('[data-test=success-toast]').trigger('click')
-      await wrapper.find('[data-test=next]').trigger('click')
-      board().vm.$emit('score', 0.97)
-      await flushPromises()
-      expect(wrapper.find('[data-test=success-toast]').exists()).toBe(true)
+      renderSession()
+      await boardSays('score', 0.97)
+      await userEvent.click(message())
+      await userEvent.click(button('next'))
+      await boardSays('score', 0.97)
+      expect(successToast()).toBeInTheDocument()
     })
   })
 
   it('slides the result messages up like a toast, the failure on a full accent background', async () => {
-    const { wrapper, board } = mountSession()
-    board().vm.$emit('stroke')
-    board().vm.$emit('score', 0.5)
-    await flushPromises()
-    expect(wrapper.find('[data-test=retry-toast]').classes()).toEqual(
-      expect.arrayContaining(['bg-accent', 'text-white', 'animate-toast-in']),
-    )
-    board().vm.$emit('stroke')
-    board().vm.$emit('score', 0.97)
-    await flushPromises()
-    expect(wrapper.find('[data-test=success-toast]').classes()).toContain('animate-toast-in')
+    renderSession()
+    board.$emit('stroke')
+    await boardSays('score', 0.5)
+    expect(message()).toHaveClass('bg-accent', 'text-white', 'animate-toast-in')
+    board.$emit('stroke')
+    await boardSays('score', 0.97)
+    expect(message()).toHaveClass('animate-toast-in')
   })
 
   it('undoes the last stroke from the undo button, enabled once there is a stroke', async () => {
-    const { wrapper, board } = mountSession()
-    const undo = () => wrapper.find('[data-test=undo]')
-    expect(undo().attributes('disabled')).toBeDefined()
-    board().vm.$emit('stroke')
-    await flushPromises()
-    await undo().trigger('click')
-    expect(board().vm.undos).toBe(1)
+    renderSession()
+    expect(button('undo')).toBeDisabled()
+    await boardSays('stroke')
+    await userEvent.click(button('undo'))
+    expect(board.undos).toBe(1)
   })
 
   it('disables undo and check once the last stroke is undone', async () => {
-    const { wrapper, board } = mountSession()
-    board().vm.$emit('stroke')
-    board().vm.$emit('undone', 0)
-    await flushPromises()
-    expect(wrapper.find('[data-test=undo]').attributes('disabled')).toBeDefined()
-    expect(wrapper.find('[data-test=check]').attributes('disabled')).toBeDefined()
+    renderSession()
+    board.$emit('stroke')
+    await boardSays('undone', 0)
+    expect(button('undo')).toBeDisabled()
+    expect(button('check')).toBeDisabled()
   })
 
   it('after a failed check, undoing a stroke allows another check and keeps the first try', async () => {
-    const { users, wrapper, board } = mountSession()
-    board().vm.$emit('stroke')
-    board().vm.$emit('stroke')
-    board().vm.$emit('score', 0.9)
-    board().vm.$emit('undone', 1)
-    await flushPromises()
-    expect(wrapper.find('[data-test=check]').attributes('disabled')).toBeUndefined()
-    board().vm.$emit('score', 0.96)
-    await flushPromises()
+    const { users } = renderSession()
+    board.$emit('stroke')
+    board.$emit('stroke')
+    board.$emit('score', 0.9)
+    await boardSays('undone', 1)
+    expect(button('check')).toBeEnabled()
+    await boardSays('score', 0.96)
     expect(users.current).toMatchObject({ firstTry: 1, total: 1 })
   })
 
   it('clears the board only after a long press on the clear button', async () => {
     vi.useFakeTimers()
     try {
-      const { wrapper, board } = mountSession()
-      const clear = wrapper.find('[data-test=clear]')
-      expect(clear.attributes('aria-label')).toBe('practice-session-clear-hold')
-      await clear.trigger('pointerdown')
-      await clear.trigger('pointerup')
-      expect(board().vm.clears).toBe(0)
-      await clear.trigger('pointerdown')
+      renderSession()
+      const clear = button('clear-hold')
+      await fireEvent.pointerDown(clear)
+      await fireEvent.pointerUp(clear)
+      expect(board.clears).toBe(0)
+      await fireEvent.pointerDown(clear)
       vi.advanceTimersByTime(2000)
-      expect(board().vm.clears).toBe(1)
+      expect(board.clears).toBe(1)
     } finally {
       vi.useRealTimers()
     }
   })
 
   it('on success, removes the clear and undo buttons', async () => {
-    const { wrapper, board } = mountSession()
-    board().vm.$emit('stroke')
-    board().vm.$emit('score', 0.97)
-    await flushPromises()
-    expect(wrapper.find('[data-test=clear]').exists()).toBe(false)
-    expect(wrapper.find('[data-test=undo]').exists()).toBe(false)
+    renderSession()
+    board.$emit('stroke')
+    await boardSays('score', 0.97)
+    expect(queryButton('clear-hold')).not.toBeInTheDocument()
+    expect(queryButton('undo')).not.toBeInTheDocument()
   })
 
   it('offers fullscreen in the bottom-right corner of the board, also after a success', async () => {
-    const { wrapper, board } = mountSession()
-    const corner = () => wrapper.find('[data-test=fullscreen]')
-    expect(corner().findComponent({ name: 'FullscreenButton' }).exists()).toBe(true)
-    expect(corner().classes()).toEqual(expect.arrayContaining(['absolute', 'right-6', 'bottom-3']))
-    board().vm.$emit('score', 0.97)
-    await flushPromises()
-    expect(corner().findComponent({ name: 'FullscreenButton' }).exists()).toBe(true)
+    renderSession()
+    const corner = () => screen.getByTestId('fullscreen')
+    const fullscreen = () => within(corner()).getByRole('button', { name: 'fullscreen-button-enter' })
+    expect(fullscreen()).toBeInTheDocument()
+    expect(corner()).toHaveClass('absolute', 'right-6', 'bottom-3')
+    await boardSays('score', 0.97)
+    expect(fullscreen()).toBeInTheDocument()
   })
 
   it('lets the result messages cover the corner buttons', async () => {
-    const { wrapper, board } = mountSession()
-    const layer = (selector) => Number(wrapper.find(selector).classes().find((c) => c.startsWith('z-')).slice(2))
-    board().vm.$emit('stroke')
-    board().vm.$emit('score', 0.5)
-    await flushPromises()
-    expect(layer('[data-test=retry-toast]')).toBeGreaterThan(layer('[data-test=fullscreen]'))
-    expect(layer('[data-test=retry-toast]')).toBeGreaterThan(layer('[data-test=clear]'))
-    board().vm.$emit('score', 0.97)
-    await flushPromises()
-    expect(layer('[data-test=success-toast]')).toBeGreaterThan(layer('[data-test=fullscreen]'))
+    renderSession()
+    board.$emit('stroke')
+    await boardSays('score', 0.5)
+    expect(layer(message())).toBeGreaterThan(layer(screen.getByTestId('fullscreen')))
+    expect(layer(message())).toBeGreaterThan(layer(button('clear-hold')))
+    await boardSays('score', 0.97)
+    expect(layer(message())).toBeGreaterThan(layer(screen.getByTestId('fullscreen')))
   })
 })

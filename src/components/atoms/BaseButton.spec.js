@@ -1,28 +1,32 @@
-import { mount } from '@vue/test-utils'
+import { render, screen } from '@testing-library/vue'
+import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import BaseButton from './BaseButton.vue'
 
 describe('BaseButton', () => {
   it('renders the translated label', () => {
-    expect(mount(BaseButton, { props: { labelKey: 'save' } }).text()).toBe('save')
+    render(BaseButton, { props: { labelKey: 'save' } })
+    expect(screen.getByRole('button', { name: 'save' })).toBeInTheDocument()
   })
 
   it('emits click', async () => {
-    const wrapper = mount(BaseButton, { props: { labelKey: 'save' } })
-    await wrapper.trigger('click')
-    expect(wrapper.emitted('click')).toHaveLength(1)
+    const { emitted } = render(BaseButton, { props: { labelKey: 'save' } })
+    await userEvent.click(screen.getByRole('button'))
+    expect(emitted('click')).toHaveLength(1)
   })
 
   it('is a submit button when asked', () => {
-    const wrapper = mount(BaseButton, { props: { labelKey: 'save', type: 'submit' } })
-    expect(wrapper.attributes('type')).toBe('submit')
+    render(BaseButton, { props: { labelKey: 'save', type: 'submit' } })
+    expect(screen.getByRole('button')).toHaveAttribute('type', 'submit')
   })
 
   it('has a danger variant for deletions', () => {
-    expect(mount(BaseButton, { props: { labelKey: 'delete', variant: 'danger' } }).classes()).toContain('bg-danger')
+    render(BaseButton, { props: { labelKey: 'delete', variant: 'danger' } })
+    expect(screen.getByRole('button')).toHaveClass('bg-danger')
   })
 
   it('has a success variant', () => {
-    expect(mount(BaseButton, { props: { labelKey: 'next', variant: 'success' } }).classes()).toContain('bg-ok')
+    render(BaseButton, { props: { labelKey: 'next', variant: 'success' } })
+    expect(screen.getByRole('button')).toHaveClass('bg-ok')
   })
 })

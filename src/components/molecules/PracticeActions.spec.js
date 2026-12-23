@@ -1,45 +1,49 @@
-import { mount } from '@vue/test-utils'
+import { render, screen } from '@testing-library/vue'
+import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import PracticeActions from './PracticeActions.vue'
 
-const mountActions = (props) =>
-  mount(PracticeActions, { props: { canCheck: true, canUndo: true, succeeded: false, ...props } })
-const button = (wrapper, test) => wrapper.find(`[data-test=${test}]`)
+const renderActions = (props) =>
+  render(PracticeActions, { props: { canCheck: true, canUndo: true, succeeded: false, ...props } })
+const button = (name) => screen.getByRole('button', { name: `practice-session-${name}` })
+const queryButton = (name) => screen.queryByRole('button', { name: `practice-session-${name}` })
 
 describe('PracticeActions', () => {
   it('puts a wide check button between labelled undo and skip buttons', () => {
-    const wrapper = mountActions()
-    expect(wrapper.findAll('button').map((b) => b.attributes('data-test'))).toEqual(['undo', 'check', 'skip'])
-    expect(wrapper.classes()).toContain('grid-cols-[24%_1fr_24%]')
-    expect(button(wrapper, 'undo').text()).toBe('practice-session-undo')
-    expect(button(wrapper, 'undo').find('svg').classes()).toContain('lucide-undo')
-    expect(button(wrapper, 'skip').text()).toBe('practice-session-skip')
+    const { container } = renderActions()
+    expect(screen.getAllByRole('button').map((b) => b.textContent.trim())).toEqual([
+      'practice-session-undo',
+      'practice-session-check',
+      'practice-session-skip',
+    ])
+    expect(container.firstElementChild).toHaveClass('grid-cols-[24%_1fr_24%]')
+    expect(button('undo').querySelector('svg')).toHaveClass('lucide-undo')
   })
 
   it('emits each action', async () => {
-    const wrapper = mountActions()
-    for (const action of ['undo', 'check', 'skip']) await button(wrapper, action).trigger('click')
-    expect(Object.keys(wrapper.emitted())).toEqual(expect.arrayContaining(['undo', 'check', 'skip']))
+    const { emitted } = renderActions()
+    for (const action of ['undo', 'check', 'skip']) await userEvent.click(button(action))
+    expect(Object.keys(emitted())).toEqual(expect.arrayContaining(['undo', 'check', 'skip']))
   })
 
   it('disables check when there is nothing new to check', () => {
-    const wrapper = mountActions({ canCheck: false })
-    expect(button(wrapper, 'check').attributes('disabled')).toBeDefined()
+    renderActions({ canCheck: false })
+    expect(button('check')).toBeDisabled()
   })
 
   it('disables undo when there is no stroke left', () => {
-    const wrapper = mountActions({ canUndo: false })
-    expect(button(wrapper, 'undo').attributes('disabled')).toBeDefined()
+    renderActions({ canUndo: false })
+    expect(button('undo')).toBeDisabled()
   })
 
   it('on success, drops undo and skip and widens the next button', async () => {
-    const wrapper = mountActions({ succeeded: true })
-    expect(button(wrapper, 'undo').exists()).toBe(false)
-    expect(button(wrapper, 'skip').exists()).toBe(false)
-    expect(button(wrapper, 'check').exists()).toBe(false)
-    expect(wrapper.classes()).toContain('grid-cols-[0%_1fr_0%]')
-    expect(button(wrapper, 'next').classes()).toContain('col-start-2')
-    await button(wrapper, 'next').trigger('click')
-    expect(wrapper.emitted('next')).toHaveLength(1)
+    const { container, emitted } = renderActions({ succeeded: true })
+    expect(queryButton('undo')).not.toBeInTheDocument()
+    expect(queryButton('skip')).not.toBeInTheDocument()
+    expect(queryButton('check')).not.toBeInTheDocument()
+    expect(container.firstElementChild).toHaveClass('grid-cols-[0%_1fr_0%]')
+    expect(button('next')).toHaveClass('col-start-2')
+    await userEvent.click(button('next'))
+    expect(emitted('next')).toHaveLength(1)
   })
 })

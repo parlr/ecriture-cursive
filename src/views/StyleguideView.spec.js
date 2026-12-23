@@ -1,4 +1,5 @@
-import { flushPromises, mount } from '@vue/test-utils'
+import { render, screen } from '@testing-library/vue'
+import { flushPromises } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import { setupApp } from '@/components/organisms/testing.js'
 import StyleguideView from './StyleguideView.vue'
@@ -6,14 +7,12 @@ import StyleguideView from './StyleguideView.vue'
 describe('StyleguideView', () => {
   it('shows every store-backed organism and every screen in a phone frame', async () => {
     const { plugins } = setupApp()
-    const wrapper = mount(StyleguideView, { global: { plugins }, attachTo: document.body })
+    render(StyleguideView, { global: { plugins } })
     await flushPromises()
-    const frames = wrapper.findAll('[aria-label]').map((f) => f.attributes('aria-label'))
     for (const name of ['LeaderboardBoard', 'PracticeSession', 'SettingsPanel', 'TopBar', 'UserDialog', 'WelcomeDialog']) {
-      expect(frames).toContain(name)
+      expect(screen.getByLabelText(name)).toBeInTheDocument()
     }
-    expect(frames.filter((f) => f === 'App')).toHaveLength(5)
+    expect(screen.getAllByLabelText('App')).toHaveLength(5)
     expect(localStorage.length).toBe(0)
-    wrapper.unmount()
   })
 })

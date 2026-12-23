@@ -25,7 +25,7 @@ Version 0.2.0 : l'application fonctionne (entraînement, utilisateurs, configura
 
 ```sh
 npm install
-npm test        # tests unitaires (Vitest)
+npm test        # tests unitaires (Vitest, Vue Testing Library)
 npm run dev     # serveur local
 ```
 
@@ -39,7 +39,7 @@ Le comparatif des polices est servi sous `/docs/fonts/`. Le styleguide est servi
 
 - `src/domain/` : logique pure et testée (caractères, ordre, similarité du tracé, session, classement, police).
 - `src/stores/` : Pinia, sauvegardé dans le `localStorage` de l'appareil (utilisateurs, scores, réglages propres à chaque enfant). Une app peut fournir un autre stockage (`STORAGE`), comme les démos du styleguide.
-- `src/components/{atoms,molecules,organisms}/` : design atomique ; chaque composant a son test `*.spec.js`.
+- `src/components/{atoms,molecules,organisms}/` : design atomique ; chaque composant a son test `*.spec.js`, écrit avec Vue Testing Library : il cherche ce que l'enfant voit (rôle, nom accessible, texte) et agit avec `user-event`, comme un vrai utilisateur.
 - `src/styleguide/` : `DemoScreen` lance un composant dans une app de démo, avec des données en mémoire.
 - `i18n/` : messages banana i18n (`fr`, `en`, `qqq` pour les traducteurs).
 - `public/fonts/` : Marelle LIGNES (affichage) et Marelle (notation du tracé, mêmes contours sans les lignes).

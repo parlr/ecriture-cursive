@@ -1,14 +1,20 @@
-import { mount } from '@vue/test-utils'
+import { render, screen } from '@testing-library/vue'
 import { describe, expect, it } from 'vitest'
 import ResultBadge from './ResultBadge.vue'
 
 describe('ResultBadge', () => {
   it('shows the rounded percentage', () => {
-    expect(mount(ResultBadge, { props: { score: 0.856 } }).text()).toBe('86 %')
+    render(ResultBadge, { props: { score: 0.856 } })
+    expect(screen.getByText('86 %')).toBeInTheDocument()
   })
 
-  it('has a success tone and a try-again tone', () => {
-    expect(mount(ResultBadge, { props: { score: 0.97 } }).find('.bg-ok').exists()).toBe(true)
-    expect(mount(ResultBadge, { props: { score: 0.5, tone: 'retry' } }).find('.bg-accent').exists()).toBe(true)
+  it('has a success tone', () => {
+    render(ResultBadge, { props: { score: 0.97 } })
+    expect(screen.getByText('97 %')).toHaveClass('bg-ok')
+  })
+
+  it('has a try-again tone', () => {
+    render(ResultBadge, { props: { score: 0.5, tone: 'retry' } })
+    expect(screen.getByText('50 %')).toHaveClass('bg-accent')
   })
 })

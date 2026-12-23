@@ -1,11 +1,11 @@
-import { mount } from '@vue/test-utils'
+import { render, screen } from '@testing-library/vue'
 import { describe, expect, it } from 'vitest'
 import ChangelogView from './ChangelogView.vue'
 
 describe('ChangelogView', () => {
   it('translates every entry, newest first', () => {
-    const items = mount(ChangelogView).findAll('li')
-    expect(items.map((li) => li.find('p:last-child').text())).toEqual([
+    render(ChangelogView)
+    expect(screen.getAllByText(/^changelog-view-entry-/).map((entry) => entry.textContent.trim())).toEqual([
       'changelog-view-entry-0-9-0',
       'changelog-view-entry-0-8-0',
       'changelog-view-entry-0-7-0',

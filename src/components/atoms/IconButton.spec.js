@@ -1,27 +1,29 @@
-import { mount } from '@vue/test-utils'
+import { render, screen } from '@testing-library/vue'
+import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import IconButton from './IconButton.vue'
 
 describe('IconButton', () => {
   it('names the button with the translated label', () => {
-    const wrapper = mount(IconButton, { props: { labelKey: 'settings', icon: 'gear' } })
-    expect(wrapper.attributes('aria-label')).toBe('settings')
+    render(IconButton, { props: { labelKey: 'settings', icon: 'gear' } })
+    expect(screen.getByRole('button', { name: 'settings' })).toBeInTheDocument()
   })
 
   it('emits click', async () => {
-    const wrapper = mount(IconButton, { props: { labelKey: 'settings', icon: 'gear' } })
-    await wrapper.trigger('click')
-    expect(wrapper.emitted('click')).toHaveLength(1)
+    const { emitted } = render(IconButton, { props: { labelKey: 'settings', icon: 'gear' } })
+    await userEvent.click(screen.getByRole('button'))
+    expect(emitted('click')).toHaveLength(1)
   })
 
   it('draws a Lucide icon', () => {
-    const wrapper = mount(IconButton, { props: { labelKey: 'settings', icon: 'gear' } })
-    expect(wrapper.find('svg').classes()).toContain('lucide-settings')
+    render(IconButton, { props: { labelKey: 'settings', icon: 'gear' } })
+    expect(screen.getByRole('button').querySelector('svg')).toHaveClass('lucide-settings')
   })
 
   it('can write its label under the icon', () => {
-    const wrapper = mount(IconButton, { props: { labelKey: 'clear', icon: 'broom', showLabel: true } })
-    expect(wrapper.text()).toBe('clear')
-    expect(wrapper.attributes('aria-label')).toBeUndefined()
+    render(IconButton, { props: { labelKey: 'clear', icon: 'broom', showLabel: true } })
+    const button = screen.getByRole('button', { name: 'clear' })
+    expect(button).toHaveTextContent(/^clear$/)
+    expect(button).not.toHaveAttribute('aria-label')
   })
 })
