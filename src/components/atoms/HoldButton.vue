@@ -1,36 +1,49 @@
 <script setup>
 import { onBeforeUnmount, ref } from 'vue'
 import { ICONS } from './icons.js'
+import SparkleBurst from './SparkleBurst.vue'
 
 const props = defineProps({
   labelKey: { type: String, required: true },
   icon: { type: String, required: true, validator: (v) => v in ICONS },
   // How long the button must be held, in milliseconds.
-  duration: { type: Number, default: 1000 },
+  duration: { type: Number, default: 400 },
 })
 const emit = defineEmits(['hold'])
 
-// Water rises while the button is held; it drains fast if the finger leaves early.
-const DRAIN_MS = 200
-const filling = ref(false)
-let timer = null
+// Sparkles fly while the button is held, past the finger that hides it. They stop if it leaves
+// early; after a full hold, the last ones finish their flight.
+const LAST_SPARKLES_MS = 500
+const burst = ref(0)
+const sparkling = ref(false)
+let holdTimer = null
+let sparkleTimer = null
 
 function press(event) {
-  if (filling.value || event?.repeat) return
-  filling.value = true
-  timer = setTimeout(() => {
-    release()
-    emit('hold')
-  }, props.duration)
+  if (holdTimer || event?.repeat) return
+  clearTimeout(sparkleTimer)
+  burst.value++
+  sparkling.value = true
+  holdTimer = setTimeout(complete, props.duration)
+}
+
+function complete() {
+  holdTimer = null
+  sparkleTimer = setTimeout(() => (sparkling.value = false), LAST_SPARKLES_MS)
+  emit('hold')
 }
 
 function release() {
-  clearTimeout(timer)
-  timer = null
-  filling.value = false
+  if (!holdTimer) return
+  clearTimeout(holdTimer)
+  holdTimer = null
+  sparkling.value = false
 }
 
-onBeforeUnmount(release)
+onBeforeUnmount(() => {
+  clearTimeout(holdTimer)
+  clearTimeout(sparkleTimer)
+})
 </script>
 
 <template>
@@ -38,7 +51,7 @@ onBeforeUnmount(release)
     type="button"
     :aria-label="$i18n(labelKey)"
     :title="$i18n(labelKey)"
-    class="relative grid size-14 cursor-pointer touch-none place-content-center overflow-hidden rounded-full bg-sun text-ink shadow-raised-sun select-none active:translate-y-1 active:shadow-none focus-visible:outline-3 focus-visible:outline-accent [-webkit-touch-callout:none]"
+    class="relative grid size-14 cursor-pointer touch-none place-content-center rounded-full bg-sun text-ink shadow-raised-sun select-none active:translate-y-1 active:shadow-none focus-visible:outline-3 focus-visible:outline-accent [-webkit-touch-callout:none]"
     @pointerdown.prevent="press"
     @pointerup="release"
     @pointerleave="release"
@@ -50,15 +63,7 @@ onBeforeUnmount(release)
     @blur="release"
     @contextmenu.prevent
   >
-    <span
-      data-test="water"
-      aria-hidden="true"
-      class="absolute inset-x-0 bottom-0 bg-sky"
-      :style="{
-        height: filling ? '100%' : '0%',
-        transition: `height ${filling ? duration : DRAIN_MS}ms ${filling ? 'linear' : 'ease-out'}`,
-      }"
-    />
-    <component :is="ICONS[icon]" :size="26" :stroke-width="2.5" aria-hidden="true" class="relative" />
+    <component :is="ICONS[icon]" :size="26" :stroke-width="2.5" aria-hidden="true" />
+    <SparkleBurst v-if="sparkling" :key="burst" />
   </button>
 </template>

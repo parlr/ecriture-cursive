@@ -19,7 +19,7 @@
   "user-dialog-hint": "Help text in the user dialog.",
   "practice-session-progress": "Accessible label of the progress bar.",
   "practice-session-undo": "Button under the tracing area that removes the last stroke, without starting a new attempt.",
-  "practice-session-clear-hold": "Accessible label and tooltip of the round broom button on the tracing area: a 1 second long press clears the drawing and starts a new attempt.",
+  "practice-session-clear-hold": "Accessible label and tooltip of the round broom button on the tracing area: a 400 ms long press clears the drawing and starts a new attempt.",
   "practice-session-skip": "Button that skips the current character.",
   "practice-session-next": "Button that moves to the next character after a success.",
   "practice-session-success": "Message after a successful tracing that needed several attempts.",
@@ -94,5 +94,6 @@
   "changelog-view-entry-0-9-0": "Changelog entry for version 0.9.0: full screen button on the practice screen, zoom and accidental gestures locked, ink kept when the board changes size.",
   "result-toast-dismiss": "Tooltip of the success and try-again messages: tapping one closes it.",
   "changelog-view-entry-0-10-0": "Changelog entry for version 0.10.0: writing lines extend past the letter, to both edges on phones.",
-  "changelog-view-entry-0-9-1": "Changelog entry for version 0.9.1: tap to close messages, star leaves with the success message, 1 second clear, raised buttons."
+  "changelog-view-entry-0-9-1": "Changelog entry for version 0.9.1: tap to close messages, star leaves with the success message, 1 second clear, raised buttons.",
+  "changelog-view-entry-0-11-0": "Changelog entry for version 0.11.0: golden sparkles while holding the clear button, 400 ms clear, success message and star leave after 4 seconds."
 }
