@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/vue'
+import { fireEvent, render, screen, within } from '@testing-library/vue'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import CharacterPicker from './CharacterPicker.vue'
@@ -10,6 +10,24 @@ describe('CharacterPicker', () => {
     const { emitted } = render(CharacterPicker, { props })
     await userEvent.click(screen.getByRole('button', { name: 'character-picker-digits' }))
     expect(emitted('toggle-group')).toEqual([['digits', true]])
+  })
+
+  it('offers the other scripts as a group of their own', () => {
+    render(CharacterPicker, { props })
+    const scripts = within(screen.getByRole('group', { name: 'character-picker-scripts' }))
+    expect(scripts.getAllByRole('button').map((b) => b.textContent.trim())).toEqual([
+      'character-picker-chinese',
+      'character-picker-hiragana',
+      'character-picker-katakana',
+      'character-picker-hangul',
+    ])
+  })
+
+  it('emits a script toggle, pressed when the whole script is in the list', async () => {
+    const { emitted } = render(CharacterPicker, { props: { ...props, groups: { ...props.groups, hangul: true } } })
+    expect(screen.getByRole('button', { name: 'character-picker-hangul', pressed: true })).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'character-picker-chinese' }))
+    expect(emitted('toggle-group')).toEqual([['chinese', true]])
   })
 
   it('emits the edited list', async () => {

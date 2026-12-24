@@ -4,6 +4,9 @@ import { flushPromises } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import TracingBoard from './TracingBoard.vue'
 
+// Each font file loads as a family named after it, so tests can see which fonts draw.
+vi.mock('@/services/fontFaces.js', () => ({ loadFontFace: async (url) => `font:${url}` }))
+
 const fonts = { display: '/d.woff2', mask: '/m.woff2' }
 
 // The practice screen drives the board through its exposed methods: this host does the same with buttons.
@@ -34,6 +37,7 @@ function stubContext() {
   if (byCanvas.has(this)) return byCanvas.get(this)
   const pen = {
   setTransform() {}, beginPath() {}, moveTo: vi.fn(), lineTo() {}, stroke() {}, clearRect: vi.fn(), fillText: vi.fn(), drawImage() {},
+  strokeText: vi.fn(), strokeRect: vi.fn(), setLineDash() {},
   measureText: () => ({ width: 50, actualBoundingBoxAscent: 70, actualBoundingBoxDescent: 30, actualBoundingBoxLeft: 0, actualBoundingBoxRight: 50 }),
   getImageData: (x, y, w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }),
   }
@@ -50,11 +54,11 @@ beforeEach(() => {
 afterEach(() => vi.restoreAllMocks())
 
 // A finger stroke at given coordinates: user-event cannot place a pointer at client coordinates.
-async function drawStroke(at = 10) {
+async function drawStroke(at = 10, area = board()) {
   await flushPromises() // fonts load, then the board renders
-  await fireEvent.pointerDown(board(), { clientX: at, clientY: at })
-  await fireEvent.pointerMove(board(), { clientX: at + 10, clientY: at + 10 })
-  await fireEvent.pointerUp(board())
+  await fireEvent.pointerDown(area, { clientX: at, clientY: at })
+  await fireEvent.pointerMove(area, { clientX: at + 10, clientY: at + 10 })
+  await fireEvent.pointerUp(area)
 }
 
 const drawPen = () => pens[1] // pens[0] draws the model, pens[1] the child's ink
@@ -132,6 +136,12 @@ describe('TracingBoard', () => {
     expect(drawPen().moveTo.mock.calls).toEqual([[10, 10]])
   })
 
+  it('draws a CJK character in its Noto Serif font, after a custom font', async () => {
+    renderBoard({ character: '水', fonts: { ...fonts, fallback: '/noto.woff2' } })
+    await flushPromises()
+    expect(pens[0].font).toContain('"font:/d.woff2", "font:/noto.woff2"')
+  })
+
   describe('when the board changes size, such as entering fullscreen', () => {
     let box
     let resized
@@ -186,6 +196,40 @@ describe('TracingBoard', () => {
       await drawStroke(100)
       await press('check')
       expect(pens.at(-1).fillText.mock.calls.map(([text]) => text)).toEqual(['a'])
+    })
+
+    // A square glyph fills 94 px of the 100 px board: x 100, baseline 86, its em square from y 3.
+    describe('with a Chinese, Japanese or Korean character', () => {
+      const square = () => screen.getByRole('img', { name: 'tracing-board-label(水)' })
+
+      it('draws it alone, sized on its em square', async () => {
+        renderBoard({ character: '水' })
+        await flushPromises()
+        expect(pens[0].fillText).toHaveBeenLastCalledWith('水', 100, 86)
+      })
+
+      it('draws a 田 practice grid around it', async () => {
+        renderBoard({ character: '水' })
+        await flushPromises()
+        expect(pens[0].strokeRect).toHaveBeenCalledWith(53, 3, 94, 94)
+      })
+
+      it('grades against a thickened glyph, to match the even pen', async () => {
+        renderBoard({ character: '水' })
+        await drawStroke(100, square())
+        await press('check')
+        const grading = pens.at(-1)
+        expect(grading.strokeText).toHaveBeenCalledWith('水', 25, 21.5)
+        expect(grading.lineWidth).toBe(1)
+      })
+    })
+
+    it('grades a Latin letter against its glyph as it is', async () => {
+      renderBoard()
+      await drawStroke(100)
+      await press('check')
+      expect(pens.at(-1).strokeText).not.toHaveBeenCalled()
+      expect(pens[0].strokeRect).not.toHaveBeenCalled()
     })
 
     it('can still undo and check the ink it kept', async () => {

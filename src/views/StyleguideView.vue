@@ -52,6 +52,7 @@ const orders = [
   { value: 'random', labelKey: 'settings-panel-random' },
 ]
 const fonts = modelFontUrls({ source: 'default' }, import.meta.env.BASE_URL)
+const hanziFonts = modelFontUrls({ source: 'default' }, import.meta.env.BASE_URL, '愛')
 const lastScore = ref(null)
 const threshold = ref(95)
 const locale = ref('fr')
@@ -201,10 +202,12 @@ const screens = [
       </article>
       <article class="grid gap-2">
         <h3 class="font-semibold">ToggleChip</h3>
-        <p class="text-sm text-muted">On or off option.</p>
+        <p class="text-sm text-muted">On or off option. The lighter secondary tone is for other scripts.</p>
         <div class="flex gap-2">
           <ToggleChip label-key="character-picker-uppercase" :pressed="true" />
           <ToggleChip label-key="character-picker-digits" :pressed="false" />
+          <ToggleChip label-key="character-picker-hangul" tone="secondary" :pressed="true" />
+          <ToggleChip label-key="character-picker-chinese" tone="secondary" :pressed="false" />
         </div>
       </article>
       <article class="grid gap-2">
@@ -304,6 +307,13 @@ const screens = [
           <p class="text-sm text-muted">Model letter and drawing area. Last score: {{ lastScore === null ? '—' : Math.round(lastScore * 100) + ' %' }}</p>
           <div class="flex h-80 flex-col rounded-xl bg-soft p-2">
             <TracingBoard character="a" :fonts="fonts" @score="lastScore = $event" />
+          </div>
+        </article>
+        <article class="grid content-start gap-2">
+          <h3 class="font-semibold">TracingBoard, square script</h3>
+          <p class="text-sm text-muted">A Chinese, Japanese or Korean character in Noto Serif, on its 田 practice grid.</p>
+          <div class="flex h-80 flex-col rounded-xl bg-soft p-2">
+            <TracingBoard character="愛" :fonts="hanziFonts" @score="lastScore = $event" />
           </div>
         </article>
       </div>

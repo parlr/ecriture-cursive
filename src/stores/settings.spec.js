@@ -85,7 +85,22 @@ describe('settings store', () => {
   it('toggles a group of characters', () => {
     const store = useSettingsStore()
     store.toggleGroup('digits', false)
-    expect(store.groups).toEqual({ uppercase: true, lowercase: true, digits: false })
+    expect(store.groups).toEqual({
+      uppercase: true,
+      lowercase: true,
+      digits: false,
+      chinese: false,
+      hiragana: false,
+      katakana: false,
+      hangul: false,
+    })
+  })
+
+  it('adds a whole script, such as hangul', () => {
+    const store = useSettingsStore()
+    store.toggleGroup('hangul', true)
+    expect(store.groups.hangul).toBe(true)
+    expect(store.characterList.at(-1)).toBe('ㅣ')
   })
 
   it('uses a font from a web address', () => {

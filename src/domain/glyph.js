@@ -1,3 +1,5 @@
+import { isSquareScript } from './scripts.js'
+
 const FILL = 0.94
 // Boards narrower than this, in px, are phones held upright.
 const PHONE_WIDTH = 640
@@ -18,6 +20,33 @@ export function glyphLayout(width, height, { ascent, descent, width: glyphWidth 
     lineWidth: Math.round(fontSize * 0.07),
     tolerance: Math.round(fontSize * 0.06),
   }
+}
+
+/**
+ * Metrics, in em, of Chinese, Japanese and Korean glyphs: they all fill the same square,
+ * which sits 0.12 em below the Latin baseline in Noto fonts.
+ */
+export const EM_SQUARE = { ascent: 0.88, descent: 0.12, width: 1 }
+
+/** The 田 practice grid behind a square glyph: its em square, in board pixels. */
+export function practiceGrid({ fontSize, x, baseline }) {
+  return {
+    left: Math.round(x - fontSize / 2),
+    top: Math.round(baseline - EM_SQUARE.ascent * fontSize),
+    size: fontSize,
+  }
+}
+
+// Measured on our sets with a simulated even pen: an outline of 0.02 em forgives a child's
+// small offsets best; a thicker one starts to accept drawings beside the glyph.
+const SERIF_OUTLINE = 0.02
+
+/**
+ * Width of the outline added around the grading glyph. A square glyph in Noto Serif mixes thick
+ * and thin strokes, while the child's pen is even, so its mask is thickened to match the pen.
+ */
+export function maskOutline(character, fontSize) {
+  return isSquareScript(character) ? Math.max(1, Math.round(fontSize * SERIF_OUTLINE)) : 0
 }
 
 /**

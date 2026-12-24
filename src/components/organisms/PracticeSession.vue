@@ -39,7 +39,7 @@ const strokes = ref(0)
 const hasInk = computed(() => strokes.value > 0)
 
 const character = computed(() => currentCharacter(practice.value))
-const fonts = computed(() => modelFontUrls(settings.font, import.meta.env.BASE_URL))
+const fonts = computed(() => modelFontUrls(settings.font, import.meta.env.BASE_URL, character.value))
 const succeeded = computed(() => practice.value.status === 'success')
 const firstTrySuccess = computed(() => succeeded.value && practice.value.attempt === 1)
 const failed = computed(() => practice.value.status === 'failed')
