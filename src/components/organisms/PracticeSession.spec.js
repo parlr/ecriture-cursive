@@ -43,9 +43,9 @@ async function boardSays(event, ...args) {
   await flushPromises()
 }
 
-function renderSession() {
+function renderSession(characters = 'ab') {
   const { plugins } = setupApp()
-  useSettingsStore().setCharacters('ab')
+  useSettingsStore().setCharacters(characters)
   const users = useUsersStore()
   users.addUser('Ulysse')
   render(PracticeSession, { global: { plugins, stubs: { TracingBoard: TracingBoardStub } } })
@@ -62,6 +62,11 @@ describe('PracticeSession', () => {
   it('starts with the first character', () => {
     renderSession()
     expect(screen.getByTestId('board')).toHaveTextContent('a')
+  })
+
+  it('gives the board the fonts of the current character, such as Noto Serif for a hanzi', () => {
+    renderSession('水a')
+    expect(board.fonts.display).toMatch(/NotoSerifTC-subset\.woff2$/)
   })
 
   it('celebrates a first-try success and scores it', async () => {

@@ -1,8 +1,19 @@
+import { HSK_ELEMENTARY_HANZI } from './hanzi.js'
+
+/** Each set keeps its teaching order: alphabet, gojūon table, HSK list, jamo dictionary order. */
 export const CHARACTER_GROUPS = {
   uppercase: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
   lowercase: 'abcdefghijklmnopqrstuvwxyz',
   digits: '0123456789',
+  chinese: HSK_ELEMENTARY_HANZI,
+  hiragana: 'あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん',
+  katakana: 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン',
+  hangul: 'ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎㅏㅑㅓㅕㅗㅛㅜㅠㅡㅣ',
 }
+
+/** The Latin sets the app is made for, then the scripts kids can try. */
+export const PRIMARY_GROUPS = ['uppercase', 'lowercase', 'digits']
+export const SECONDARY_GROUPS = ['chinese', 'hiragana', 'katakana', 'hangul']
 
 export const DEFAULT_CHARACTERS =
   CHARACTER_GROUPS.uppercase + CHARACTER_GROUPS.lowercase + CHARACTER_GROUPS.digits

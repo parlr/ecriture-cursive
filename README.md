@@ -42,13 +42,14 @@ Le comparatif des polices est servi sous `/docs/fonts/`. Le styleguide est servi
 - `src/components/{atoms,molecules,organisms}/` : design atomique ; chaque composant a son test `*.spec.js`, écrit avec Vue Testing Library : il cherche ce que l'enfant voit (rôle, nom accessible, texte) et agit avec `user-event`, comme un vrai utilisateur.
 - `src/styleguide/` : `DemoScreen` lance un composant dans une app de démo, avec des données en mémoire.
 - `i18n/` : messages banana i18n (`fr`, `en`, `qqq` pour les traducteurs).
-- `public/fonts/` : Marelle LIGNES (affichage) et Marelle (notation du tracé, mêmes contours sans les lignes).
+- `public/fonts/` : Marelle LIGNES (affichage) et Marelle (notation du tracé, mêmes contours sans les lignes). Noto Serif TC, JP et KR réduites à nos jeux de caractères chinois, japonais et coréens (`scripts/build-cjk-fonts.sh`) ; chacune se charge seulement quand un de ses caractères est à tracer.
+- `scripts/` : `build-hanzi.mjs` génère `src/domain/hanzi.js` (liste d'écriture HSK 3.0, niveau élémentaire, en caractères traditionnels) ; `build-cjk-fonts.sh` génère les polices Noto réduites.
 
 ### Notation du tracé
 
 Le modèle et le tracé sont réduits en masques de pixels.
 Le rappel mesure la part du modèle couverte par le tracé ; la précision, la part du tracé posée sur le modèle.
-Les deux tolèrent un petit décalage. Le score est leur moyenne harmonique ; 95 % valide le caractère par défaut (réglable de 80 % à 99 %).
+Les deux tolèrent un petit décalage. Pour le chinois, le japonais et le coréen, le masque est le glyphe Noto Serif épaissi de 0,02 em : ses traits fins rejoignent ainsi le trait régulier du doigt. Ces caractères s'écrivent dans une grille 田, à la place des lignes d'écriture. Le score est leur moyenne harmonique ; 95 % valide le caractère par défaut (réglable de 80 % à 99 %).
 Le score est calculé quand l'enfant touche « Vérifier ». Sous le seuil, « Vérifier » est grisé jusqu'au trait suivant.
 « Annuler » retire le dernier trait, autant de fois qu'il faut, sans compter un nouvel essai : la paume posée par erreur ne coûte rien. « Effacer », le balai rond dans la zone de dessin, demande un appui long de 1 s et compte un nouvel essai. Un deuxième doigt posé pendant un trait est ignoré.
 
@@ -64,4 +65,8 @@ Sur l'écran d'entraînement, un bouton rond en bas à droite de la zone de dess
 
 ## Licences
 
-`public/fonts/*.woff2` : police Marelle (https://marelle.forge.apps.education.fr/), SIL Open Font License 1.1.
+`public/fonts/Marelle*.woff2` : police Marelle (https://marelle.forge.apps.education.fr/), SIL Open Font License 1.1.
+
+`public/fonts/NotoSerif*-subset.woff2` : Noto Serif TC, JP et KR (https://github.com/google/fonts), SIL Open Font License 1.1.
+
+`src/domain/hanzi.js` : généré depuis https://github.com/ivankra/hsk30 (licence MIT), d'après la norme officielle GF0025-2021.

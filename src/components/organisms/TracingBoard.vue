@@ -1,7 +1,8 @@
 <script setup>
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { DEFAULT_CHARACTERS } from '@/domain/characters.js'
-import { alphaMask, glyphLayout, sideSpaces } from '@/domain/glyph.js'
+import { EM_SQUARE, alphaMask, glyphLayout, maskOutline, practiceGrid, sideSpaces } from '@/domain/glyph.js'
+import { isSquareScript } from '@/domain/scripts.js'
 import { compareMasks } from '@/domain/similarity.js'
 import { loadFontFace } from '@/services/fontFaces.js'
 
@@ -14,6 +15,7 @@ const emit = defineEmits(['score', 'cleared', 'stroke', 'undone'])
 
 const GRADING_SCALE = 0.25
 const GHOST = '#c9c7d6'
+const GRID = '#e4e2ee'
 // Tall and deep glyphs, so every character is drawn at the same size.
 const REFERENCE_TEXT = `${DEFAULT_CHARACTERS}ÀÉÈÊÇ`
 const MEASURE_SIZE = 100
@@ -22,7 +24,7 @@ const frame = ref(null)
 const modelCanvas = ref(null)
 const drawCanvas = ref(null)
 const fontError = ref(false)
-const families = { display: 'cursive', mask: 'cursive' }
+const families = { display: 'cursive', mask: 'cursive', fallback: null }
 let layout = null
 let size = { width: 0, height: 0 }
 // Each stroke is the list of points from finger down to finger up, so the last one can be undone.
@@ -42,24 +44,60 @@ function fitCanvas(canvas) {
   return ctx
 }
 
+const square = () => isSquareScript(props.character)
+
+/** The family to draw with, then the Noto Serif fallback for the glyphs a custom font lacks. */
+const fontStack = (family) => [family, families.fallback].filter(Boolean).map((f) => `"${f}"`).join(', ')
+
 function drawGlyph(ctx, family, text, scale = 1) {
-  ctx.font = `${layout.fontSize * scale}px "${family}"`
+  ctx.font = `${layout.fontSize * scale}px ${fontStack(family)}`
   ctx.textAlign = 'center'
   ctx.textBaseline = 'alphabetic'
   ctx.fillText(text, layout.x * scale, layout.baseline * scale)
 }
 
-/** The letter with spaces around it: they carry the writing lines past the letter. */
+/** The glyph graded against, its outline thickened where the font's strokes are thinner than the pen. */
+function drawMask(ctx, scale) {
+  drawGlyph(ctx, families.mask, props.character, scale)
+  const outline = maskOutline(props.character, layout.fontSize * scale)
+  if (!outline) return
+  ctx.lineWidth = outline
+  ctx.lineJoin = 'round'
+  ctx.strokeText(props.character, layout.x * scale, layout.baseline * scale)
+}
+
+/** The 田 grid that children learning Chinese, Japanese or Korean write in. */
+function drawPracticeGrid(ctx) {
+  const { left, top, size: side } = practiceGrid(layout)
+  ctx.strokeStyle = GRID
+  ctx.lineWidth = 2
+  ctx.strokeRect(left, top, side, side)
+  ctx.setLineDash([8, 8])
+  ctx.beginPath()
+  ctx.moveTo(left + side / 2, top)
+  ctx.lineTo(left + side / 2, top + side)
+  ctx.moveTo(left, top + side / 2)
+  ctx.lineTo(left + side, top + side / 2)
+  ctx.stroke()
+  ctx.setLineDash([])
+}
+
+/**
+ * The letter with spaces around it: they carry the writing lines past the letter.
+ * A square glyph has no writing lines: its grid is drawn apart.
+ */
 function modelText(ctx) {
-  ctx.font = `${layout.fontSize}px "${families.display}"`
+  if (square()) return props.character
+  ctx.font = `${layout.fontSize}px ${fontStack(families.display)}`
   const spaces = ' '.repeat(sideSpaces(size.width, ctx.measureText(' ').width))
   return `${spaces}${props.character}${spaces}`
 }
 
 function measure(ctx) {
   const fallback = { ascent: 1, descent: 0.5, width: 1 }
+  if (square()) return EM_SQUARE
   if (!ctx) return fallback
-  ctx.font = `${MEASURE_SIZE}px "${families.display}"`
+  ctx.font = `${MEASURE_SIZE}px ${fontStack(families.display)}`
   const all = ctx.measureText(REFERENCE_TEXT)
   const glyph = ctx.measureText(props.character)
   return {
@@ -90,6 +128,7 @@ function render() {
   strokes = strokes.map((stroke) => stroke.map(relayout(previous, layout)))
   const model = fitCanvas(modelCanvas.value)
   if (model) {
+    if (square()) drawPracticeGrid(model)
     model.fillStyle = GHOST
     drawGlyph(model, families.display, modelText(model))
   }
@@ -106,14 +145,16 @@ function render() {
 
 async function loadFonts() {
   try {
-    const [display, mask] = await Promise.all([
+    // A Chinese, Japanese or Korean font loads only here, when one of its characters is traced.
+    const [display, mask, fallback] = await Promise.all([
       loadFontFace(props.fonts.display),
       loadFontFace(props.fonts.mask),
+      props.fonts.fallback ? loadFontFace(props.fonts.fallback) : null,
     ])
-    Object.assign(families, { display, mask })
+    Object.assign(families, { display, mask, fallback })
     fontError.value = false
   } catch {
-    Object.assign(families, { display: 'cursive', mask: 'cursive' })
+    Object.assign(families, { display: 'cursive', mask: 'cursive', fallback: null })
     fontError.value = true
   }
   render()
@@ -127,7 +168,7 @@ function grade() {
   canvas.height = height
   const ctx = context(canvas)
   if (!ctx) return
-  drawGlyph(ctx, families.mask, props.character, GRADING_SCALE)
+  drawMask(ctx, GRADING_SCALE)
   const model = alphaMask(ctx.getImageData(0, 0, width, height).data)
   ctx.clearRect(0, 0, width, height)
   ctx.drawImage(drawCanvas.value, 0, 0, width, height)
@@ -214,7 +255,7 @@ onMounted(() => {
   }
 })
 onBeforeUnmount(() => observer?.disconnect())
-watch(() => [props.fonts.display, props.fonts.mask], loadFonts)
+watch(() => [props.fonts.display, props.fonts.mask, props.fonts.fallback], loadFonts)
 watch(
   () => props.ink,
   (ink) => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { alphaMask, glyphLayout, sideSpaces } from './glyph.js'
+import { EM_SQUARE, alphaMask, glyphLayout, maskOutline, practiceGrid, sideSpaces } from './glyph.js'
 
 describe('glyphLayout', () => {
   // Font metrics in em: the tallest and deepest glyphs of the set, and the current glyph's width.
@@ -42,5 +42,34 @@ describe('alphaMask', () => {
   it('marks pixels whose alpha passes the threshold', () => {
     const rgba = new Uint8ClampedArray([0, 0, 0, 0, 0, 0, 0, 200, 0, 0, 0, 20])
     expect([...alphaMask(rgba)]).toEqual([0, 1, 0])
+  })
+})
+
+describe('EM_SQUARE', () => {
+  it('sizes Chinese, Japanese and Korean glyphs on their square em box', () => {
+    const layout = glyphLayout(400, 200, EM_SQUARE)
+    expect(layout.fontSize).toBe(188)
+    expect(layout.baseline).toBe(171)
+  })
+})
+
+describe('practiceGrid', () => {
+  it('frames the em square of the glyph, centred on it', () => {
+    const layout = { fontSize: 100, x: 200, baseline: 150 }
+    expect(practiceGrid(layout)).toEqual({ left: 150, top: 62, size: 100 })
+  })
+})
+
+describe('maskOutline', () => {
+  it('thickens a square glyph so its thin serif strokes match the pen', () => {
+    expect(maskOutline('水', 100)).toBe(2)
+  })
+
+  it('keeps at least one pixel of outline on a small grading canvas', () => {
+    expect(maskOutline('あ', 20)).toBe(1)
+  })
+
+  it('leaves Latin glyphs as they are', () => {
+    expect(maskOutline('a', 100)).toBe(0)
   })
 })
