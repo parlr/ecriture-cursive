@@ -155,11 +155,11 @@ describe('PracticeSession', () => {
   describe('success message', () => {
     afterEach(() => vi.useRealTimers())
 
-    it('goes away after 5 seconds, leaving the next button', async () => {
+    it('goes away after 4 seconds, leaving the next button', async () => {
       vi.useFakeTimers()
       renderSession()
       await boardSays('score', 0.97)
-      vi.advanceTimersByTime(4900)
+      vi.advanceTimersByTime(3900)
       await flushPromises()
       expect(successToast()).toBeInTheDocument()
       vi.advanceTimersByTime(200)
@@ -173,7 +173,7 @@ describe('PracticeSession', () => {
       renderSession()
       await boardSays('score', 0.97)
       expect(screen.getByText('⭐')).toBeInTheDocument()
-      vi.advanceTimersByTime(5000)
+      vi.advanceTimersByTime(4000)
       await flushPromises()
       expect(screen.queryByText('⭐')).not.toBeInTheDocument()
     })
@@ -269,7 +269,7 @@ describe('PracticeSession', () => {
       await fireEvent.pointerUp(clear)
       expect(board.clears).toBe(0)
       await fireEvent.pointerDown(clear)
-      vi.advanceTimersByTime(1000)
+      vi.advanceTimersByTime(400)
       expect(board.clears).toBe(1)
     } finally {
       vi.useRealTimers()

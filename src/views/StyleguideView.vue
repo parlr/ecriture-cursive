@@ -15,6 +15,7 @@ import ProgressBar from '@/components/atoms/ProgressBar.vue'
 import ResultBadge from '@/components/atoms/ResultBadge.vue'
 import ScorePill from '@/components/atoms/ScorePill.vue'
 import SegmentedControl from '@/components/atoms/SegmentedControl.vue'
+import SparkleBurst from '@/components/atoms/SparkleBurst.vue'
 import ToggleChip from '@/components/atoms/ToggleChip.vue'
 import UserAvatar from '@/components/atoms/UserAvatar.vue'
 import CharacterDialog from '@/components/molecules/CharacterDialog.vue'
@@ -57,6 +58,7 @@ const locale = ref('fr')
 const color = ref(DEFAULT_COLOR)
 const deleteOpen = ref(false)
 const celebration = ref(0)
+const sparkles = ref(0)
 const demoSucceeded = ref(false)
 const demoHolds = ref(0)
 const demoCharacters = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789']
@@ -133,7 +135,7 @@ const screens = [
       </article>
       <article class="grid gap-2">
         <h3 class="font-semibold">HoldButton</h3>
-        <p class="text-sm text-muted">Round button that must be held for 1 s: water fills it, then it acts. Released early, it drains. Clears the tracing board.</p>
+        <p class="text-sm text-muted">Round button that must be held for 400 ms: golden sparkles fly past the finger, then it acts. Released early, they stop. Clears the tracing board.</p>
         <div><HoldButton icon="broom" label-key="practice-session-clear-hold" @hold="demoHolds++" /> <span class="text-sm text-muted">{{ demoHolds }}</span></div>
       </article>
       <article class="grid gap-2">
@@ -188,6 +190,14 @@ const screens = [
         <h3 class="font-semibold">SegmentedControl</h3>
         <p class="text-sm text-muted">Choice between a few options.</p>
         <div class="rounded-xl bg-soft p-2"><SegmentedControl v-model="order" :options="orders" /></div>
+      </article>
+      <article class="grid gap-2">
+        <h3 class="font-semibold">SparkleBurst</h3>
+        <p class="text-sm text-muted">Golden sparkles around a held button. Hidden when the device asks for reduced motion.</p>
+        <div class="relative grid h-56 place-items-center rounded-xl bg-soft">
+          <SparkleBurst :key="sparkles" />
+          <IconButton icon="next" label-key="practice-session-next" class="absolute top-2 left-2" @click="sparkles++" />
+        </div>
       </article>
       <article class="grid gap-2">
         <h3 class="font-semibold">ToggleChip</h3>

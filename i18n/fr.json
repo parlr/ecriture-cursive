@@ -94,5 +94,6 @@
   "changelog-view-entry-0-9-0": "Un bouton rond, en bas à droite de la zone de dessin, met l’application en plein écran. Le zoom et les gestes involontaires (pincer, double toucher, tirer la page) sont bloqués sur tous les écrans. Le tracé reste en place quand la taille de l’écran change.",
   "result-toast-dismiss": "Touche pour fermer",
   "changelog-view-entry-0-10-0": "Les lignes d’écriture dépassent maintenant de chaque côté de la lettre. Sur un téléphone, elles vont d’un bord à l’autre.",
-  "changelog-view-entry-0-9-1": "Touche un message pour le fermer, et l’étoile part avec « Bravo ! ». Le balai efface tout en 1 seconde. Tous les boutons ont maintenant du relief et s’enfoncent quand on appuie."
+  "changelog-view-entry-0-9-1": "Touche un message pour le fermer, et l’étoile part avec « Bravo ! ». Le balai efface tout en 1 seconde. Tous les boutons ont maintenant du relief et s’enfoncent quand on appuie.",
+  "changelog-view-entry-0-11-0": "Des étincelles dorées jaillissent quand on appuie sur le balai, et il efface tout plus vite. « Bravo ! » et son étoile partent au bout de 4 secondes."
 }

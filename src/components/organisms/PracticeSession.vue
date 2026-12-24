@@ -47,7 +47,7 @@ const canCheck = computed(() => hasInk.value && practice.value.status === 'traci
 const canUndo = computed(() => hasInk.value && !succeeded.value)
 
 // The success message, and its star, step aside after a while or when touched; "next" stays.
-const TOAST_MS = 5000
+const TOAST_MS = 4000
 const toastVisible = ref(false)
 let toastTimer = null
 function hideToast() {

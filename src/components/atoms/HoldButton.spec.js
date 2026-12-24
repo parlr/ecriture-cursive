@@ -1,12 +1,13 @@
 import { fireEvent, render, screen } from '@testing-library/vue'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { nextTick } from 'vue'
 import HoldButton from './HoldButton.vue'
 
 const renderHold = () => render(HoldButton, { props: { labelKey: 'clear-hold', icon: 'broom' } })
 const button = () => screen.getByRole('button', { name: 'clear-hold' })
-const water = () => screen.getByTestId('water')
+const sparkles = () => screen.queryAllByTestId('sparkle')
 
-// Fake timers measure the 2 s hold; fireEvent needs no timer to dispatch, unlike user-event.
+// Fake timers measure the hold; fireEvent needs no timer to dispatch, unlike user-event.
 beforeEach(() => vi.useFakeTimers())
 afterEach(() => vi.useRealTimers())
 
@@ -16,27 +17,51 @@ describe('HoldButton', () => {
     expect(button().querySelector('svg')).toHaveClass('lucide-broom-sparkles')
   })
 
-  it('fills with water while pressed, and emits hold after 1 s', async () => {
+  it('sparkles while pressed, and emits hold after 400 ms', async () => {
     const { emitted } = renderHold()
+    expect(sparkles()).toHaveLength(0)
     await fireEvent.pointerDown(button())
-    expect(water()).toHaveStyle({ height: '100%' })
-    vi.advanceTimersByTime(999)
+    expect(sparkles().length).toBeGreaterThan(0)
+    vi.advanceTimersByTime(399)
     expect(emitted('hold')).toBeUndefined()
     vi.advanceTimersByTime(1)
     expect(emitted('hold')).toHaveLength(1)
   })
 
-  it('drains and does nothing when released too early', async () => {
+  it('stops sparkling and does nothing when released too early', async () => {
     const { emitted } = renderHold()
     await fireEvent.pointerDown(button())
-    vi.advanceTimersByTime(500)
+    vi.advanceTimersByTime(200)
     await fireEvent.pointerUp(button())
-    expect(water()).toHaveStyle({ height: '0%' })
+    expect(sparkles()).toHaveLength(0)
     vi.advanceTimersByTime(2000)
     expect(emitted('hold')).toBeUndefined()
   })
 
-  it('also drains when the finger slides off the button', async () => {
+  it('lets the last sparkles fly after the hold, even once the finger is gone', async () => {
+    renderHold()
+    await fireEvent.pointerDown(button())
+    vi.advanceTimersByTime(400)
+    await fireEvent.pointerUp(button())
+    expect(sparkles().length).toBeGreaterThan(0)
+    vi.advanceTimersByTime(1000)
+    await nextTick()
+    expect(sparkles()).toHaveLength(0)
+  })
+
+  it('can be held again while the last sparkles fly', async () => {
+    const { emitted } = renderHold()
+    await fireEvent.pointerDown(button())
+    vi.advanceTimersByTime(400)
+    await fireEvent.pointerUp(button())
+    const [previous] = sparkles()
+    await fireEvent.pointerDown(button())
+    expect(previous).not.toBeInTheDocument()
+    vi.advanceTimersByTime(400)
+    expect(emitted('hold')).toHaveLength(2)
+  })
+
+  it('also stops when the finger slides off the button', async () => {
     const { emitted } = renderHold()
     await fireEvent.pointerDown(button())
     await fireEvent.pointerLeave(button())
