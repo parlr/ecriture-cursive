@@ -1,5 +1,5 @@
 <script setup>
-import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { onActivated, onBeforeUnmount, onDeactivated, onMounted, ref, watch } from 'vue'
 import { DEFAULT_CHARACTERS } from '@/domain/characters.js'
 import { EM_SQUARE, alphaMask, glyphLayout, maskOutline, practiceGrid, sideSpaces } from '@/domain/glyph.js'
 import { isSquareScript } from '@/domain/scripts.js'
@@ -120,7 +120,8 @@ function relayout(from, to) {
 }
 
 function render() {
-  if (!frame.value) return
+  // Off the page, the frame has no size: the ink keeps its last layout until the child returns.
+  if (!frame.value?.isConnected) return
   const { width, height } = frame.value.getBoundingClientRect()
   size = { width, height }
   const previous = layout
@@ -208,10 +209,14 @@ function move(event) {
   pen.stroke()
 }
 
-function end(event) {
-  if (!isActive(event)) return
+function finishStroke() {
+  if (activePointer === null) return
   activePointer = null
   emit('stroke')
+}
+
+function end(event) {
+  if (isActive(event)) finishStroke()
 }
 
 function check() {
@@ -255,6 +260,9 @@ onMounted(() => {
   }
 })
 onBeforeUnmount(() => observer?.disconnect())
+onActivated(render)
+// The finger can no longer be followed once the board leaves the page.
+onDeactivated(finishStroke)
 watch(() => [props.fonts.display, props.fonts.mask, props.fonts.fallback], loadFonts)
 watch(
   () => props.ink,

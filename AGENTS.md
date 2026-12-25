@@ -29,6 +29,7 @@ Cursive handwriting practice app for children aged 5 to 8. Vue 3, Pinia, Tailwin
 
 Newest first. A new decision replaces any older one it contradicts.
 
+- 2026-12-25: The practice screen keeps its character, ink, attempt and result while the child visits another screen. Changing the characters or their order starts over, and so does switching to another child. Nothing is kept after closing or reloading the app.
 - 2026-12-24: Chinese, Japanese and Korean sets (issue 14), as lighter secondary chips under the Latin ones: Chinese (the 300 traditional characters of the HSK 3.0 handwriting list, elementary stage, first traditional form), Hiragana and Katakana (46 basic kana each, gojūon order), Korean (24 basic jamo). Noto Serif TC, JP and KR, self-hosted subsets, loaded only when one of their characters is traced; a custom font still comes first. The same Noto glyph is model and mask, the mask thickened by 0.02 em (not Noto Sans: it shares only 55 % of the ink). Square glyphs are sized on their em square and drawn in a 田 grid. No stroke order, no pinyin or romaji.
 - 2026-12-24: Hold the broom 400 ms to clear (was 1 s). Golden sparkles fly past the finger during the press; they replace the water fill, which the finger was hiding. The success message and its star leave after 4 s (was 5 s) or on tap. The retry message stays until touched, or until the next stroke or undo.
 - 2026-12-23: Hold the broom 1 s to clear (was 2 s). Tapping a result message closes it. The star leaves with the success message.
