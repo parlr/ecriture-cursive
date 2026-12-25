@@ -102,5 +102,6 @@
   "changelog-view-entry-0-9-1": "Touche un message pour le fermer, et l’étoile part avec « Bravo ! ». Le balai efface tout en 1 seconde. Tous les boutons ont maintenant du relief et s’enfoncent quand on appuie.",
   "changelog-view-entry-0-11-0": "Des étincelles dorées jaillissent quand on appuie sur le balai, et il efface tout plus vite. « Bravo ! » et son étoile partent au bout de 4 secondes.",
   "changelog-view-entry-0-12-0": "Essaie d’autres écritures : chinois, hiragana, katakana et coréen. Chaque signe s’écrit dans une grille 田, avec une police qui se charge seulement quand on en a besoin.",
-  "changelog-view-entry-0-13-0": "Ton dessin t’attend : ouvre les réglages ou le classement, reviens, et continue là où tu en étais."
+  "changelog-view-entry-0-13-0": "Ton dessin t’attend : ouvre les réglages ou le classement, reviens, et continue là où tu en étais.",
+  "changelog-view-entry-0-13-1": "Les signes chinois, japonais et coréens s’écrivent avec un trait plus fin, et il faut les suivre de plus près pour avoir 100 %."
 }

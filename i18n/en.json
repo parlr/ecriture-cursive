@@ -102,5 +102,6 @@
   "changelog-view-entry-0-9-1": "Tap a message to close it, and the star leaves with “Well done!”. The broom clears everything after 1 second. Every button now looks raised and sinks in when pressed.",
   "changelog-view-entry-0-11-0": "Golden sparkles fly out while you press the broom, and it clears everything faster. “Well done!” and its star leave after 4 seconds.",
   "changelog-view-entry-0-12-0": "Try other scripts: Chinese, hiragana, katakana and Korean. Each character is written in a 田 grid, with a font that loads only when needed.",
-  "changelog-view-entry-0-13-0": "Your drawing waits for you: open the settings or the leaderboard, come back, and carry on where you left off."
+  "changelog-view-entry-0-13-0": "Your drawing waits for you: open the settings or the leaderboard, come back, and carry on where you left off.",
+  "changelog-view-entry-0-13-1": "Chinese, Japanese and Korean characters are drawn with a thinner line, and must be followed more closely to score 100%."
 }

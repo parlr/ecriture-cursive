@@ -227,6 +227,12 @@ describe('TracingBoard', () => {
         expect(pens[0].strokeRect).toHaveBeenCalledWith(53, 3, 94, 94)
       })
 
+      it('writes with a narrow pen, so close strokes stay apart', async () => {
+        renderBoard({ character: '水' })
+        await flushPromises()
+        expect(drawPen().lineWidth).toBe(4) // a Latin letter this size gets 7
+      })
+
       it('grades against a thickened glyph, to match the even pen', async () => {
         renderBoard({ character: '水' })
         await drawStroke(100, square())

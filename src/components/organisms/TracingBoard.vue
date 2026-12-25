@@ -1,7 +1,7 @@
 <script setup>
 import { onActivated, onBeforeUnmount, onDeactivated, onMounted, ref, watch } from 'vue'
 import { DEFAULT_CHARACTERS } from '@/domain/characters.js'
-import { EM_SQUARE, alphaMask, glyphLayout, maskOutline, practiceGrid, sideSpaces } from '@/domain/glyph.js'
+import { EM_SQUARE, alphaMask, glyphLayout, maskOutline, penFor, practiceGrid, sideSpaces } from '@/domain/glyph.js'
 import { isSquareScript } from '@/domain/scripts.js'
 import { compareMasks } from '@/domain/similarity.js'
 import { loadFontFace } from '@/services/fontFaces.js'
@@ -125,7 +125,7 @@ function render() {
   const { width, height } = frame.value.getBoundingClientRect()
   size = { width, height }
   const previous = layout
-  layout = glyphLayout(width, height, measure(context(modelCanvas.value)))
+  layout = glyphLayout(width, height, measure(context(modelCanvas.value)), penFor(props.character))
   strokes = strokes.map((stroke) => stroke.map(relayout(previous, layout)))
   const model = fitCanvas(modelCanvas.value)
   if (model) {

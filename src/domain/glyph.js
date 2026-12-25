@@ -4,12 +4,21 @@ const FILL = 0.94
 // Boards narrower than this, in px, are phones held upright.
 const PHONE_WIDTH = 640
 
+const LATIN_PEN = { width: 0.07, tolerance: 0.06 }
+// Square glyphs pack many strokes close together. Measured on our sets with a simulated pen: the
+// Latin tolerance gave 100 % to a drawing 0.05 em off, this one gives about 95 %.
+const SQUARE_PEN = { width: 0.045, tolerance: 0.035 }
+
+/** The child's pen for a character, in em: how thick it draws, and how far off the glyph it may go. */
+export const penFor = (character) => (isSquareScript(character) ? SQUARE_PEN : LATIN_PEN)
+
 /**
  * Where and how big to draw the model glyph on a board, and how thick the pen is.
  * `metrics` are in em: ascent and descent of the tallest glyphs, and width of this glyph.
+ * `pen` is in em too: see `penFor`.
  * One size for every glyph keeps the letters' proportions to each other.
  */
-export function glyphLayout(width, height, { ascent, descent, width: glyphWidth }) {
+export function glyphLayout(width, height, { ascent, descent, width: glyphWidth }, pen) {
   const fontSize = Math.floor(
     Math.min((FILL * height) / (ascent + descent), (FILL * width) / glyphWidth),
   )
@@ -17,8 +26,8 @@ export function glyphLayout(width, height, { ascent, descent, width: glyphWidth 
     fontSize,
     x: width / 2,
     baseline: Math.round((height - (ascent + descent) * fontSize) / 2 + ascent * fontSize),
-    lineWidth: Math.round(fontSize * 0.07),
-    tolerance: Math.round(fontSize * 0.06),
+    lineWidth: Math.round(fontSize * pen.width),
+    tolerance: Math.round(fontSize * pen.tolerance),
   }
 }
 
