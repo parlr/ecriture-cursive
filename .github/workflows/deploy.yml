@@ -1,0 +1,54 @@
+name: Deploy
+
+# Publishes what the Test workflow built: main, and a preview of each open pull request.
+# This workflow can write to Pages, so it only copies files and never runs a pull request's code.
+on:
+  workflow_run:
+    workflows: [Test]
+    types: [completed]
+  workflow_dispatch:
+
+# Each run publishes the whole site as it is now, so only the latest waiting run matters.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+      pages: write
+      id-token: write
+      statuses: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - run: scripts/assemble-site.sh _site previews.tsv
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v5
+      - name: Link each preview from its pull request
+        env:
+          SITE: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          while IFS=$'\t' read -r folder sha; do
+            gh api "repos/$GITHUB_REPOSITORY/statuses/$sha" --silent \
+              -f state=success -f context=Preview \
+              -f description="Open this version of the app" -f target_url="${SITE%/}/$folder/"
+          done < previews.tsv

@@ -1,13 +1,19 @@
 import { hasInjectionContext, inject } from 'vue'
 
-const PREFIX = 'ecriture-cursive:'
+const APP = 'ecriture-cursive'
+
+/** A PR preview shares its site, so its localStorage, with the real app: its keys get their own prefix. */
+function storageKey(key) {
+  const preview = import.meta.env.VITE_PREVIEW
+  return [APP, preview, key].filter(Boolean).join(':')
+}
 
 /** Injection key: an app can provide its own storage, such as a demo in the styleguide. */
 export const STORAGE = Symbol('storage')
 
 export function load(key, fallback) {
   try {
-    const raw = localStorage.getItem(PREFIX + key)
+    const raw = localStorage.getItem(storageKey(key))
     return raw ? { ...fallback, ...JSON.parse(raw) } : fallback
   } catch {
     return fallback
@@ -16,7 +22,7 @@ export function load(key, fallback) {
 
 export function save(key, value) {
   try {
-    localStorage.setItem(PREFIX + key, JSON.stringify(value))
+    localStorage.setItem(storageKey(key), JSON.stringify(value))
   } catch {
     // Storage may be full or disabled: the app keeps working for this visit.
   }

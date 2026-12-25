@@ -32,7 +32,11 @@ npm run dev     # serveur local
 ## Intégration continue
 
 `.github/workflows/ci.yml` lance les tests à chaque pull request et à chaque push sur `main`.
-Sur `main`, si les tests passent, le site est construit et déployé sur GitHub Pages.
+Si les tests passent, le site est construit, puis `.github/workflows/deploy.yml` publie sur GitHub Pages :
+
+- `main` à la racine du site ;
+- un aperçu de chaque pull request ouverte, dans `/pr-<numéro>/`. Le lien est dans les vérifications de la pull request, à la ligne « Preview ». Un aperçu garde ses données à part de la vraie app. Il disparaît au déploiement qui suit la fermeture de la pull request. Les forks n'ont pas d'aperçu.
+
 Le comparatif des polices est servi sous `/docs/fonts/`. Le styleguide est servi sous `#/styleguide`.
 
 ## Architecture
