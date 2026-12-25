@@ -1,25 +1,38 @@
 import { describe, expect, it } from 'vitest'
-import { EM_SQUARE, alphaMask, glyphLayout, maskOutline, practiceGrid, sideSpaces } from './glyph.js'
+import { EM_SQUARE, alphaMask, glyphLayout, maskOutline, penFor, practiceGrid, sideSpaces } from './glyph.js'
 
 describe('glyphLayout', () => {
   // Font metrics in em: the tallest and deepest glyphs of the set, and the current glyph's width.
   const metrics = { ascent: 1.5, descent: 0.5, width: 1 }
 
   it('fits the tallest glyph in a tall board', () => {
-    const layout = glyphLayout(400, 200, metrics)
+    const layout = glyphLayout(400, 200, metrics, penFor('a'))
     expect(layout.fontSize).toBe(94)
     expect(layout.baseline).toBe(147)
     expect(layout.x).toBe(200)
   })
 
   it('fits a wide glyph in a narrow board', () => {
-    expect(glyphLayout(100, 1000, metrics).fontSize).toBe(94)
+    expect(glyphLayout(100, 1000, metrics, penFor('a')).fontSize).toBe(94)
   })
 
   it('scales the pen and the tolerance with the glyph', () => {
-    const { lineWidth, tolerance } = glyphLayout(400, 400, metrics)
+    const { lineWidth, tolerance } = glyphLayout(400, 400, metrics, { width: 0.07, tolerance: 0.06 })
     expect(lineWidth).toBe(13)
     expect(tolerance).toBe(11)
+  })
+})
+
+describe('penFor', () => {
+  it.each(['水', 'あ', 'ア', 'ㄱ'])('gives %s a narrower and stricter pen than a Latin letter', (character) => {
+    const latin = penFor('a')
+    const square = penFor(character)
+    expect(square.width).toBeLessThan(latin.width)
+    expect(square.tolerance).toBeLessThan(latin.tolerance)
+  })
+
+  it('keeps the Latin pen as it was', () => {
+    expect(penFor('a')).toEqual({ width: 0.07, tolerance: 0.06 })
   })
 })
 
@@ -47,7 +60,7 @@ describe('alphaMask', () => {
 
 describe('EM_SQUARE', () => {
   it('sizes Chinese, Japanese and Korean glyphs on their square em box', () => {
-    const layout = glyphLayout(400, 200, EM_SQUARE)
+    const layout = glyphLayout(400, 200, EM_SQUARE, penFor('水'))
     expect(layout.fontSize).toBe(188)
     expect(layout.baseline).toBe(171)
   })
