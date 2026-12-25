@@ -45,7 +45,12 @@ if (!isDemo) {
   <div class="flex h-full flex-col bg-paper text-ink" :style="theme">
     <TopBar />
     <main class="flex min-h-0 flex-1 flex-col">
-      <RouterView />
+      <!-- The practice screen stays alive, so the child finds the drawing again after another screen. -->
+      <RouterView v-slot="{ Component }">
+        <KeepAlive include="PracticeView">
+          <component :is="Component" />
+        </KeepAlive>
+      </RouterView>
     </main>
     <WelcomeDialog />
   </div>

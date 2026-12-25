@@ -13,8 +13,10 @@ const fonts = { display: '/d.woff2', mask: '/m.woff2' }
 const Host = {
   components: { TracingBoard },
   inheritAttrs: false,
+  data: () => ({ away: false }),
   template: `
-    <TracingBoard ref="board" v-bind="$attrs" />
+    <KeepAlive><TracingBoard v-if="!away" ref="board" v-bind="$attrs" /></KeepAlive>
+    <button @click="away = !away">{{ away ? 'come back' : 'leave' }}</button>
     <button @click="$refs.board.check()">check</button>
     <button @click="$refs.board.undo()">undo</button>
     <button @click="$refs.board.clear()">clear</button>
@@ -136,6 +138,17 @@ describe('TracingBoard', () => {
     expect(drawPen().moveTo.mock.calls).toEqual([[10, 10]])
   })
 
+  it('ends the stroke in progress when the child leaves the screen, and draws again on return', async () => {
+    renderBoard()
+    await flushPromises()
+    await fireEvent.pointerDown(board(), { clientX: 10, clientY: 10 })
+    await press('leave')
+    expect(events.stroke).toHaveBeenCalledTimes(1)
+    await press('come back')
+    await drawStroke(50)
+    expect(events.stroke).toHaveBeenCalledTimes(2)
+  })
+
   it('draws a CJK character in its Noto Serif font, after a custom font', async () => {
     renderBoard({ character: '水', fonts: { ...fonts, fallback: '/noto.woff2' } })
     await flushPromises()
@@ -230,6 +243,17 @@ describe('TracingBoard', () => {
       await press('check')
       expect(pens.at(-1).strokeText).not.toHaveBeenCalled()
       expect(pens[0].strokeRect).not.toHaveBeenCalled()
+    })
+
+    // Off the page, such as during a visit to the settings, the board measures 0 × 0.
+    it('keeps the ink in place after a visit to another screen', async () => {
+      renderBoard()
+      await drawStroke(90)
+      await press('leave')
+      await resizeTo(0, 0)
+      await resizeTo(200, 100)
+      await press('come back')
+      expect(drawPen().moveTo.mock.calls.at(-1)).toEqual([90, 90])
     })
 
     it('can still undo and check the ink it kept', async () => {

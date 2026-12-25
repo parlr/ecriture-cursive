@@ -101,5 +101,6 @@
   "changelog-view-entry-0-10-0": "Changelog entry for version 0.10.0: writing lines extend past the letter, to both edges on phones.",
   "changelog-view-entry-0-9-1": "Changelog entry for version 0.9.1: tap to close messages, star leaves with the success message, 1 second clear, raised buttons.",
   "changelog-view-entry-0-11-0": "Changelog entry for version 0.11.0: golden sparkles while holding the clear button, 400 ms clear, success message and star leave after 4 seconds.",
-  "changelog-view-entry-0-12-0": "Changelog entry for version 0.12.0: Chinese, Japanese and Korean character sets, 田 practice grid, fonts loaded on demand."
+  "changelog-view-entry-0-12-0": "Changelog entry for version 0.12.0: Chinese, Japanese and Korean character sets, 田 practice grid, fonts loaded on demand.",
+  "changelog-view-entry-0-13-0": "Changelog entry for version 0.13.0: the practice screen keeps its character and drawing during a visit to another screen."
 }

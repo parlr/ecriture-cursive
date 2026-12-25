@@ -74,3 +74,51 @@ describe('App theme', () => {
     expect(container.firstElementChild.style.getPropertyValue('--color-primary')).toBe('#db2777')
   })
 })
+
+describe('App practice state', () => {
+  const click = (name) => userEvent.click(screen.getByRole('button', { name }))
+  const tracing = () => screen.getByRole('img', { name: /^tracing-board-label/ }).getAttribute('aria-label')
+
+  async function visit(page) {
+    await click(`top-bar-${page}`)
+    await flushPromises()
+  }
+
+  async function startOnSecondCharacter() {
+    await renderApp()
+    await startAs('Ulysse')
+    const { useSettingsStore } = await import('../src/stores/settings.js')
+    useSettingsStore().setCharacters('ab')
+    await nextTick()
+    await click('practice-session-skip')
+    expect(tracing()).toBe('tracing-board-label(b)')
+  }
+
+  it.each(['settings', 'leaderboard'])('is kept after a visit to the %s', async (page) => {
+    await startOnSecondCharacter()
+    await visit(page)
+    expect(screen.queryByRole('img', { name: /^tracing-board-label/ })).not.toBeInTheDocument()
+    await visit('practice')
+    expect(tracing()).toBe('tracing-board-label(b)')
+  })
+
+  it('starts over when the characters changed in the settings', async () => {
+    await startOnSecondCharacter()
+    await visit('settings')
+    const { useSettingsStore } = await import('../src/stores/settings.js')
+    useSettingsStore().setCharacters('xyz')
+    await visit('practice')
+    expect(tracing()).toBe('tracing-board-label(x)')
+  })
+
+  it('is not handed to another child', async () => {
+    await startOnSecondCharacter()
+    await visit('settings')
+    const { useSettingsStore } = await import('../src/stores/settings.js')
+    const { useUsersStore } = await import('../src/stores/users.js')
+    useUsersStore().addUser('Merlin')
+    useSettingsStore().setCharacters('ab')
+    await visit('practice')
+    expect(tracing()).toBe('tracing-board-label(a)')
+  })
+})
