@@ -1,7 +1,7 @@
 import { createPinia } from 'pinia'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createApp } from 'vue'
-import { STORAGE, createMemoryStorage } from './storage.js'
+import { STORAGE, createMemoryStorage, load, save } from './storage.js'
 import { useSettingsStore } from './settings.js'
 import { useUsersStore } from './users.js'
 
@@ -13,6 +13,19 @@ function appWith(storage) {
   app.use(pinia).provide(STORAGE, storage)
   return app
 }
+
+describe('the device storage', () => {
+  afterEach(() => vi.unstubAllEnvs())
+
+  it('keeps the data of a PR preview apart from the real app, on the same site', () => {
+    save('users', { currentId: 'real' })
+    vi.stubEnv('VITE_PREVIEW', 'pr-28')
+    expect(load('users', { currentId: null })).toEqual({ currentId: null })
+    save('users', { currentId: 'preview' })
+    vi.unstubAllEnvs()
+    expect(load('users', { currentId: null })).toEqual({ currentId: 'real' })
+  })
+})
 
 describe('createMemoryStorage', () => {
   it('reads its seed and keeps what is saved, in memory only', () => {
