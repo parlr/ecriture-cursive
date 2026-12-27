@@ -47,9 +47,8 @@ export function tryFont(url) {
 const fontStack = (...families) => families.map((family) => `"${family}"`).join(', ')
 
 async function loadStacks({ display, mask, missing }) {
-  const [displayFamily, maskFamily, ...rest] = await Promise.all(
-    [display, mask, missing].filter(Boolean).map(loadFontFace),
-  )
+  const urls = [display, mask, ...(missing ? [missing] : [])]
+  const [displayFamily, maskFamily, ...rest] = await Promise.all(urls.map(loadFontFace))
   return { display: fontStack(displayFamily, ...rest), mask: fontStack(maskFamily, ...rest) }
 }
 

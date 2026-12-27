@@ -68,6 +68,12 @@ describe('loadModelFonts', () => {
     expect(requests.filter((url) => url === 'custom')).toHaveLength(1)
   })
 
+  it('uses the backup when the custom address is empty', async () => {
+    const loading = service.loadModelFonts({ display: '', mask: '', missing: 'data:noto', backup: own })
+    network['']?.fail()
+    expect(await loading).toEqual({ display: stackOf('data:lines'), mask: stackOf('data:plain') })
+  })
+
   it('uses the backup when a custom font is late, then the custom font once it arrives', async () => {
     const loading = service.loadModelFonts(custom)
     await vi.advanceTimersByTimeAsync(service.FONT_TIMEOUT_MS)
