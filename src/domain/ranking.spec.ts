@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { rankUsers, successRate } from './ranking.js'
+import { rankUsers, successRate } from './ranking.ts'
 
 describe('successRate', () => {
   it('is first-try successes over total', () => {

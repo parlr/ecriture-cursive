@@ -48,7 +48,7 @@ Le comparatif des polices est servi sous `/docs/fonts/`. Le styleguide est servi
 - `src/styleguide/` : `DemoScreen` lance un composant dans une app de démo, avec des données en mémoire.
 - `i18n/` : messages banana i18n (`fr`, `en`, `qqq` pour les traducteurs).
 - `src/assets/fonts/` : Marelle LIGNES (affichage) et Marelle (notation du tracé, mêmes contours sans les lignes). Noto Serif TC, JP et KR réduites à nos jeux de caractères chinois, japonais et coréens (`scripts/build-cjk-fonts.sh`). Le build les embarque toutes dans le code de l'application : elles n'attendent jamais le réseau. Une police personnelle est une ressource distante : l'appareil ne garde que son adresse. Les réglages vérifient qu'elle marche. Si elle ne répond pas en 5 s à l'entraînement, les polices de l'application la remplacent.
-- `scripts/` : `build-hanzi.mjs` génère `src/domain/hanzi.js` (liste d'écriture HSK 3.0, niveau élémentaire, en caractères traditionnels) ; `build-cjk-fonts.sh` génère les polices Noto réduites.
+- `scripts/` : `build-hanzi.mjs` génère `src/domain/hanzi.ts` (liste d'écriture HSK 3.0, niveau élémentaire, en caractères traditionnels) ; `build-cjk-fonts.sh` génère les polices Noto réduites.
 
 ### Notation du tracé
 
@@ -74,4 +74,4 @@ Sur l'écran d'entraînement, un bouton rond en bas à droite de la zone de dess
 
 `src/assets/fonts/NotoSerif*-subset.woff2` : Noto Serif TC, JP et KR (https://github.com/google/fonts), SIL Open Font License 1.1.
 
-`src/domain/hanzi.js` : généré depuis https://github.com/ivankra/hsk30 (licence MIT), d'après la norme officielle GF0025-2021.
+`src/domain/hanzi.ts` : généré depuis https://github.com/ivankra/hsk30 (licence MIT), d'après la norme officielle GF0025-2021.

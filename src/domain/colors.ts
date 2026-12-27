@@ -3,7 +3,7 @@ export const THEME_COLORS = ['#6236ff', '#2563eb', '#0f766e', '#15803d', '#c2410
 export const DEFAULT_COLOR = THEME_COLORS[0]
 
 // The duller colors offered before, mapped to their brighter replacement.
-const FORMER_COLORS = {
+const FORMER_COLORS: Record<string, string> = {
   '#3b2fc9': '#6236ff',
   '#0f62a8': '#2563eb',
   '#0e7c86': '#0f766e',
@@ -14,18 +14,18 @@ const FORMER_COLORS = {
   '#334155': '#dc2626',
 }
 
-export const isThemeColor = (color) => THEME_COLORS.includes(color)
+export const isThemeColor = (color: string) => THEME_COLORS.includes(color)
 
 /** A saved color as it shows today: a former color becomes its replacement. */
-export const themeColor = (color) => FORMER_COLORS[color] ?? (isThemeColor(color) ? color : DEFAULT_COLOR)
+export const themeColor = (color: string) => FORMER_COLORS[color] ?? (isThemeColor(color) ? color : DEFAULT_COLOR)
 
-const channel = (value) => {
+const channel = (value: number) => {
   const c = value / 255
   return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
 }
 
 /** Contrast ratio between a #rrggbb color and white. */
-export function contrastWithWhite(hex) {
+export function contrastWithWhite(hex: string): number {
   const [r, g, b] = [1, 3, 5].map((i) => channel(parseInt(hex.slice(i, i + 2), 16)))
   const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b
   return 1.05 / (luminance + 0.05)

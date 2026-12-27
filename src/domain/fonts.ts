@@ -3,7 +3,24 @@ import marelleLignes from '@/assets/fonts/MarelleLIGNES-Regular.woff2?inline'
 import kana from '@/assets/fonts/NotoSerifJP-subset.woff2?inline'
 import hangul from '@/assets/fonts/NotoSerifKR-subset.woff2?inline'
 import han from '@/assets/fonts/NotoSerifTC-subset.woff2?inline'
-import { scriptOf } from './scripts.js'
+import { type Script, scriptOf } from './scripts.ts'
+
+/** What is saved: the source in use, and the last web address, kept while the default font is used. */
+export interface SavedFont {
+  source: 'default' | 'url'
+  address: string
+}
+
+/** The font to draw with. */
+export type ActiveFont = { source: 'default' } | { source: 'url'; url: string }
+
+/** Where to load the fonts of a character: see `modelFontUrls`. */
+export interface FontUrls {
+  display: string
+  mask: string
+  missing?: string | string[]
+  backup?: FontUrls
+}
 
 /**
  * The app's own fonts, embedded in its code as data URLs: they need no download of their own,
@@ -12,14 +29,13 @@ import { scriptOf } from './scripts.js'
  */
 export const FONT_FILES = { marelleLignes, marelle, han, kana, hangul }
 
-const NOTO_SERIF = { han, kana, hangul }
-const ALL_NOTO_SERIF = Object.values(NOTO_SERIF)
+const NOTO_SERIF: Partial<Record<Script, string>> = { han, kana, hangul }
+const ALL_NOTO_SERIF = [han, kana, hangul]
 
-/** What is saved: the source in use, and the last web address, kept while the default font is used. */
-export const DEFAULT_FONT = { source: 'default', address: '' }
+export const DEFAULT_FONT: SavedFont = { source: 'default', address: '' }
 
 /** The font to draw with: the default one when there is no address. */
-export function activeFont({ source, address }) {
+export function activeFont({ source, address }: SavedFont): ActiveFont {
   if (source === 'url' && address) return { source, url: address }
   return { source: 'default' }
 }
@@ -34,7 +50,7 @@ export function activeFont({ source, address }) {
  * glyphs it lacks; the browser completes it for Latin letters. `backup` replaces it when it does
  * not load.
  */
-export function modelFontUrls(font, character = '') {
+export function modelFontUrls(font: ActiveFont, character = ''): FontUrls {
   const noto = NOTO_SERIF[scriptOf(character)]
   const own = noto ? { display: noto, mask: noto } : { display: marelleLignes, mask: marelle }
   if (font.source === 'default') return own
@@ -42,8 +58,8 @@ export function modelFontUrls(font, character = '') {
 }
 
 /** Like `modelFontUrls`, for a text that can mix scripts: all of Noto Serif completes the font. */
-export function previewFontUrls(font) {
+export function previewFontUrls(font: ActiveFont): FontUrls {
   const { backup, ...urls } = modelFontUrls(font)
-  const complete = (fonts) => ({ ...fonts, missing: ALL_NOTO_SERIF })
+  const complete = (fonts: FontUrls): FontUrls => ({ ...fonts, missing: ALL_NOTO_SERIF })
   return { ...complete(urls), ...(backup && { backup: complete(backup) }) }
 }

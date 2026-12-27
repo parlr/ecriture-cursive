@@ -5,12 +5,12 @@ import {
   hasGroup,
   parseCharacters,
   toggleGroup as toggleGroupIn,
-} from '../domain/characters.js'
-import { isThemeColor, themeColor } from '../domain/colors.js'
-import { activeFont } from '../domain/fonts.js'
-import { resolveLocale } from '../domain/locales.js'
-import { clampThreshold } from '../domain/threshold.js'
-import { forgetUser, readSettings, settingsFor, updateFor } from '../domain/userSettings.js'
+} from '../domain/characters.ts'
+import { isThemeColor, themeColor } from '../domain/colors.ts'
+import { activeFont } from '../domain/fonts.ts'
+import { resolveLocale } from '../domain/locales.ts'
+import { clampThreshold } from '../domain/threshold.ts'
+import { forgetUser, readSettings, settingsFor, updateFor } from '../domain/userSettings.ts'
 import { useStorage } from './storage.js'
 import { useUsersStore } from './users.js'
 
