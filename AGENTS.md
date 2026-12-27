@@ -29,6 +29,7 @@ Cursive handwriting practice app for children aged 5 to 8. Vue 3, Pinia, Tailwin
 
 Newest first. A new decision replaces any older one it contradicts.
 
+- 2026-12-27: No letter shows, and no drawing starts, before its font is loaded: an empty board, then a spinner after 300 ms. Our five fonts are embedded in the app's code, so they never wait for the network (they were separate files, and Noto loaded only when traced). A custom font that fails, or does not answer within 10 s, gives a warning and is replaced by Marelle, or by Noto Serif for Chinese, Japanese and Korean. A custom font that lacks a Latin letter gets the browser's: checking it is up to the user.
 - 2026-12-25: Each open PR gets a preview on GitHub Pages, in `/pr-<number>/`, linked from its "Preview" check. Pages holds one site, so every deploy publishes `main` and all previews together. `deploy.yml` only copies files that CI built: it never runs PR code, because its token can publish. Forks get no preview. A preview saves its data under its own `localStorage` keys.
 - 2026-12-25: Chinese, Japanese and Korean characters get a narrower pen (0.045 em, was 0.07) and a stricter score (offset tolerance 0.035 em, was 0.06): almost every drawing scored 100 %. Latin letters keep 0.07 and 0.06.
 - 2026-12-25: The practice screen keeps its character, ink, attempt and result while the child visits another screen. Changing the characters or their order starts over, and so does switching to another child. Nothing is kept after closing or reloading the app.

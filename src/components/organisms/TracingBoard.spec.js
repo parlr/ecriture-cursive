@@ -2,10 +2,10 @@ import { fireEvent, render, screen } from '@testing-library/vue'
 import userEvent from '@testing-library/user-event'
 import { flushPromises } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { loadModelFonts } from '@/services/fontFaces.js'
 import TracingBoard from './TracingBoard.vue'
 
-// Each font file loads as a family named after it, so tests can see which fonts draw.
-vi.mock('@/services/fontFaces.js', () => ({ loadFontFace: async (url) => `font:${url}` }))
+vi.mock('@/services/fontFaces.js', () => ({ loadModelFonts: vi.fn() }))
 
 const fonts = { display: '/d.woff2', mask: '/m.woff2' }
 
@@ -47,7 +47,10 @@ function stubContext() {
   byCanvas.set(this, pen)
   return pen
 }
+// Each font file loads as a family named after it, so tests can see which fonts draw.
+const loadedFonts = ({ display, mask }) => ({ display: `"font:${display}"`, mask: `"font:${mask}"`, failed: false })
 beforeEach(() => {
+  loadModelFonts.mockImplementation(async (urls) => loadedFonts(urls))
   pens = []
   byCanvas = new WeakMap()
   vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(stubContext)
@@ -149,10 +152,89 @@ describe('TracingBoard', () => {
     expect(events.stroke).toHaveBeenCalledTimes(2)
   })
 
-  it('draws a CJK character in its Noto Serif font, after a custom font', async () => {
-    renderBoard({ character: '水', fonts: { ...fonts, fallback: '/noto.woff2' } })
-    await flushPromises()
-    expect(pens[0].font).toContain('"font:/d.woff2", "font:/noto.woff2"')
+  it('shows the font it draws and grades with', async () => {
+    renderBoard()
+    await drawStroke()
+    expect(pens[0].font).toContain('"font:/d.woff2"')
+    await press('check')
+    expect(pens.at(-1).font).toContain('"font:/m.woff2"')
+  })
+
+  describe('while the font loads', () => {
+    let arrive
+    beforeEach(() => {
+      loadModelFonts.mockImplementation((urls) => new Promise((resolve) => (arrive = () => resolve(loadedFonts(urls)))))
+    })
+    afterEach(() => vi.useRealTimers())
+
+    it('draws no letter, even when the board gets its size, then the letter in its font', async () => {
+      let resized
+      vi.stubGlobal(
+        'ResizeObserver',
+        class {
+          constructor(callback) {
+            resized = callback
+          }
+          observe() {}
+          disconnect() {}
+        },
+      )
+      renderBoard()
+      resized()
+      await flushPromises()
+      expect(pens.flatMap((pen) => pen.fillText.mock.calls)).toEqual([])
+      arrive()
+      await flushPromises()
+      expect(pens[0].fillText).toHaveBeenCalledTimes(1)
+      expect(pens[0].font).toContain('"font:/d.woff2"')
+      vi.unstubAllGlobals()
+    })
+
+    it('ignores the finger until the letter shows', async () => {
+      renderBoard()
+      await drawStroke()
+      expect(events.stroke).not.toHaveBeenCalled()
+      arrive()
+      await drawStroke()
+      expect(events.stroke).toHaveBeenCalledTimes(1)
+    })
+
+    it('shows that it is loading only when that takes a while', async () => {
+      vi.useFakeTimers()
+      renderBoard()
+      const spinner = () => screen.queryByRole('status', { name: 'tracing-board-loading' })
+      expect(spinner()).not.toBeInTheDocument()
+      await vi.advanceTimersByTimeAsync(300)
+      expect(spinner()).toBeInTheDocument()
+      arrive()
+      await vi.advanceTimersByTimeAsync(0)
+      expect(spinner()).not.toBeInTheDocument()
+    })
+
+    it('ends the stroke in progress and keeps the ink when another font is chosen', async () => {
+      const { rerender } = renderBoard()
+      arrive()
+      await drawStroke()
+      await fireEvent.pointerDown(board(), { clientX: 50, clientY: 50 })
+      await rerender({ fonts: { display: '/other.woff2', mask: '/other.woff2' } })
+      expect(events.stroke).toHaveBeenCalledTimes(2)
+      await press('check')
+      expect(events.score).not.toHaveBeenCalled()
+      arrive()
+      await flushPromises()
+      expect(pens[0].font).toContain('"font:/other.woff2"')
+      await press('check')
+      expect(events.score).toHaveBeenCalledTimes(1)
+    })
+  })
+
+  it('warns when the font does not work, and lets the child write with the other one', async () => {
+    loadModelFonts.mockImplementation(async (urls) => ({ ...loadedFonts(urls), failed: true }))
+    renderBoard()
+    await drawStroke()
+    expect(screen.getByRole('alert')).toHaveTextContent('tracing-board-font-error')
+    expect(pens[0].fillText).toHaveBeenCalled()
+    expect(events.stroke).toHaveBeenCalledTimes(1)
   })
 
   describe('when the board changes size, such as entering fullscreen', () => {

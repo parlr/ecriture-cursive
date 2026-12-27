@@ -9,6 +9,7 @@ import FontPreview from '@/components/atoms/FontPreview.vue'
 import FullscreenButton from '@/components/atoms/FullscreenButton.vue'
 import HoldButton from '@/components/atoms/HoldButton.vue'
 import IconButton from '@/components/atoms/IconButton.vue'
+import LoadingSpinner from '@/components/atoms/LoadingSpinner.vue'
 import LocaleToggle from '@/components/atoms/LocaleToggle.vue'
 import PracticePrompt from '@/components/atoms/PracticePrompt.vue'
 import ProgressBar from '@/components/atoms/ProgressBar.vue'
@@ -51,8 +52,8 @@ const orders = [
   { value: 'alphabetical', labelKey: 'settings-panel-alphabetical' },
   { value: 'random', labelKey: 'settings-panel-random' },
 ]
-const fonts = modelFontUrls({ source: 'default' }, import.meta.env.BASE_URL)
-const hanziFonts = modelFontUrls({ source: 'default' }, import.meta.env.BASE_URL, '愛')
+const fonts = modelFontUrls({ source: 'default' })
+const hanziFonts = modelFontUrls({ source: 'default' }, '愛')
 const lastScore = ref(null)
 const threshold = ref(95)
 const locale = ref('fr')
@@ -127,7 +128,7 @@ const screens = [
       <article class="grid gap-2">
         <h3 class="font-semibold">FontPreview</h3>
         <p class="text-sm text-muted">Sample text in the chosen font, under the font picker.</p>
-        <FontPreview :url="fonts.display" />
+        <FontPreview :fonts="fonts" />
       </article>
       <article class="grid gap-2">
         <h3 class="font-semibold">FullscreenButton</h3>
@@ -148,6 +149,11 @@ const screens = [
           <IconButton icon="gear" label-key="top-bar-settings" />
           <IconButton icon="trash" label-key="user-row-delete" />
         </div>
+      </article>
+      <article class="grid gap-2">
+        <h3 class="font-semibold">LoadingSpinner</h3>
+        <p class="text-sm text-muted">Takes the place of a letter whose font is slow to load.</p>
+        <LoadingSpinner label-key="tracing-board-loading" class="justify-self-start" />
       </article>
       <article class="grid gap-2">
         <h3 class="font-semibold">LocaleToggle</h3>

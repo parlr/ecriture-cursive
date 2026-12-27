@@ -27,7 +27,7 @@ const order = computed({ get: () => settings.order, set: settings.setOrder })
 const threshold = computed({ get: () => settings.threshold, set: settings.setThreshold })
 const color = computed({ get: () => settings.color, set: settings.setColor })
 const locale = computed({ get: () => settings.activeLocale, set: settings.setLocale })
-const previewUrl = computed(() => modelFontUrls(font.value, import.meta.env.BASE_URL).display)
+const previewFonts = computed(() => modelFontUrls(font.value))
 const ORDERS = [
   { value: 'alphabetical', labelKey: 'settings-panel-alphabetical' },
   { value: 'random', labelKey: 'settings-panel-random' },
@@ -76,7 +76,7 @@ const ORDERS = [
         @use-url="settings.useFontUrl"
         @use-file="settings.useFontFile"
       />
-      <FontPreview data-test="font-preview" :url="previewUrl" />
+      <FontPreview data-test="font-preview" :fonts="previewFonts" />
     </section>
     <section class="rounded-2xl bg-soft p-4">
       <h2 class="mb-2 font-extrabold">{{ $i18n('settings-panel-color') }}</h2>

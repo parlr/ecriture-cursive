@@ -1,34 +1,37 @@
-import { render, screen, waitFor } from '@testing-library/vue'
-import { describe, expect, it, vi } from 'vitest'
-import * as fontFaces from '@/services/fontFaces.js'
+import { render, screen } from '@testing-library/vue'
+import { flushPromises } from '@vue/test-utils'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { loadModelFonts } from '@/services/fontFaces.js'
 import FontPreview from './FontPreview.vue'
 
-const sample = () => screen.getByText('font-preview-sample')
+vi.mock('@/services/fontFaces.js', () => ({ loadModelFonts: vi.fn() }))
+
+const fonts = { display: 'a', mask: 'a' }
+const querySample = () => screen.queryByText('font-preview-sample')
+let answer
+beforeEach(() => {
+  loadModelFonts.mockImplementation(() => new Promise((resolve) => (answer = resolve)))
+})
+
+async function renderLoaded(loaded) {
+  render(FontPreview, { props: { fonts } })
+  answer(loaded)
+  await flushPromises()
+}
 
 describe('FontPreview', () => {
-  it('shows a short sample text in the font', async () => {
-    render(FontPreview, { props: { url: '/fonts/a.woff2' } })
-    await waitFor(() => expect(sample().style.fontFamily).not.toBe(''))
+  it('shows the sample text only once its font is loaded', async () => {
+    render(FontPreview, { props: { fonts } })
+    expect(querySample()).not.toBeInTheDocument()
+    answer({ display: 'family-a', failed: false })
+    await flushPromises()
+    expect(querySample().style.fontFamily).toBe('family-a')
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
   })
 
-  it('updates when the font changes', async () => {
-    const { rerender } = render(FontPreview, { props: { url: '/fonts/a.woff2' } })
-    await rerender({ url: '/fonts/b.woff2' })
-    expect(sample()).toHaveAttribute('data-url', '/fonts/b.woff2')
-  })
-
-  it('keeps the latest font when an older one finishes loading later', async () => {
-    const pending = {}
-    vi.spyOn(fontFaces, 'loadFontFace').mockImplementation(
-      (url) => new Promise((resolve) => (pending[url] = () => resolve(`family-${url}`))),
-    )
-    const { rerender } = render(FontPreview, { props: { url: 'a' } })
-    await rerender({ url: 'b' })
-    pending.b()
-    await waitFor(() => expect(sample().style.fontFamily).toContain('family-b'))
-    pending.a()
-    await new Promise((resolve) => setTimeout(resolve))
-    expect(sample().style.fontFamily).toContain('family-b')
-    vi.restoreAllMocks()
+  it('warns when the font does not work, and shows the one used instead', async () => {
+    await renderLoaded({ display: 'marelle', failed: true })
+    expect(screen.getByRole('alert')).toHaveTextContent('font-preview-error')
+    expect(querySample().style.fontFamily).toBe('marelle')
   })
 })
