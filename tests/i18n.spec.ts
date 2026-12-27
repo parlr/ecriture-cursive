@@ -7,7 +7,7 @@ const keysOf = (lang: string) => Object.keys(read(lang)).filter((k) => k !== '@m
 function keysUsedInSource(dir = 'src') {
   const keys = new Set<string>()
   for (const entry of readdirSync(dir, { withFileTypes: true, recursive: true })) {
-    if (!entry.isFile() || !/\.(vue|js|ts)$/.test(entry.name) || entry.name.includes('.spec.')) continue
+    if (!entry.isFile() || !/\.(vue|ts)$/.test(entry.name) || entry.name.includes('.spec.')) continue
     const text = readFileSync(`${entry.parentPath}/${entry.name}`, 'utf8')
     for (const [, key] of text.matchAll(/(?:\$i18n\(\s*'|(?<!:)(?:label|submit)-key="|(?:labelKey|textKey): ')([a-z][a-z0-9-]+)/g)) keys.add(key)
   }

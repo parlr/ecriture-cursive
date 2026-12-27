@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/vue'
 import { flushPromises } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
-import { setupApp } from '@/components/organisms/testing.js'
+import { setupApp } from '@/components/organisms/testing.ts'
 import StyleguideView from './StyleguideView.vue'
 
 describe('StyleguideView', () => {

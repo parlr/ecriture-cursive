@@ -4,8 +4,8 @@ import { flushPromises } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vitest'
 import { nextTick } from 'vue'
 import App from '../src/App.vue'
-import { createAppRouter } from '../src/router.js'
-import { setupApp } from '../src/components/organisms/testing.js'
+import { createAppRouter } from '../src/router.ts'
+import { setupApp } from '../src/components/organisms/testing.ts'
 
 async function renderApp() {
   const { pinia } = setupApp()
@@ -20,7 +20,7 @@ async function renderApp() {
 
 const welcome = () => screen.getByRole('dialog', { name: 'welcome-dialog-title' })
 
-async function startAs(name) {
+async function startAs(name: string) {
   await userEvent.type(within(welcome()).getByRole('textbox'), name)
   await userEvent.click(within(welcome()).getByRole('button', { name: 'welcome-dialog-start' }))
 }
@@ -71,15 +71,15 @@ describe('App theme', () => {
     useSettingsStore().setColor('#db2777')
     await flushPromises()
     expect(document.documentElement.style.getPropertyValue('--color-primary')).toBe('#3b2fc9')
-    expect(container.firstElementChild.style.getPropertyValue('--color-primary')).toBe('#db2777')
+    expect(container.firstElementChild).toHaveStyle({ '--color-primary': '#db2777' })
   })
 })
 
 describe('App practice state', () => {
-  const click = (name) => userEvent.click(screen.getByRole('button', { name }))
+  const click = (name: string) => userEvent.click(screen.getByRole('button', { name }))
   const tracing = () => screen.getByRole('img', { name: /^tracing-board-label/ }).getAttribute('aria-label')
 
-  async function visit(page) {
+  async function visit(page: string) {
     await click(`top-bar-${page}`)
     await flushPromises()
   }

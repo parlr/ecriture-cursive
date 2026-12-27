@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/vue'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
-import { setupApp } from '@/components/organisms/testing.js'
+import { setupApp } from '@/components/organisms/testing.ts'
 import AppFooter from './AppFooter.vue'
 
 function renderFooter() {

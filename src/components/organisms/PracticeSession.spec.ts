@@ -2,10 +2,11 @@ import { fireEvent, render, screen, within } from '@testing-library/vue'
 import userEvent from '@testing-library/user-event'
 import { flushPromises } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { FONT_FILES } from '@/domain/fonts.ts'
+import { defineComponent } from 'vue'
+import { FONT_FILES, type FontUrls } from '@/domain/fonts.ts'
 import { useSettingsStore } from '@/stores/settings.ts'
 import { useUsersStore } from '@/stores/users.ts'
-import { setupApp } from './testing.js'
+import { setupApp } from './testing.ts'
 import PracticeSession from './PracticeSession.vue'
 
 // jsdom has no Fullscreen API: pretend the browser has one, so the button shows.
@@ -15,15 +16,22 @@ vi.mock('@/composables/useFullscreen.ts', async () => {
 })
 
 // A stand-in for the drawing board: the test plays the child's drawing through `board`.
-let board
-const TracingBoardStub = {
+interface Board {
+  fonts: FontUrls
+  checks: number
+  clears: number
+  undos: number
+  $emit(event: string, ...args: unknown[]): void
+}
+let board: Board
+const TracingBoardStub = defineComponent({
   name: 'TracingBoard',
   props: ['character', 'fonts', 'ink'],
   emits: ['score', 'cleared', 'stroke', 'undone'],
   template: '<div data-test="board">{{ character }}</div>',
   data: () => ({ checks: 0, clears: 0, undos: 0 }),
   created() {
-    board = this
+    board = this as unknown as Board
   },
   methods: {
     clear() {
@@ -36,10 +44,10 @@ const TracingBoardStub = {
       this.undos++
     },
   },
-}
+})
 
 /** The board reports something, then the session re-renders. */
-async function boardSays(event, ...args) {
+async function boardSays(event: string, ...args: unknown[]) {
   board.$emit(event, ...args)
   await flushPromises()
 }
@@ -53,11 +61,11 @@ function renderSession(characters = 'ab') {
   return { users }
 }
 
-const button = (name) => screen.getByRole('button', { name: `practice-session-${name}` })
-const queryButton = (name) => screen.queryByRole('button', { name: `practice-session-${name}` })
+const button = (name: string) => screen.getByRole('button', { name: `practice-session-${name}` })
+const queryButton = (name: string) => screen.queryByRole('button', { name: `practice-session-${name}` })
 const message = () => screen.getByRole('status')
 const successToast = () => screen.queryByTestId('success-toast')
-const layer = (element) => Number([...element.classList].find((c) => c.startsWith('z-')).slice(2))
+const layer = (element: HTMLElement) => Number([...element.classList].find((c) => c.startsWith('z-'))?.slice(2))
 
 describe('PracticeSession', () => {
   it('starts with the first character', () => {

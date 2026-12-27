@@ -1,16 +1,22 @@
-<script setup>
-import { onBeforeUnmount, onMounted, ref } from 'vue'
-import { createDemoApp } from './createDemoApp.js'
+<script setup lang="ts">
+import { type App, type Component, computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import type { LocaleCode } from '@/domain/locales.ts'
+import { type DemoSeed, createDemoApp } from './createDemoApp.ts'
 
-const props = defineProps({
-  component: { type: Object, required: true },
-  seed: { type: Object, default: () => ({}) },
-  route: { type: String, default: '/' },
-  locale: { type: String, default: 'fr' },
-  componentProps: { type: Object, default: () => ({}) },
-})
-const host = ref(null)
-let demo = null
+const props = withDefaults(
+  defineProps<{
+    component: Component
+    seed?: DemoSeed
+    route?: string
+    locale?: LocaleCode
+    componentProps?: Record<string, unknown>
+  }>(),
+  { seed: () => ({}), route: '/', locale: 'fr', componentProps: () => ({}) },
+)
+// The name that the Vue compiler takes from the file.
+const name = computed(() => (props.component as { __name?: string }).__name ?? props.component.name)
+const host = ref<HTMLElement | null>(null)
+let demo: App | null = null
 let removed = false
 
 onMounted(async () => {
@@ -20,7 +26,7 @@ onMounted(async () => {
     locale: props.locale,
     props: props.componentProps,
   })
-  if (removed) return
+  if (removed || !host.value) return
   demo = app
   demo.mount(host.value)
 })
@@ -32,7 +38,7 @@ onBeforeUnmount(() => {
 
 <template>
   <div
-    :aria-label="component.__name ?? component.name"
+    :aria-label="name"
     class="relative h-[640px] w-full max-w-[360px] translate-z-0 overflow-hidden rounded-[2rem] border-[10px] border-ink bg-white text-ink shadow-xl"
   >
     <!-- translate-z-0 makes the frame the box of fixed dialogs, so they stay inside the phone. -->

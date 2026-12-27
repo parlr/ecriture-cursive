@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { storeToRefs } from 'pinia'
 import { computed } from 'vue'
 import LocaleToggle from '@/components/atoms/LocaleToggle.vue'

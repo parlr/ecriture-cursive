@@ -4,7 +4,7 @@ import { createI18n } from 'vue-banana-i18n'
 import en from '../i18n/en.json'
 import fr from '../i18n/fr.json'
 import App from './App.vue'
-import { createAppRouter } from './router.js'
+import { createAppRouter } from './router.ts'
 import { lockZoom } from './services/zoomLock.ts'
 import './main.css'
 

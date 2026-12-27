@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import { useSettingsStore } from '@/stores/settings.ts'
 import { useUsersStore } from '@/stores/users.ts'
-import { setupApp } from './testing.js'
+import { setupApp } from './testing.ts'
 import UserDialog from './UserDialog.vue'
 
 function renderDialog() {
@@ -26,7 +26,7 @@ describe('UserDialog', () => {
   it('switches to another user and closes', async () => {
     const { users, emitted } = renderDialog()
     await userEvent.click(screen.getByRole('button', { name: /Ulysse/ }))
-    expect(users.current.name).toBe('Ulysse')
+    expect(users.current?.name).toBe('Ulysse')
     expect(emitted('close')).toHaveLength(1)
   })
 
@@ -34,21 +34,21 @@ describe('UserDialog', () => {
     const { users } = renderDialog()
     await userEvent.type(screen.getByRole('textbox', { name: 'name-form-label' }), 'Noé')
     await userEvent.click(screen.getByRole('button', { name: 'user-dialog-add' }))
-    expect(users.current.name).toBe('Noé')
+    expect(users.current?.name).toBe('Noé')
   })
 
   it('opens the settings of a user with the gear', async () => {
     const { users, router, emitted } = renderDialog()
     await userEvent.click(screen.getAllByRole('button', { name: 'user-row-settings' })[0])
     await waitFor(() => expect(router.currentRoute.value.name).toBe('settings'))
-    expect(users.current.name).toBe('Ulysse')
+    expect(users.current?.name).toBe('Ulysse')
     expect(emitted('close')).toHaveLength(1)
   })
 
   it('deletes a user after typing their name', async () => {
     const { users } = renderDialog()
     await userEvent.click(screen.getAllByRole('button', { name: 'user-row-delete' })[1])
-    await userEvent.type(within(confirmDialog()).getByRole('textbox'), 'Léa')
+    await userEvent.type(within(confirmDialog()!).getByRole('textbox'), 'Léa')
     await userEvent.click(screen.getByRole('button', { name: 'delete-user-dialog-confirm' }))
     expect(users.users.map((u) => u.name)).toEqual(['Ulysse'])
     expect(confirmDialog()).not.toBeInTheDocument()
