@@ -18,7 +18,7 @@ Version 0.2.0 : l'application fonctionne (entraînement, utilisateurs, configura
 - Barre de navigation : prénom et score de l'utilisateur.
 - Langue (français, anglais) au choix, sinon celle du navigateur.
 - Configuration : ordre aléatoire ou alphabétique, seuil de réussite minimum, caractères à tracer (majuscules, minuscules, chiffres, liste modifiable), police configurable (fichier ou URL), score.
-- Score : tracés réussis du premier coup sur total de caractères.
+- Score : tracés réussis du premier coup sur total de caractères. Une lettre passée sans rien dessiner ne compte pas.
 - Page classement.
 
 ## Développement

@@ -112,5 +112,6 @@
   "app-footer-version": "v $1",
   "app-footer-changelog": "Nouveautés",
   "app-footer-author": "Fait avec 💖 par",
-  "changelog-view-entry-0-16-0": "En bas des réglages, tu vois la version de l’application. Touche « Nouveautés » pour lire ce qui change, ou le nom d’Édouard Lopez pour ouvrir son profil GitHub."
+  "changelog-view-entry-0-16-0": "En bas des réglages, tu vois la version de l’application. Touche « Nouveautés » pour lire ce qui change, ou le nom d’Édouard Lopez pour ouvrir son profil GitHub.",
+  "changelog-view-entry-0-16-1": "Passer une lettre sans rien dessiner ne change plus ton score."
 }
