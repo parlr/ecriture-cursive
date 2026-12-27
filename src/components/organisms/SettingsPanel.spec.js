@@ -66,7 +66,26 @@ describe('SettingsPanel', () => {
 
   it('previews the model font', async () => {
     renderPanel()
-    expect(await screen.findByText('font-preview-sample')).toBeInTheDocument()
+    expect(await screen.findByDisplayValue('font-preview-sample')).toBeInTheDocument()
+  })
+
+  it('fills the preview with the characters of the child', async () => {
+    renderPanel()
+    useSettingsStore().setCharacters('éß')
+    await userEvent.click(await screen.findByRole('button', { name: 'font-preview-characters' }))
+    expect(screen.getByRole('textbox', { name: 'font-preview-label' })).toHaveValue('éß')
+  })
+
+  it('comes back to an address after a tap on Marelle', async () => {
+    renderPanel()
+    tryFont.mockResolvedValue('family')
+    const settings = useSettingsStore()
+    settings.useFontUrl('https://example.org/f.woff2')
+    await userEvent.click(screen.getByRole('button', { name: 'font-picker-default' }))
+    expect(settings.font.source).toBe('default')
+    await userEvent.click(screen.getByRole('button', { name: 'font-picker-url' }))
+    await flushPromises()
+    expect(settings.font.url).toBe('https://example.org/f.woff2')
   })
 
   describe('with a font from a web address', () => {
@@ -79,7 +98,7 @@ describe('SettingsPanel', () => {
 
     async function apply() {
       renderPanel()
-      await userEvent.selectOptions(screen.getByRole('combobox', { name: 'font-picker-source' }), 'url')
+      await userEvent.click(screen.getByRole('button', { name: 'font-picker-url' }))
       await userEvent.type(screen.getByRole('textbox', { name: 'font-picker-url-placeholder' }), ADDRESS)
       await userEvent.click(screen.getByRole('button', { name: 'font-picker-apply' }))
     }
@@ -98,6 +117,14 @@ describe('SettingsPanel', () => {
       fail(new Error())
       await flushPromises()
       expect(screen.getByRole('alert')).toHaveTextContent('font-preview-error')
+      expect(useSettingsStore().font).toEqual({ source: 'default' })
+    })
+
+    it('is forgotten when another pill is tapped meanwhile', async () => {
+      await apply()
+      await userEvent.click(screen.getByRole('button', { name: 'font-picker-default' }))
+      arrive()
+      await flushPromises()
       expect(useSettingsStore().font).toEqual({ source: 'default' })
     })
 

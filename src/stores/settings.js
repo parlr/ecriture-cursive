@@ -7,6 +7,7 @@ import {
   toggleGroup as toggleGroupIn,
 } from '../domain/characters.js'
 import { isThemeColor, themeColor } from '../domain/colors.js'
+import { activeFont } from '../domain/fonts.js'
 import { resolveLocale } from '../domain/locales.js'
 import { clampThreshold } from '../domain/threshold.js'
 import { forgetUser, readSettings, settingsFor, updateFor } from '../domain/userSettings.js'
@@ -31,13 +32,19 @@ export const useSettingsStore = defineStore('settings', () => {
   const groups = computed(() =>
     Object.fromEntries(Object.keys(CHARACTER_GROUPS).map((g) => [g, hasGroup(characters.value, g)])),
   )
+
+  const savedFont = field('font')
+  const font = computed(() => activeFont(savedFont.value))
+  const fontAddress = computed(() => savedFont.value.address ?? '')
+
   const locale = field('locale')
   const activeLocale = computed(() => resolveLocale(locale.value, globalThis.navigator?.language))
 
   return {
     order: field('order'),
     characters,
-    font: field('font'),
+    font,
+    fontAddress,
     threshold: field('threshold'),
     locale,
     color: computed(() => themeColor(current.value.color)),
@@ -51,8 +58,7 @@ export const useSettingsStore = defineStore('settings', () => {
     setThreshold: (percent) => update({ threshold: clampThreshold(percent) }),
     setLocale: (code) => update({ locale: code }),
     setColor: (color) => isThemeColor(color) && update({ color }),
-    useDefaultFont: () => update({ font: { source: 'default' } }),
-    useFontUrl: (url) => update({ font: { source: 'url', url: url.trim() } }),
-    useFontFile: (name, url) => update({ font: { source: 'file', name, url } }),
+    useDefaultFont: () => update({ font: { source: 'default', address: fontAddress.value } }),
+    useFontUrl: (url) => update({ font: { source: 'url', address: url.trim() } }),
   }
 })

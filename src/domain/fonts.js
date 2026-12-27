@@ -13,6 +13,16 @@ import { scriptOf } from './scripts.js'
 export const FONT_FILES = { marelleLignes, marelle, han, kana, hangul }
 
 const NOTO_SERIF = { han, kana, hangul }
+const ALL_NOTO_SERIF = Object.values(NOTO_SERIF)
+
+/** What is saved: the source in use, and the last web address, kept while the default font is used. */
+export const DEFAULT_FONT = { source: 'default', address: '' }
+
+/** The font to draw with: the default one when there is no address. */
+export function activeFont({ source, address }) {
+  if (source === 'url' && address) return { source, url: address }
+  return { source: 'default' }
+}
 
 /**
  * The display font is what the child sees; the mask font is what the tracing is graded against.
@@ -29,4 +39,11 @@ export function modelFontUrls(font, character = '') {
   const own = noto ? { display: noto, mask: noto } : { display: marelleLignes, mask: marelle }
   if (font.source === 'default') return own
   return { display: font.url, mask: font.url, ...(noto && { missing: noto }), backup: own }
+}
+
+/** Like `modelFontUrls`, for a text that can mix scripts: all of Noto Serif completes the font. */
+export function previewFontUrls(font) {
+  const { backup, ...urls } = modelFontUrls(font)
+  const complete = (fonts) => ({ ...fonts, missing: ALL_NOTO_SERIF })
+  return { ...complete(urls), ...(backup && { backup: complete(backup) }) }
 }

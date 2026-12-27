@@ -36,7 +36,7 @@ import TracingBoard from '@/components/organisms/TracingBoard.vue'
 import UserDialog from '@/components/organisms/UserDialog.vue'
 import WelcomeDialog from '@/components/organisms/WelcomeDialog.vue'
 import { DEFAULT_COLOR, THEME_COLORS } from '@/domain/colors.js'
-import { modelFontUrls } from '@/domain/fonts.js'
+import { modelFontUrls, previewFontUrls } from '@/domain/fonts.js'
 import { LOCALES } from '@/domain/locales.js'
 import { useSettingsStore } from '@/stores/settings.js'
 import App from '@/App.vue'
@@ -54,6 +54,7 @@ const orders = [
 ]
 const fonts = modelFontUrls({ source: 'default' })
 const hanziFonts = modelFontUrls({ source: 'default' }, '愛')
+const previewFonts = previewFontUrls({ source: 'default' })
 const lastScore = ref(null)
 const threshold = ref(95)
 const locale = ref('fr')
@@ -127,8 +128,8 @@ const screens = [
       </article>
       <article class="grid gap-2">
         <h3 class="font-semibold">FontPreview</h3>
-        <p class="text-sm text-muted">Sample text in the chosen font, under the font picker.</p>
-        <FontPreview :fonts="fonts" />
+        <p class="text-sm text-muted">Editable text in the chosen font, to check the characters it supports. The button fills in the child's characters.</p>
+        <FontPreview :fonts="previewFonts" characters="abcé水あㄱ" />
       </article>
       <article class="grid gap-2">
         <h3 class="font-semibold">FullscreenButton</h3>
@@ -208,10 +209,11 @@ const screens = [
       </article>
       <article class="grid gap-2">
         <h3 class="font-semibold">ToggleChip</h3>
-        <p class="text-sm text-muted">On or off option. The lighter secondary tone is for other scripts.</p>
-        <div class="flex gap-2">
+        <p class="text-sm text-muted">On or off option, with an optional icon. The lighter secondary tone is for other scripts.</p>
+        <div class="flex flex-wrap gap-2">
           <ToggleChip label-key="character-picker-uppercase" :pressed="true" />
           <ToggleChip label-key="character-picker-digits" :pressed="false" />
+          <ToggleChip label-key="font-picker-url" icon="web" :pressed="false" />
           <ToggleChip label-key="character-picker-hangul" tone="secondary" :pressed="true" />
           <ToggleChip label-key="character-picker-chinese" tone="secondary" :pressed="false" />
         </div>
@@ -255,9 +257,9 @@ const screens = [
       </article>
       <article class="grid gap-2">
         <h3 class="font-semibold">FontPicker</h3>
-        <p class="text-sm text-muted">Default font, a file or a web address.</p>
-        <FontPicker :font="{ source: 'default' }" />
-        <FontPicker :font="{ source: 'url', url: 'https://example.org/font.woff2' }" />
+        <p class="text-sm text-muted">Default font or a web address. The last address stays saved.</p>
+        <FontPicker source="default" />
+        <FontPicker source="url" address="https://example.org/font.woff2" />
       </article>
       <article class="grid gap-2">
         <h3 class="font-semibold">LeaderboardRow</h3>

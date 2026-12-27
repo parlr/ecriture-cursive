@@ -46,12 +46,10 @@
   "character-picker-list": "Character list",
   "character-picker-hint": "Edit the list freely, for example “é à ç”.",
   "font-picker-source": "Font source",
-  "font-picker-default": "Marelle LIGNES (default)",
-  "font-picker-file": "File…",
-  "font-picker-url": "Web address…",
+  "font-picker-default": "Marelle",
+  "font-picker-url": "Web",
   "font-picker-url-placeholder": "https://…/font.woff2",
   "font-picker-apply": "Apply",
-  "font-picker-current-file": "Current file: $1",
   "leaderboard-view-title": "Leaderboard",
   "leaderboard-empty": "Nobody has played yet.",
   "leaderboard-rule": "Whoever gets it right on the first try most often wins. On a tie, whoever wrote more goes first.",
@@ -79,6 +77,9 @@
   "settings-panel-color": "Color",
   "color-swatches-label": "Interface color",
   "font-preview-sample": "The cat writes 123",
+  "font-preview-label": "Test text",
+  "font-preview-hint": "Type or paste a text to see if the font has every character.",
+  "font-preview-characters": "Try the characters to write",
   "font-preview-error": "This font does not work. The app keeps the one before.",
   "font-preview-loading": "The font is loading",
   "changelog-view-entry-0-5-0": "Each child has their own settings: characters, font, threshold, language and color. A preview shows the chosen font.",
@@ -105,5 +106,6 @@
   "changelog-view-entry-0-12-0": "Try other scripts: Chinese, hiragana, katakana and Korean. Each character is written in a 田 grid, with a font that loads only when needed.",
   "changelog-view-entry-0-13-0": "Your drawing waits for you: open the settings or the leaderboard, come back, and carry on where you left off.",
   "changelog-view-entry-0-13-1": "Chinese, Japanese and Korean characters are drawn with a thinner line, and must be followed more closely to score 100%.",
-  "changelog-view-entry-0-13-2": "The letter shows only once its font is ready, never in another font first. The settings check that your own font works before using it."
+  "changelog-view-entry-0-13-2": "The letter shows only once its font is ready, never in another font first. The settings check that your own font works before using it.",
+  "changelog-view-entry-0-14-0": "Pick the font with two buttons, Marelle or Web: the app keeps your last address. Font files are no longer possible. The preview is editable: paste a text to check the characters of a font."
 }

@@ -1,58 +1,61 @@
 <script setup>
-import { ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import BaseButton from '@/components/atoms/BaseButton.vue'
 import BaseInput from '@/components/atoms/BaseInput.vue'
+import ToggleChip from '@/components/atoms/ToggleChip.vue'
 
-const props = defineProps({ font: { type: Object, required: true } })
-const emit = defineEmits(['use-default', 'use-url', 'use-file'])
+const props = defineProps({
+  source: { type: String, required: true, validator: (s) => ['default', 'url'].includes(s) },
+  // The last web address, which comes back in one tap while the default font is used.
+  address: { type: String, default: '' },
+})
+const emit = defineEmits(['use-default', 'use-url'])
 
-const source = ref(props.font.source)
-const url = ref(props.font.source === 'url' ? props.font.url : '')
+const SOURCES = [
+  { value: 'default', labelKey: 'font-picker-default', icon: 'signature' },
+  { value: 'url', labelKey: 'font-picker-url', icon: 'web' },
+]
+
+const typedAddress = ref('')
+// The field also shows before any address is saved, while the previous font stays in use.
+const isAskingAddress = ref(false)
+const showsAddress = computed(() => isAskingAddress.value || props.source === 'url')
+
 // The font changes from outside too, such as when another child is chosen.
 watch(
-  () => props.font,
-  (font) => {
-    source.value = font.source
-    url.value = font.source === 'url' ? font.url : ''
+  () => [props.source, props.address],
+  () => {
+    typedAddress.value = props.address
+    isAskingAddress.value = false
   },
+  { immediate: true },
 )
 
-function changeSource() {
-  if (source.value === 'default') emit('use-default')
+function pick(source) {
+  isAskingAddress.value = source === 'url'
+  if (source === 'url') applyAddress()
+  else emit('use-default')
 }
 
-function readFile(event) {
-  const [file] = event.target.files
-  if (!file) return
-  const reader = new FileReader()
-  reader.onload = () => emit('use-file', file.name, reader.result)
-  reader.readAsDataURL(file)
+function applyAddress() {
+  if (typedAddress.value.trim()) emit('use-url', typedAddress.value)
 }
 </script>
 
 <template>
-  <div class="grid gap-2">
-    <select
-      v-model="source"
-      :aria-label="$i18n('font-picker-source')"
-      class="min-h-11 w-full rounded-xl border-2 border-line bg-white px-3 text-base text-ink focus-visible:outline-3 focus-visible:outline-accent"
-      @change="changeSource"
-    >
-      <option value="default">{{ $i18n('font-picker-default') }}</option>
-      <option value="file">{{ $i18n('font-picker-file') }}</option>
-      <option value="url">{{ $i18n('font-picker-url') }}</option>
-    </select>
-    <label v-if="source === 'file'" class="grid gap-1 text-sm text-muted">
-      <span v-if="font.source === 'file'">{{ $i18n('font-picker-current-file', font.name) }}</span>
-      <input
-        type="file"
-        accept=".woff2,.woff,.ttf,.otf,font/*"
-        class="min-h-11 text-base text-ink file:mr-3 file:min-h-11 file:rounded-xl file:border-0 file:bg-primary file:px-4 file:font-bold file:text-white"
-        @change="readFile"
+  <div class="grid gap-3">
+    <div role="group" :aria-label="$i18n('font-picker-source')" class="flex flex-wrap gap-2">
+      <ToggleChip
+        v-for="option in SOURCES"
+        :key="option.value"
+        :label-key="option.labelKey"
+        :icon="option.icon"
+        :pressed="source === option.value"
+        @toggle="pick(option.value)"
       />
-    </label>
-    <form v-if="source === 'url'" class="flex gap-2" @submit.prevent="emit('use-url', url)">
-      <BaseInput v-model="url" type="url" label-key="font-picker-url-placeholder" />
+    </div>
+    <form v-if="showsAddress" class="flex gap-2" @submit.prevent="applyAddress">
+      <BaseInput v-model="typedAddress" type="url" label-key="font-picker-url-placeholder" />
       <BaseButton type="submit" label-key="font-picker-apply" class="shrink-0" />
     </form>
   </div>

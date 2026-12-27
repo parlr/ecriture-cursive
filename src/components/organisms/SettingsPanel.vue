@@ -13,14 +13,14 @@ import FontPicker from '@/components/molecules/FontPicker.vue'
 import NameForm from '@/components/molecules/NameForm.vue'
 import { useFontTrial } from '@/composables/useFontTrial.js'
 import { THEME_COLORS } from '@/domain/colors.js'
-import { modelFontUrls } from '@/domain/fonts.js'
+import { previewFontUrls } from '@/domain/fonts.js'
 import { LOCALES } from '@/domain/locales.js'
 import { MAX_THRESHOLD, MIN_THRESHOLD } from '@/domain/threshold.js'
 import { useSettingsStore } from '@/stores/settings.js'
 import { useUsersStore } from '@/stores/users.js'
 
 const settings = useSettingsStore()
-const { characters, groups, font } = storeToRefs(settings)
+const { characters, groups, font, fontAddress } = storeToRefs(settings)
 const users = useUsersStore()
 const { current } = storeToRefs(users)
 
@@ -30,10 +30,9 @@ const color = computed({ get: () => settings.color, set: settings.setColor })
 const locale = computed({ get: () => settings.activeLocale, set: settings.setLocale })
 
 // A custom font is tried here first, so a wrong address never reaches practice.
-const previewFonts = computed(() => modelFontUrls(font.value))
+const previewFonts = computed(() => previewFontUrls(font.value))
 const { isLoading, hasFailed, tryThen, cancel } = useFontTrial()
 const useFontUrl = (url) => tryThen(url.trim(), () => settings.useFontUrl(url))
-const useFontFile = (name, data) => tryThen(data, () => settings.useFontFile(name, data))
 function useDefaultFont() {
   cancel()
   settings.useDefaultFont()
@@ -83,12 +82,20 @@ const ORDERS = [
     <section class="rounded-2xl bg-soft p-4">
       <h2 class="mb-2 font-extrabold">{{ $i18n('settings-panel-font') }}</h2>
       <FontPicker
-        :font="font"
+        :source="font.source"
+        :address="fontAddress"
         @use-default="useDefaultFont"
         @use-url="useFontUrl"
-        @use-file="useFontFile"
       />
-      <FontPreview data-test="font-preview" :fonts="previewFonts" :is-loading="isLoading" :has-failed="hasFailed" />
+      <FontPreview
+        :key="current?.id"
+        data-test="font-preview"
+        class="mt-3"
+        :fonts="previewFonts"
+        :characters="characters"
+        :is-loading="isLoading"
+        :has-failed="hasFailed"
+      />
     </section>
     <section class="rounded-2xl bg-soft p-4">
       <h2 class="mb-2 font-extrabold">{{ $i18n('settings-panel-color') }}</h2>

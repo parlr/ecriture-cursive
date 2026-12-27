@@ -46,12 +46,10 @@
   "character-picker-list": "Accessible label of the editable character list.",
   "character-picker-hint": "Help text under the character list.",
   "font-picker-source": "Accessible label of the font source menu.",
-  "font-picker-default": "Default font option. Marelle LIGNES is a font name.",
-  "font-picker-file": "Option to load a font file.",
-  "font-picker-url": "Option to load a font from a URL.",
+  "font-picker-default": "Pill: use the default font. Marelle is the name of the font. Keep it short.",
+  "font-picker-url": "Pill: use a font from a web address. Keep it short.",
   "font-picker-url-placeholder": "Placeholder of the font URL field.",
   "font-picker-apply": "Button that applies the font URL.",
-  "font-picker-current-file": "Name of the loaded font file. $1: file name.",
   "leaderboard-view-title": "Title of the leaderboard page.",
   "leaderboard-empty": "Shown when there is no user.",
   "leaderboard-rule": "Explains the ranking rule.",
@@ -79,6 +77,9 @@
   "settings-panel-color": "Title of the theme color section in SettingsPanel.",
   "color-swatches-label": "Accessible name of the ColorSwatches radio group.",
   "font-preview-sample": "Short sample text shown in the model font, under the font picker.",
+  "font-preview-label": "Accessible label of the editable font preview.",
+  "font-preview-hint": "Hint under the editable font preview.",
+  "font-preview-characters": "Button under the font preview: fills it with the characters the child practises, those of settings-panel-characters.",
   "font-preview-error": "Shown above the font preview when a custom font cannot be used: the font already in use stays.",
   "font-preview-loading": "Accessible label of the spinner shown while the font of the preview loads.",
   "changelog-view-entry-0-5-0": "Changelog entry for version 0.5.0: per-child settings, colour picker and font preview.",
@@ -105,5 +106,6 @@
   "changelog-view-entry-0-12-0": "Changelog entry for version 0.12.0: Chinese, Japanese and Korean character sets, 田 practice grid, fonts loaded on demand.",
   "changelog-view-entry-0-13-0": "Changelog entry for version 0.13.0: the practice screen keeps its character and drawing during a visit to another screen.",
   "changelog-view-entry-0-13-1": "Changelog entry for version 0.13.1: thinner pen and stricter score for Chinese, Japanese and Korean characters.",
-  "changelog-view-entry-0-13-2": "Changelog entry for version 0.13.2: no letter before its font is ready; the settings check a custom font before using it."
+  "changelog-view-entry-0-13-2": "Changelog entry for version 0.13.2: no letter before its font is ready; the settings check a custom font before using it.",
+  "changelog-view-entry-0-14-0": "Changelog entry for version 0.14.0: font source pills, saved address, no more font file upload, editable font preview."
 }
