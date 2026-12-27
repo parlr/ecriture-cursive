@@ -1,10 +1,10 @@
 <script setup>
-import { onActivated, onBeforeUnmount, onDeactivated, onMounted, ref, shallowRef, watch } from 'vue'
+import { onActivated, onBeforeUnmount, onDeactivated, onMounted, ref, watch } from 'vue'
+import { useModelFonts } from '@/composables/useModelFonts.js'
 import { DEFAULT_CHARACTERS } from '@/domain/characters.js'
 import { EM_SQUARE, alphaMask, glyphLayout, maskOutline, penFor, practiceGrid, sideSpaces } from '@/domain/glyph.js'
 import { isSquareScript } from '@/domain/scripts.js'
 import { compareMasks } from '@/domain/similarity.js'
-import { loadModelFonts } from '@/services/fontFaces.js'
 
 const props = defineProps({
   character: { type: String, required: true },
@@ -23,7 +23,8 @@ const MEASURE_SIZE = 100
 const frame = ref(null)
 const modelCanvas = ref(null)
 const drawCanvas = ref(null)
-const loadedFonts = shallowRef({ display: 'cursive', mask: 'cursive' })
+// Null until the fonts are ready: no letter is drawn before.
+const loadedFonts = useModelFonts(() => props.fonts)
 let layout = null
 let size = { width: 0, height: 0 }
 // Each stroke is the list of points from finger down to finger up, so the last one can be undone.
@@ -116,6 +117,7 @@ function relayout(from, to) {
 }
 
 function render() {
+  if (!loadedFonts.value) return
   // Off the page, the frame has no size: the ink keeps its last layout until the child returns.
   if (!frame.value?.isConnected) return
   const { width, height } = frame.value.getBoundingClientRect()
@@ -138,11 +140,6 @@ function render() {
   }
   // A stroke in progress goes on: redraw leaves its path open for the next point.
   redraw()
-}
-
-async function loadFonts() {
-  loadedFonts.value = await loadModelFonts(props.fonts)
-  render()
 }
 
 function grade() {
@@ -237,7 +234,7 @@ function clear() {
 defineExpose({ clear, check, undo })
 
 onMounted(() => {
-  loadFonts()
+  render()
   if (typeof ResizeObserver !== 'undefined') {
     observer = new ResizeObserver(render)
     observer.observe(frame.value)
@@ -247,7 +244,7 @@ onBeforeUnmount(() => observer?.disconnect())
 onActivated(render)
 // The finger can no longer be followed once the board leaves the page.
 onDeactivated(finishStroke)
-watch(() => [props.fonts.display, props.fonts.mask, props.fonts.missing], loadFonts)
+watch(loadedFonts, render)
 watch(
   () => props.ink,
   (ink) => {

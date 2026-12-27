@@ -11,7 +11,7 @@ const timeout = (ms) =>
   new Promise((_, reject) => setTimeout(() => reject(new Error('The font took too long to load')), ms))
 
 /** Loads a font once and returns the CSS family name to draw with. */
-export function loadFontFace(url) {
+function loadFontFace(url) {
   if (typeof FontFace === 'undefined') return Promise.resolve('cursive')
   if (!loaded.has(url)) {
     const family = `model-font-${familyCount++}`
