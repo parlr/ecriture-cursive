@@ -1,7 +1,10 @@
 import { DEFAULT_THRESHOLD, toRatio } from './threshold.js'
 
+/** `traced`: the child has drawn on the current character, even if the ink is gone since. */
+const FRESH_START = { attempt: 1, status: 'tracing', score: null, traced: false }
+
 export function createPractice(queue) {
-  return { queue, index: 0, attempt: 1, status: 'tracing', score: null }
+  return { queue, index: 0, ...FRESH_START }
 }
 
 export const currentCharacter = (p) => p.queue[p.index]
@@ -22,22 +25,23 @@ export function retry(p) {
 
 /** A new stroke after a failed check allows another check, in the same attempt. */
 export function addStroke(p) {
-  if (p.status !== 'failed') return p
-  return { ...p, status: 'tracing', score: null }
+  if (p.status === 'success') return p
+  return { ...p, status: 'tracing', score: null, traced: true }
 }
 
 export function nextCharacter(p) {
-  return { ...p, index: (p.index + 1) % p.queue.length, attempt: 1, status: 'tracing', score: null }
+  return { ...p, index: (p.index + 1) % p.queue.length, ...FRESH_START }
 }
 
+/** A character skipped without drawing on it gives no result, so it does not count in the score. */
 export function skip(p) {
-  return { practice: nextCharacter(p), result: { firstTry: false } }
+  return { practice: nextCharacter(p), result: p.traced ? { firstTry: false } : null }
 }
 
 /** Goes straight to the character at `index`, as a fresh first attempt. */
 export function jumpTo(p, index) {
   if (index < 0 || index >= p.queue.length) return p
-  return { ...p, index, attempt: 1, status: 'tracing', score: null }
+  return { ...p, index, ...FRESH_START }
 }
 
 /** Undoing a stroke after a failed check allows another check while some ink is left, in the same attempt. */

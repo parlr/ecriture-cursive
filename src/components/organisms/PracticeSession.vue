@@ -113,7 +113,7 @@ function pick(index) {
 
 function skip() {
   const { practice: updated, result } = skipCharacter(practice.value)
-  users.recordResult(result)
+  if (result) users.recordResult(result)
   moveOn(updated)
 }
 </script>

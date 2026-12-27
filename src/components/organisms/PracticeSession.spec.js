@@ -91,11 +91,19 @@ describe('PracticeSession', () => {
     expect(users.current).toMatchObject({ firstTry: 0, total: 1 })
   })
 
-  it('skips a character and counts it', async () => {
+  it('skips a character without counting it when nothing was drawn', async () => {
     const { users } = renderSession()
     await userEvent.click(button('skip'))
     expect(screen.getByTestId('board')).toHaveTextContent('b')
-    expect(users.current.total).toBe(1)
+    expect(users.current).toMatchObject({ firstTry: 0, total: 0 })
+  })
+
+  it('counts a skipped character once something was drawn', async () => {
+    const { users } = renderSession()
+    await boardSays('stroke')
+    await userEvent.click(button('skip'))
+    expect(screen.getByTestId('board')).toHaveTextContent('b')
+    expect(users.current).toMatchObject({ firstTry: 0, total: 1 })
   })
 
   it('asks to write the character, named in uppercase', () => {

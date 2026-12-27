@@ -112,5 +112,6 @@
   "app-footer-version": "Short version of the app, at the bottom of the settings. $1: version number, such as 0.16.0.",
   "app-footer-changelog": "Link after app-footer-version: opens the changelog page.",
   "app-footer-author": "Credit at the bottom of the settings. The author's name follows it, as a link to the GitHub profile.",
-  "changelog-view-entry-0-16-0": "Changelog entry for version 0.16.0: app version, changelog link and author's GitHub profile at the bottom of the settings."
+  "changelog-view-entry-0-16-0": "Changelog entry for version 0.16.0: app version, changelog link and author's GitHub profile at the bottom of the settings.",
+  "changelog-view-entry-0-16-1": "Changelog entry for version 0.16.1: a character skipped without any drawing no longer counts in the score."
 }

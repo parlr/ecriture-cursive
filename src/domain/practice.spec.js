@@ -49,10 +49,35 @@ describe('practice', () => {
     expect(currentCharacter(p)).toBe('a')
   })
 
-  it('skips a character and reports it as missed', () => {
+})
+
+describe('skip', () => {
+  const start = () => createPractice(['a', 'b', 'c'])
+
+  it('moves on without a result when nothing was drawn', () => {
     const { practice, result } = skip(start())
     expect(currentCharacter(practice)).toBe('b')
+    expect(result).toBeNull()
+  })
+
+  it('reports a character that was drawn as missed', () => {
+    const { practice, result } = skip(addStroke(start()))
+    expect(currentCharacter(practice)).toBe('b')
     expect(result).toEqual({ firstTry: false })
+  })
+
+  it('still reports it as missed once the drawing was cleared', () => {
+    expect(skip(retry(addStroke(start()))).result).toEqual({ firstTry: false })
+  })
+
+  it('has no result after clearing a board that was already blank', () => {
+    expect(skip(retry(start())).result).toBeNull()
+  })
+
+  it('forgets the drawing of the previous character', () => {
+    const drawn = addStroke(start())
+    expect(skip(nextCharacter(drawn)).result).toBeNull()
+    expect(skip(jumpTo(drawn, 2)).result).toBeNull()
   })
 })
 
