@@ -15,9 +15,8 @@ import PracticePrompt from '@/components/atoms/PracticePrompt.vue'
 import ProgressBar from '@/components/atoms/ProgressBar.vue'
 import ResultBadge from '@/components/atoms/ResultBadge.vue'
 import ScorePill from '@/components/atoms/ScorePill.vue'
-import SegmentedControl from '@/components/atoms/SegmentedControl.vue'
 import SparkleBurst from '@/components/atoms/SparkleBurst.vue'
-import ToggleChip from '@/components/atoms/ToggleChip.vue'
+import ToggleGroup from '@/components/atoms/ToggleGroup.vue'
 import UserAvatar from '@/components/atoms/UserAvatar.vue'
 import CharacterDialog from '@/components/molecules/CharacterDialog.vue'
 import CharacterPicker from '@/components/molecules/CharacterPicker.vue'
@@ -35,6 +34,7 @@ import TopBar from '@/components/organisms/TopBar.vue'
 import TracingBoard from '@/components/organisms/TracingBoard.vue'
 import UserDialog from '@/components/organisms/UserDialog.vue'
 import WelcomeDialog from '@/components/organisms/WelcomeDialog.vue'
+import { PRIMARY_GROUPS, SECONDARY_GROUPS } from '@/domain/characters.js'
 import { DEFAULT_COLOR, THEME_COLORS } from '@/domain/colors.js'
 import { modelFontUrls, previewFontUrls } from '@/domain/fonts.js'
 import { LOCALES } from '@/domain/locales.js'
@@ -52,6 +52,9 @@ const orders = [
   { value: 'alphabetical', labelKey: 'settings-panel-alphabetical' },
   { value: 'random', labelKey: 'settings-panel-random' },
 ]
+const toOption = (group) => ({ value: group, labelKey: `character-picker-${group}` })
+const letterSets = PRIMARY_GROUPS.map(toOption)
+const scripts = SECONDARY_GROUPS.map(toOption)
 const fonts = modelFontUrls({ source: 'default' })
 const hanziFonts = modelFontUrls({ source: 'default' }, '愛')
 const previewFonts = previewFontUrls({ source: 'default' })
@@ -195,11 +198,6 @@ const screens = [
         </div>
       </article>
       <article class="grid gap-2">
-        <h3 class="font-semibold">SegmentedControl</h3>
-        <p class="text-sm text-muted">Choice between a few options.</p>
-        <div class="rounded-xl bg-soft p-2"><SegmentedControl v-model="order" :options="orders" /></div>
-      </article>
-      <article class="grid gap-2">
         <h3 class="font-semibold">SparkleBurst</h3>
         <p class="text-sm text-muted">Golden sparkles around a held button. Hidden when the device asks for reduced motion.</p>
         <div class="relative grid h-56 place-items-center rounded-xl bg-soft">
@@ -208,14 +206,12 @@ const screens = [
         </div>
       </article>
       <article class="grid gap-2">
-        <h3 class="font-semibold">ToggleChip</h3>
-        <p class="text-sm text-muted">On or off option, with an optional icon. The lighter secondary tone is for other scripts.</p>
-        <div class="flex flex-wrap gap-2">
-          <ToggleChip label-key="character-picker-uppercase" :pressed="true" />
-          <ToggleChip label-key="character-picker-digits" :pressed="false" />
-          <ToggleChip label-key="font-picker-url" icon="web" :pressed="false" />
-          <ToggleChip label-key="character-picker-hangul" tone="secondary" :pressed="true" />
-          <ToggleChip label-key="character-picker-chinese" tone="secondary" :pressed="false" />
+        <h3 class="font-semibold">ToggleGroup</h3>
+        <p class="text-sm text-muted">Joined toggle buttons, for one choice or several. A button in use stays pushed in. The lighter secondary tone is for other scripts.</p>
+        <div class="grid gap-3 rounded-xl bg-soft p-3">
+          <ToggleGroup label-key="settings-panel-order" :options="orders" :pressed="[order]" @toggle="order = $event" />
+          <ToggleGroup label-key="settings-panel-characters" :options="letterSets" :pressed="['uppercase', 'lowercase']" />
+          <ToggleGroup label-key="character-picker-scripts" tone="secondary" :options="scripts" :pressed="['hiragana']" />
         </div>
       </article>
       <article class="grid gap-2">

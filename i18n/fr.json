@@ -107,5 +107,6 @@
   "changelog-view-entry-0-13-0": "Ton dessin t’attend : ouvre les réglages ou le classement, reviens, et continue là où tu en étais.",
   "changelog-view-entry-0-13-1": "Les signes chinois, japonais et coréens s’écrivent avec un trait plus fin, et il faut les suivre de plus près pour avoir 100 %.",
   "changelog-view-entry-0-13-2": "La lettre s’affiche seulement quand sa police est prête, jamais dans une autre police avant. Les réglages vérifient que ta police marche avant de l’utiliser.",
-  "changelog-view-entry-0-14-0": "La police se choisit avec deux boutons, Marelle ou Web, et l’application garde ta dernière adresse. On n’envoie plus de fichier de police. L’aperçu se modifie : colle un texte pour vérifier les signes d’une police."
+  "changelog-view-entry-0-14-0": "La police se choisit avec deux boutons, Marelle ou Web, et l’application garde ta dernière adresse. On n’envoie plus de fichier de police. L’aperçu se modifie : colle un texte pour vérifier les signes d’une police.",
+  "changelog-view-entry-0-15-0": "Les boutons d’un même réglage sont maintenant collés. Ceux qui sont choisis restent enfoncés, comme les touches d’un piano."
 }

@@ -107,5 +107,6 @@
   "changelog-view-entry-0-13-0": "Your drawing waits for you: open the settings or the leaderboard, come back, and carry on where you left off.",
   "changelog-view-entry-0-13-1": "Chinese, Japanese and Korean characters are drawn with a thinner line, and must be followed more closely to score 100%.",
   "changelog-view-entry-0-13-2": "The letter shows only once its font is ready, never in another font first. The settings check that your own font works before using it.",
-  "changelog-view-entry-0-14-0": "Pick the font with two buttons, Marelle or Web: the app keeps your last address. Font files are no longer possible. The preview is editable: paste a text to check the characters of a font."
+  "changelog-view-entry-0-14-0": "Pick the font with two buttons, Marelle or Web: the app keeps your last address. Font files are no longer possible. The preview is editable: paste a text to check the characters of a font.",
+  "changelog-view-entry-0-15-0": "The buttons of one setting are now joined. The ones in use stay pushed in, like piano keys."
 }

@@ -79,7 +79,7 @@ const locale = computed({ get: () => settings.activeLocale, set: settings.setLoc
         />
       </ul>
       <NameForm ref="addForm" data-test="add-user" submit-key="user-dialog-add" clear-on-submit @submit="add" />
-      <LocaleToggle v-model="locale" :locales="LOCALES" class="justify-center" />
+      <LocaleToggle v-model="locale" :locales="LOCALES" />
       <p class="text-sm text-muted">{{ $i18n('user-dialog-hint') }}</p>
     </div>
     <DeleteUserDialog v-if="deleting" :name="deleting.name" @confirm="remove" @cancel="deleting = null" />

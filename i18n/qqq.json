@@ -107,5 +107,6 @@
   "changelog-view-entry-0-13-0": "Changelog entry for version 0.13.0: the practice screen keeps its character and drawing during a visit to another screen.",
   "changelog-view-entry-0-13-1": "Changelog entry for version 0.13.1: thinner pen and stricter score for Chinese, Japanese and Korean characters.",
   "changelog-view-entry-0-13-2": "Changelog entry for version 0.13.2: no letter before its font is ready; the settings check a custom font before using it.",
-  "changelog-view-entry-0-14-0": "Changelog entry for version 0.14.0: font source pills, saved address, no more font file upload, editable font preview."
+  "changelog-view-entry-0-14-0": "Changelog entry for version 0.14.0: font source pills, saved address, no more font file upload, editable font preview.",
+  "changelog-view-entry-0-15-0": "Changelog entry for version 0.15.0: joined toggle buttons in the settings and dialogs; the selected ones stay pushed in."
 }
