@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { DEFAULT_THRESHOLD, MAX_THRESHOLD, MIN_THRESHOLD, clampThreshold, toRatio } from './threshold.js'
+import { DEFAULT_THRESHOLD, MAX_THRESHOLD, MIN_THRESHOLD, clampThreshold, toRatio } from './threshold.ts'
 
 describe('threshold', () => {
   it('defaults to 95 % and ranges from 80 % to 99 %', () => {

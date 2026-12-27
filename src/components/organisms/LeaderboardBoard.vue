@@ -3,7 +3,7 @@ import { storeToRefs } from 'pinia'
 import { computed } from 'vue'
 import UserAvatar from '@/components/atoms/UserAvatar.vue'
 import LeaderboardRow from '@/components/molecules/LeaderboardRow.vue'
-import { rankUsers } from '@/domain/ranking.js'
+import { rankUsers } from '@/domain/ranking.ts'
 import { useUsersStore } from '@/stores/users.js'
 
 const { users, currentId } = storeToRefs(useUsersStore())

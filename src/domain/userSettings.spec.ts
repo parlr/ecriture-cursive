@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { DEFAULT_CHARACTERS } from './characters.js'
-import { DEFAULT_SETTINGS, forgetUser, readSettings, settingsFor, updateFor } from './userSettings.js'
+import { DEFAULT_CHARACTERS } from './characters.ts'
+import { DEFAULT_SETTINGS, forgetUser, readSettings, settingsFor, updateFor } from './userSettings.ts'
 
 describe('user settings', () => {
   it('start from the defaults', () => {

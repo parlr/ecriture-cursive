@@ -1,6 +1,6 @@
 import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { DEFAULT_CHARACTERS } from '../domain/characters.js'
+import { DEFAULT_CHARACTERS } from '../domain/characters.ts'
 import { useSettingsStore } from './settings.js'
 import { useUsersStore } from './users.js'
 

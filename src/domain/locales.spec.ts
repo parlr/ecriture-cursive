@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { LOCALES, resolveLocale } from './locales.js'
+import { LOCALES, resolveLocale } from './locales.ts'
 
 describe('locales', () => {
   it('offers French and English with their flags', () => {

@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { activeFont, FONT_FILES, modelFontUrls, previewFontUrls } from './fonts.js'
+import { type ActiveFont, activeFont, FONT_FILES, modelFontUrls, previewFontUrls, type SavedFont } from './fonts.ts'
 
-const DEFAULT = { source: 'default' }
-const CUSTOM = { source: 'url', url: 'https://example.org/f.woff2' }
+const DEFAULT: ActiveFont = { source: 'default' }
+const CUSTOM = { source: 'url', url: 'https://example.org/f.woff2' } satisfies ActiveFont
 const MARELLE = { display: FONT_FILES.marelleLignes, mask: FONT_FILES.marelle }
-const noto = (script) => ({ display: FONT_FILES[script], mask: FONT_FILES[script] })
+const noto = (script: 'han' | 'kana' | 'hangul') => ({ display: FONT_FILES[script], mask: FONT_FILES[script] })
 
 describe('FONT_FILES', () => {
   it('embeds every font in the app, so none needs the network', () => {
@@ -23,7 +23,7 @@ describe('activeFont', () => {
   })
 
   it('is the default font without an address, or for a file saved by an older version', () => {
-    expect(activeFont({ source: 'file', address })).toEqual(DEFAULT)
+    expect(activeFont({ source: 'file', address } as unknown as SavedFont)).toEqual(DEFAULT)
     expect(activeFont({ source: 'url', address: '' })).toEqual(DEFAULT)
   })
 })

@@ -1,7 +1,7 @@
 <script setup>
 import { computed } from 'vue'
 import ToggleGroup from '@/components/atoms/ToggleGroup.vue'
-import { PRIMARY_GROUPS, SECONDARY_GROUPS } from '@/domain/characters.js'
+import { PRIMARY_GROUPS, SECONDARY_GROUPS } from '@/domain/characters.ts'
 
 const props = defineProps({
   characters: { type: String, required: true },

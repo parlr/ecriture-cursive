@@ -8,8 +8,8 @@ import HoldButton from '@/components/atoms/HoldButton.vue'
 import CharacterDialog from '@/components/molecules/CharacterDialog.vue'
 import PracticeActions from '@/components/molecules/PracticeActions.vue'
 import ResultToast from '@/components/molecules/ResultToast.vue'
-import { orderCharacters, promptLetter } from '@/domain/characters.js'
-import { modelFontUrls } from '@/domain/fonts.js'
+import { orderCharacters, promptLetter } from '@/domain/characters.ts'
+import { modelFontUrls } from '@/domain/fonts.ts'
 import {
   addStroke,
   createPractice,
@@ -20,8 +20,8 @@ import {
   skip as skipCharacter,
   submitScore,
   undoStroke,
-} from '@/domain/practice.js'
-import { toRatio } from '@/domain/threshold.js'
+} from '@/domain/practice.ts'
+import { toRatio } from '@/domain/threshold.ts'
 import { useSettingsStore } from '@/stores/settings.js'
 import { useUsersStore } from '@/stores/users.js'
 import TracingBoard from './TracingBoard.vue'

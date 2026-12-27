@@ -2,7 +2,7 @@
 import { storeToRefs } from 'pinia'
 import AppFooter from '@/components/molecules/AppFooter.vue'
 import SettingsPanel from '@/components/organisms/SettingsPanel.vue'
-import { possessive } from '@/domain/names.js'
+import { possessive } from '@/domain/names.ts'
 import { useSettingsStore } from '@/stores/settings.js'
 import { useUsersStore } from '@/stores/users.js'
 import { version } from '../../package.json'

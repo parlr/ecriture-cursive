@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { EM_SQUARE, alphaMask, glyphLayout, maskOutline, penFor, practiceGrid, sideSpaces } from './glyph.js'
+import { EM_SQUARE, alphaMask, glyphLayout, maskOutline, penFor, practiceGrid, sideSpaces } from './glyph.ts'
 
 describe('glyphLayout', () => {
   // Font metrics in em: the tallest and deepest glyphs of the set, and the current glyph's width.

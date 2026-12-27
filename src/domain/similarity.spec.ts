@@ -1,17 +1,17 @@
 import { describe, expect, it } from 'vitest'
-import { compareMasks } from './similarity.js'
-import { MIN_THRESHOLD, toRatio } from './threshold.js'
+import { compareMasks } from './similarity.ts'
+import { MIN_THRESHOLD, toRatio } from './threshold.ts'
 
 const W = 40
 const H = 40
 
-function mask(paint) {
+function mask(paint: (x: number, y: number) => boolean) {
   const m = new Uint8Array(W * H)
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (paint(x, y)) m[y * W + x] = 1
   return m
 }
 
-const verticalBar = (x0, x1) => mask((x) => x >= x0 && x < x1)
+const verticalBar = (x0: number, x1: number) => mask((x) => x >= x0 && x < x1)
 const options = { width: W, height: H, tolerance: 2 }
 const LOWEST_PASS = toRatio(MIN_THRESHOLD)
 

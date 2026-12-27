@@ -7,7 +7,7 @@ import IconButton from '@/components/atoms/IconButton.vue'
 import DeleteUserDialog from '@/components/molecules/DeleteUserDialog.vue'
 import NameForm from '@/components/molecules/NameForm.vue'
 import UserRow from '@/components/molecules/UserRow.vue'
-import { LOCALES } from '@/domain/locales.js'
+import { LOCALES } from '@/domain/locales.ts'
 import { useSettingsStore } from '@/stores/settings.js'
 import { useUsersStore } from '@/stores/users.js'
 

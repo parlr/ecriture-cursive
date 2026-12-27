@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { isSquareScript, scriptOf } from './scripts.js'
+import { isSquareScript, scriptOf } from './scripts.ts'
 
 describe('scriptOf', () => {
   it('finds hanzi', () => {

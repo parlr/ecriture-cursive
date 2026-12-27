@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { DEFAULT_COLOR, THEME_COLORS, contrastWithWhite, isThemeColor, themeColor } from './colors.js'
+import { DEFAULT_COLOR, THEME_COLORS, contrastWithWhite, isThemeColor, themeColor } from './colors.ts'
 
 describe('theme colors', () => {
   it('start with the default bright violet', () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { possessive } from './names.js'
+import { possessive } from './names.ts'
 
 describe('possessive', () => {
   it('elides "de" before a vowel or a mute h in French', () => {

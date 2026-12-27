@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Cuts Noto Serif TC, JP and KR (SIL OFL 1.1, https://github.com/google/fonts) down to the
 # characters of our sets, at weight 400, as small woff2 files in src/assets/fonts.
-# Needs Node and fonttools with brotli: pip install fonttools brotli
-# Run again after changing a set in src/domain/characters.js.
+# Needs Node 22.18 or later, which reads TypeScript, and fonttools with brotli: pip install fonttools brotli
+# Run again after changing a set in src/domain/characters.ts.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -13,7 +13,7 @@ FONTS="https://raw.githubusercontent.com/google/fonts/main/ofl"
 # The characters of one or more groups of CHARACTER_GROUPS.
 characters() {
   node --input-type=module -e "
-    const { CHARACTER_GROUPS } = await import('$ROOT/src/domain/characters.js')
+    const { CHARACTER_GROUPS } = await import('$ROOT/src/domain/characters.ts')
     console.log(process.argv.slice(1).map((g) => CHARACTER_GROUPS[g]).join(''))
   " "$@"
 }

@@ -1,7 +1,7 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import IconButton from '@/components/atoms/IconButton.vue'
-import { pageCount, pageItems, pageOf } from '@/domain/pagination.js'
+import { pageCount, pageItems, pageOf } from '@/domain/pagination.ts'
 
 const props = defineProps({
   characters: { type: Array, required: true },

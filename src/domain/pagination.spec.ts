@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { pageCount, pageItems, pageOf } from './pagination.js'
+import { pageCount, pageItems, pageOf } from './pagination.ts'
 
 describe('pagination', () => {
   it('counts pages, with at least one', () => {

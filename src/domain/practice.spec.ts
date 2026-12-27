@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { addStroke, createPractice, currentCharacter, jumpTo, nextCharacter, retry, skip, submitScore, undoStroke } from './practice.js'
+import { addStroke, createPractice, currentCharacter, jumpTo, nextCharacter, retry, skip, submitScore, undoStroke } from './practice.ts'
 
 describe('practice', () => {
   const start = () => createPractice(['a', 'b'])

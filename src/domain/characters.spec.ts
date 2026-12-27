@@ -8,8 +8,8 @@ import {
   orderCharacters,
   parseCharacters,
   toggleGroup,
-} from './characters.js'
-import { promptLetter } from './characters.js'
+} from './characters.ts'
+import { promptLetter } from './characters.ts'
 
 describe('DEFAULT_CHARACTERS', () => {
   it('holds uppercase, lowercase and digits', () => {

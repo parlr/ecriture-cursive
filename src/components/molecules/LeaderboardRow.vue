@@ -1,7 +1,7 @@
 <script setup>
 import { computed } from 'vue'
 import ProgressBar from '@/components/atoms/ProgressBar.vue'
-import { successRate } from '@/domain/ranking.js'
+import { successRate } from '@/domain/ranking.ts'
 
 const props = defineProps({
   rank: { type: Number, required: true },

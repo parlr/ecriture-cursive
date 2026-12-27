@@ -1,4 +1,6 @@
-function dilate(mask, width, height, radius) {
+type Mask = Uint8Array
+
+function dilate(mask: Mask, width: number, height: number, radius: number): Mask {
   const out = new Uint8Array(mask.length)
   for (let y = 0; y < height; y++) {
     for (let x = 0; x < width; x++) {
@@ -16,7 +18,7 @@ function dilate(mask, width, height, radius) {
   return out
 }
 
-function coverage(inner, outer) {
+function coverage(inner: Mask, outer: Mask): number {
   let total = 0
   let covered = 0
   for (let i = 0; i < inner.length; i++) {
@@ -32,7 +34,11 @@ function coverage(inner, outer) {
  * Recall: share of the model the drawing reaches. Precision: share of the drawing on the model.
  * Both forgive `tolerance` pixels. The score is their harmonic mean.
  */
-export function compareMasks(model, drawn, { width, height, tolerance }) {
+export function compareMasks(
+  model: Mask,
+  drawn: Mask,
+  { width, height, tolerance }: { width: number; height: number; tolerance: number },
+): number {
   const recall = coverage(model, dilate(drawn, width, height, tolerance))
   const precision = coverage(drawn, dilate(model, width, height, tolerance))
   if (recall + precision === 0) return 0

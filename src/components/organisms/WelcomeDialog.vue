@@ -3,7 +3,7 @@ import { storeToRefs } from 'pinia'
 import { computed } from 'vue'
 import LocaleToggle from '@/components/atoms/LocaleToggle.vue'
 import NameForm from '@/components/molecules/NameForm.vue'
-import { LOCALES } from '@/domain/locales.js'
+import { LOCALES } from '@/domain/locales.ts'
 import { useSettingsStore } from '@/stores/settings.js'
 import { useUsersStore } from '@/stores/users.js'
 
