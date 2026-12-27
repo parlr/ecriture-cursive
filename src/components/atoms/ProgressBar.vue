@@ -1,10 +1,7 @@
-<script setup>
+<script setup lang="ts">
 import { computed } from 'vue'
 
-const props = defineProps({
-  value: { type: Number, required: true },
-  labelKey: { type: String, required: true },
-})
+const props = defineProps<{ value: number; labelKey: string }>()
 const percent = computed(() => Math.round(Math.min(Math.max(props.value, 0), 1) * 100))
 </script>
 

@@ -4,10 +4,10 @@ import { describe, expect, it } from 'vitest'
 import DeleteUserDialog from './DeleteUserDialog.vue'
 
 const renderDialog = () => render(DeleteUserDialog, { props: { name: 'Léa' } })
-const field = () => screen.getByRole('textbox', { name: 'delete-user-dialog-label' })
+const field = () => screen.getByRole<HTMLInputElement>('textbox', { name: 'delete-user-dialog-label' })
 const confirm = () => screen.getByRole('button', { name: 'delete-user-dialog-confirm' })
 
-async function typeName(name) {
+async function typeName(name: string) {
   await userEvent.clear(field())
   await userEvent.type(field(), name)
 }
@@ -33,7 +33,7 @@ describe('DeleteUserDialog', () => {
     const { emitted } = renderDialog()
     await typeName('Noé')
     // The disabled confirm button blocks Enter: submit the form itself to test the dialog's own guard.
-    await fireEvent.submit(field().form)
+    await fireEvent.submit(field().form!)
     expect(emitted('confirm')).toBeUndefined()
   })
 

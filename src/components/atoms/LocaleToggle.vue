@@ -1,11 +1,10 @@
-<script setup>
+<script setup lang="ts">
 import { computed } from 'vue'
+import type { Locale, LocaleCode } from '@/domain/locales.ts'
 import ToggleGroup from './ToggleGroup.vue'
 
-const props = defineProps({
-  locales: { type: Array, required: true },
-})
-const model = defineModel({ type: String, required: true })
+const props = defineProps<{ locales: Locale[] }>()
+const model = defineModel<LocaleCode>({ required: true })
 
 // One big flag button per language, so a child can switch without a menu.
 const options = computed(() =>

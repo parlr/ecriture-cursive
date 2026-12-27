@@ -10,7 +10,7 @@ const selectButton = () => screen.getByRole('button', { name: /Ulysse/ })
 const trash = () => screen.getByRole('button', { name: 'user-row-delete' })
 
 // A finger drag: user-event cannot move a pointer by a given distance with coordinates.
-async function swipe(dx) {
+async function swipe(dx: number) {
   await fireEvent.pointerDown(row(), { clientX: 200, clientY: 10, pointerId: 1 })
   await fireEvent.pointerMove(row(), { clientX: 200 + dx, clientY: 12, pointerId: 1 })
   await fireEvent.pointerUp(row(), { clientX: 200 + dx, clientY: 12, pointerId: 1 })

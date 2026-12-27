@@ -1,9 +1,10 @@
 import { render, screen, within } from '@testing-library/vue'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
+import type { Locale } from '@/domain/locales.ts'
 import LocaleToggle from './LocaleToggle.vue'
 
-const locales = [
+const locales: Locale[] = [
   { code: 'fr', flag: '🇫🇷', name: 'Français' },
   { code: 'en', flag: '🇬🇧', name: 'English' },
 ]

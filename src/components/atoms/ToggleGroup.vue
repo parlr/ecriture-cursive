@@ -1,22 +1,27 @@
-<script setup>
+<script setup lang="ts" generic="Value extends string">
 import { computed } from 'vue'
-import { ICONS } from './icons.js'
+import { ICONS } from './icons.ts'
+import type { ToggleOption } from './toggleOption.ts'
 
-const props = defineProps({
-  // Accessible name of the group.
-  labelKey: { type: String, required: true },
-  // Each option has a value, and a labelKey or an untranslated label. An icon, an emoji and a lang are optional.
-  options: { type: Array, required: true },
-  // Values of the options in use: one for a choice, any number for a set.
-  pressed: { type: Array, required: true },
-  // primary: the app's main options. secondary: lighter, for extras such as other scripts.
-  tone: { type: String, default: 'primary', validator: (t) => ['primary', 'secondary'].includes(t) },
-})
-const emit = defineEmits(['toggle'])
+type Tone = 'primary' | 'secondary'
+
+const props = withDefaults(
+  defineProps<{
+    /** Accessible name of the group. */
+    labelKey: string
+    options: ToggleOption<Value>[]
+    /** Values of the options in use: one for a choice, any number for a set. */
+    pressed: Value[]
+    /** primary: the app's main options. secondary: lighter, for extras such as other scripts. */
+    tone?: Tone
+  }>(),
+  { tone: 'primary' },
+)
+const emit = defineEmits<{ toggle: [value: Value, isPressed: boolean] }>()
 
 const RAISED = 'border-line bg-white text-primary shadow-raised-soft active:translate-y-1 active:shadow-none'
 // The line between two pressed neighbours stays visible.
-const SUNKEN = {
+const SUNKEN: Record<Tone, string> = {
   primary: 'z-10 translate-y-1 border-primary bg-primary text-white shadow-sunken-primary [[aria-pressed=true]+&]:border-l-line',
   secondary: 'z-10 translate-y-1 border-tint-edge bg-tint text-ink shadow-sunken-tint',
 }
@@ -32,7 +37,7 @@ const TWO_ROWS = [
 ]
 const hasTwoRows = computed(() => props.options.length === TWO_ROWS.length)
 
-const isPressed = (option) => props.pressed.includes(option.value)
+const isPressed = (option: ToggleOption<Value>) => props.pressed.includes(option.value)
 </script>
 
 <template>
@@ -43,7 +48,7 @@ const isPressed = (option) => props.pressed.includes(option.value)
       :key="option.value"
       type="button"
       :lang="option.lang"
-      :aria-pressed="String(isPressed(option))"
+      :aria-pressed="isPressed(option)"
       class="flex min-h-11 cursor-pointer items-center justify-center gap-1.5 border-2 px-1 text-sm font-bold whitespace-nowrap focus-visible:z-20 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent"
       :class="[isPressed(option) ? SUNKEN[tone] : RAISED, hasTwoRows ? TWO_ROWS[index] : ONE_ROW]"
       @click="emit('toggle', option.value, !isPressed(option))"

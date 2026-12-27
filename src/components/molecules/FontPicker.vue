@@ -1,17 +1,24 @@
-<script setup>
+<script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import BaseButton from '@/components/atoms/BaseButton.vue'
 import BaseInput from '@/components/atoms/BaseInput.vue'
 import ToggleGroup from '@/components/atoms/ToggleGroup.vue'
+import type { ToggleOption } from '@/components/atoms/toggleOption.ts'
+import type { SavedFont } from '@/domain/fonts.ts'
 
-const props = defineProps({
-  source: { type: String, required: true, validator: (s) => ['default', 'url'].includes(s) },
-  // The last web address, which comes back in one tap while the default font is used.
-  address: { type: String, default: '' },
-})
-const emit = defineEmits(['use-default', 'use-url'])
+type FontSource = SavedFont['source']
 
-const SOURCES = [
+const props = withDefaults(
+  defineProps<{
+    source: FontSource
+    /** The last web address, which comes back in one tap while the default font is used. */
+    address?: string
+  }>(),
+  { address: '' },
+)
+const emit = defineEmits<{ 'use-default': []; 'use-url': [address: string] }>()
+
+const SOURCES: ToggleOption<FontSource>[] = [
   { value: 'default', labelKey: 'font-picker-default', icon: 'signature' },
   { value: 'url', labelKey: 'font-picker-url', icon: 'web' },
 ]
@@ -31,7 +38,7 @@ watch(
   { immediate: true },
 )
 
-function pick(source) {
+function pick(source: FontSource) {
   isAskingAddress.value = source === 'url'
   if (source === 'url') applyAddress()
   else emit('use-default')

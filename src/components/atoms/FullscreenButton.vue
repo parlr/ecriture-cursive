@@ -1,7 +1,7 @@
-<script setup>
+<script setup lang="ts">
 import { computed } from 'vue'
 import { useFullscreen } from '@/composables/useFullscreen.ts'
-import { ICONS } from './icons.js'
+import { ICONS } from './icons.ts'
 
 const { isSupported, isFullscreen, toggle } = useFullscreen()
 const labelKey = computed(() => (isFullscreen.value ? 'fullscreen-button-exit' : 'fullscreen-button-enter'))
@@ -14,7 +14,7 @@ const labelKey = computed(() => (isFullscreen.value ? 'fullscreen-button-exit' :
     type="button"
     :aria-label="$i18n(labelKey)"
     :title="$i18n(labelKey)"
-    :aria-pressed="String(isFullscreen)"
+    :aria-pressed="isFullscreen"
     class="grid size-14 cursor-pointer place-content-center rounded-full bg-sky text-ink shadow-raised-sky select-none active:translate-y-1 active:shadow-none focus-visible:outline-3 focus-visible:outline-accent"
     @click="toggle"
   >

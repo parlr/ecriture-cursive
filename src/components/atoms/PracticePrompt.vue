@@ -1,13 +1,11 @@
-<script setup>
-const props = defineProps({
-  letter: { type: String, required: true },
-})
-defineEmits(['pick'])
+<script setup lang="ts">
+const props = defineProps<{ letter: string }>()
+defineEmits<{ pick: [] }>()
 
 // The translation places the letter: split it there, so the letter can be a button.
 const SLOT = '\u0000'
-const before = (text) => text.split(SLOT)[0]
-const after = (text) => text.split(SLOT)[1] ?? ''
+const before = (text: string) => text.split(SLOT)[0]
+const after = (text: string) => text.split(SLOT)[1] ?? ''
 </script>
 
 <template>

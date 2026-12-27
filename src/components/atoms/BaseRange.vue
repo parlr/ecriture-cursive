@@ -1,10 +1,6 @@
-<script setup>
-defineProps({
-  labelKey: { type: String, required: true },
-  min: { type: Number, required: true },
-  max: { type: Number, required: true },
-})
-const model = defineModel({ type: Number, required: true })
+<script setup lang="ts">
+defineProps<{ labelKey: string; min: number; max: number }>()
+const model = defineModel<number>({ required: true })
 </script>
 
 <template>
@@ -17,7 +13,7 @@ const model = defineModel({ type: Number, required: true })
       :value="model"
       :aria-label="$i18n(labelKey)"
       class="min-h-11 flex-1 cursor-pointer accent-primary focus-visible:outline-3 focus-visible:outline-accent"
-      @input="model = Number($event.target.value)"
+      @input="model = Number(($event.target as HTMLInputElement).value)"
     />
     <output class="min-w-[3.5ch] text-end text-xl font-extrabold text-primary">{{ model }} %</output>
   </div>

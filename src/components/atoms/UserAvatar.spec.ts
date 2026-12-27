@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import UserAvatar from './UserAvatar.vue'
 
 // The avatar is hidden from screen readers: the name next to it says who it is.
-const avatar = (props) => render(UserAvatar, { props }).container.firstElementChild
+const avatar = (props: { name: string; tone?: 'light' | 'muted'; size?: 'sm' }) => render(UserAvatar, { props }).container.firstElementChild
 
 describe('UserAvatar', () => {
   it('shows the initial of the name', () => {

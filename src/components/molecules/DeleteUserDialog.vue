@@ -1,17 +1,15 @@
-<script setup>
+<script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import BaseButton from '@/components/atoms/BaseButton.vue'
 import BaseInput from '@/components/atoms/BaseInput.vue'
 
-const props = defineProps({
-  name: { type: String, required: true },
-})
-const emit = defineEmits(['confirm', 'cancel'])
+const props = defineProps<{ name: string }>()
+const emit = defineEmits<{ confirm: []; cancel: [] }>()
 
 // Typing the name makes a deletion deliberate: scores and settings go with it.
 const typed = ref('')
 const matches = computed(() => typed.value.trim() === props.name)
-const form = ref(null)
+const form = ref<HTMLFormElement | null>(null)
 onMounted(() => form.value?.querySelector('input')?.focus())
 
 function submit() {

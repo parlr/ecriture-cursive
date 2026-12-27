@@ -1,15 +1,13 @@
-<script setup>
+<script setup lang="ts">
 import { nextTick, ref } from 'vue'
 
-const props = defineProps({
-  colors: { type: Array, required: true },
-})
-const model = defineModel({ type: String, required: true })
-const swatches = ref([])
-const STEPS = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }
+const props = defineProps<{ colors: string[] }>()
+const model = defineModel<string>({ required: true })
+const swatches = ref<HTMLButtonElement[]>([])
+const STEPS: Record<string, number> = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }
 
 // A radio group is one tab stop; the arrow keys move the choice, wrapping around.
-async function move(event, index) {
+async function move(event: KeyboardEvent, index: number) {
   const step = STEPS[event.key]
   if (!step) return
   event.preventDefault()
@@ -28,7 +26,7 @@ async function move(event, index) {
       ref="swatches"
       type="button"
       role="radio"
-      :aria-checked="String(color === model)"
+      :aria-checked="color === model"
       :aria-label="color"
       :tabindex="color === model || (index === 0 && !colors.includes(model)) ? 0 : -1"
       class="grid size-11 cursor-pointer place-items-center rounded-full text-white ring-offset-2 focus-visible:outline-3 focus-visible:outline-accent"

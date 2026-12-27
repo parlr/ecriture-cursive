@@ -1,14 +1,19 @@
-<script setup>
-// Raised: a solid edge below, pushed in when pressed.
-defineProps({
-  labelKey: { type: String, required: true },
-  variant: { type: String, default: 'primary', validator: (v) => ['primary', 'secondary', 'success', 'danger'].includes(v) },
-  type: { type: String, default: 'button' },
-  disabled: { type: Boolean, default: false },
-})
-defineEmits(['click'])
+<script setup lang="ts">
+type Variant = 'primary' | 'secondary' | 'success' | 'danger'
 
-const VARIANTS = {
+// Raised: a solid edge below, pushed in when pressed.
+withDefaults(
+  defineProps<{
+    labelKey: string
+    variant?: Variant
+    type?: 'button' | 'submit'
+    disabled?: boolean
+  }>(),
+  { variant: 'primary', type: 'button' },
+)
+defineEmits<{ click: [] }>()
+
+const VARIANTS: Record<Variant, string> = {
   primary: 'bg-primary text-white shadow-raised-primary',
   secondary: 'border-2 border-line bg-white text-primary shadow-raised-soft',
   success: 'bg-ok text-white shadow-raised-ok',

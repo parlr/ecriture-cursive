@@ -15,7 +15,7 @@ describe('PracticePrompt', () => {
   })
 
   it('keeps the words around the letter from the translation', () => {
-    const $i18n = (key, letter) => `Écris un « ${letter} »`
+    const $i18n = (_key: string, letter: unknown) => `Écris un « ${letter} »`
     render(PracticePrompt, { props: { letter: 'B' }, global: { mocks: { $i18n } } })
     expect(screen.getByRole('heading')).toHaveTextContent('Écris un « B »', { normalizeWhitespace: true })
   })

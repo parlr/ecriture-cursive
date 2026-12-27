@@ -9,15 +9,21 @@ vi.mock('@/services/fontFaces.ts', () => ({ loadModelFonts: vi.fn() }))
 
 const fonts = { display: 'a', mask: 'a' }
 const queryText = () => screen.queryByRole('textbox', { name: 'font-preview-label' })
-const renderPreview = (props) => render(FontPreview, { props: { fonts, characters: 'aé水', ...props } })
-async function renderLoaded(props) {
+const text = () => screen.getByRole('textbox', { name: 'font-preview-label' })
+
+interface Trial {
+  isLoading?: boolean
+  hasFailed?: boolean
+}
+const renderPreview = (props: Trial = {}) => render(FontPreview, { props: { fonts, characters: 'aé水', ...props } })
+async function renderLoaded(props: Trial = {}) {
   const view = renderPreview(props)
   await flushPromises()
   return view
 }
 
 beforeEach(() => {
-  loadModelFonts.mockImplementation(async ({ display }) => ({ display: `family-${display}` }))
+  vi.mocked(loadModelFonts).mockImplementation(async ({ display, mask }) => ({ display: `family-${display}`, mask: `family-${mask}` }))
 })
 
 describe('FontPreview', () => {
@@ -25,8 +31,8 @@ describe('FontPreview', () => {
     renderPreview()
     expect(queryText()).not.toBeInTheDocument()
     await flushPromises()
-    expect(queryText()).toHaveValue('font-preview-sample')
-    expect(queryText().style.fontFamily).toBe('family-a')
+    expect(text()).toHaveValue('font-preview-sample')
+    expect(text().style.fontFamily).toBe('family-a')
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
   })
 
@@ -39,30 +45,30 @@ describe('FontPreview', () => {
   it('warns when the new font does not work, and shows the one still in use', async () => {
     await renderLoaded({ hasFailed: true })
     expect(screen.getByRole('alert')).toHaveTextContent('font-preview-error')
-    expect(queryText().style.fontFamily).toBe('family-a')
+    expect(text().style.fontFamily).toBe('family-a')
   })
 
   it('keeps a pasted text while another font loads, to compare fonts', async () => {
     const { rerender } = await renderLoaded()
-    await userEvent.clear(queryText())
-    await userEvent.click(queryText())
+    await userEvent.clear(text())
+    await userEvent.click(text())
     await userEvent.paste('Çà ß 水')
     await rerender({ isLoading: true })
     await rerender({ isLoading: false, fonts: { display: 'b', mask: 'b' } })
     await flushPromises()
-    expect(queryText()).toHaveValue('Çà ß 水')
-    expect(queryText().style.fontFamily).toBe('family-b')
+    expect(text()).toHaveValue('Çà ß 水')
+    expect(text().style.fontFamily).toBe('family-b')
   })
 
   it('can be emptied without the sample coming back', async () => {
     await renderLoaded()
-    await userEvent.clear(queryText())
-    expect(queryText()).toHaveValue('')
+    await userEvent.clear(text())
+    expect(text()).toHaveValue('')
   })
 
   it('fills in the characters the child writes', async () => {
     await renderLoaded()
     await userEvent.click(screen.getByRole('button', { name: 'font-preview-characters' }))
-    expect(queryText()).toHaveValue('aé水')
+    expect(text()).toHaveValue('aé水')
   })
 })

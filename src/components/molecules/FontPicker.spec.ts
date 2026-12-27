@@ -3,10 +3,11 @@ import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import FontPicker from './FontPicker.vue'
 
+type Source = 'default' | 'url'
 const ADDRESS = 'https://a.org/a.woff2'
 
-const renderPicker = (props) => render(FontPicker, { props: { source: 'default', ...props } })
-const pill = (source) => screen.getByRole('button', { name: `font-picker-${source}` })
+const renderPicker = (props: { source?: Source; address?: string } = {}) => render(FontPicker, { props: { source: 'default', ...props } })
+const pill = (source: Source) => screen.getByRole('button', { name: `font-picker-${source}` })
 const queryAddress = () => screen.queryByRole('textbox', { name: 'font-picker-url-placeholder' })
 
 describe('FontPicker', () => {
@@ -28,7 +29,7 @@ describe('FontPicker', () => {
       expect(queryAddress()).not.toBeInTheDocument()
       await userEvent.click(pill('url'))
       expect(pill('default')).toHaveAttribute('aria-pressed', 'true')
-      await userEvent.type(queryAddress(), ADDRESS)
+      await userEvent.type(queryAddress()!, ADDRESS)
       await userEvent.click(screen.getByRole('button', { name: 'font-picker-apply' }))
       expect(emitted('use-url')).toEqual([[ADDRESS]])
     })

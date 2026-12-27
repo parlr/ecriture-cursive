@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { Sparkle } from '@lucide/vue'
 
 // Each sparkle flies from the centre to its own spot (x, y in px), far enough to pass a finger.
@@ -17,7 +17,7 @@ const SPARKLES = [
   { x: -44, y: 26, size: 16, delay: 0.3 },
   { x: 100, y: -44, size: 16, delay: 0.33 },
 ]
-const sparkleStyle = ({ x, y, delay }) => ({
+const sparkleStyle = ({ x, y, delay }: (typeof SPARKLES)[number]) => ({
   '--x': `${x}px`,
   '--y': `${y}px`,
   animationDelay: `${delay}s`,
