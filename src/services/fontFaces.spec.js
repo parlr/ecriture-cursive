@@ -1,119 +1,92 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-// jsdom has no FontFace: each test answers for the network through `network[url]`.
-let network
+// jsdom has no FontFace: this one accepts every font except those that contain "broken".
 let added
-let loadModelFonts
-let FONT_TIMEOUT_MS
+let service
 
 class FakeFontFace {
   constructor(family, source) {
     this.family = family
     this.url = source.slice('url("'.length, -'")'.length)
   }
-  load() {
-    return new Promise((resolve, reject) => {
-      network[this.url] = { arrive: () => resolve(this), fail: () => reject(new Error('network')) }
-    })
+  async load() {
+    if (this.url.includes('broken')) throw new Error('Not a font')
+    return this
   }
 }
 const familyOf = (url) => added.find((face) => face.url === url).family
 
 beforeEach(async () => {
-  vi.useFakeTimers()
-  network = {}
   added = []
   vi.stubGlobal('FontFace', FakeFontFace)
   Object.defineProperty(document, 'fonts', { configurable: true, value: { add: (face) => added.push(face) } })
   vi.resetModules() // Forgets the fonts of the previous test.
-  ;({ loadModelFonts, FONT_TIMEOUT_MS } = await import('./fontFaces.js'))
+  service = await import('./fontFaces.js')
 })
 afterEach(() => {
-  vi.useRealTimers()
   vi.unstubAllGlobals()
   delete document.fonts
 })
 
-const custom = { display: 'custom', mask: 'custom', backup: { display: 'lines', mask: 'plain' } }
-
 describe('loadModelFonts', () => {
-  it('answers only once every font has arrived', async () => {
-    const done = vi.fn()
-    const loading = loadModelFonts({ display: 'lines', mask: 'plain' }).then(done)
-    network.lines.arrive()
-    await vi.advanceTimersByTimeAsync(0)
-    expect(done).not.toHaveBeenCalled()
-    network.plain.arrive()
-    await loading
-    expect(done).toHaveBeenCalledWith({
-      display: `"${familyOf('lines')}"`,
-      mask: `"${familyOf('plain')}"`,
-      failed: false,
+  it('answers with the loaded fonts, the one for missing glyphs last', async () => {
+    expect(await service.loadModelFonts({ display: 'lines', mask: 'plain', missing: 'noto' })).toEqual({
+      display: `"${familyOf('lines')}", "${familyOf('noto')}"`,
+      mask: `"${familyOf('plain')}", "${familyOf('noto')}"`,
     })
   })
 
-  it('puts the font for missing glyphs after the custom one', async () => {
-    const loading = loadModelFonts({ ...custom, missing: 'noto' })
-    network.custom.arrive()
-    network.noto.arrive()
-    await vi.advanceTimersByTimeAsync(0)
-    const both = `"${familyOf('custom')}", "${familyOf('noto')}"`
-    expect(await loading).toEqual({ display: both, mask: both, failed: false })
+  it('loads each file only once', async () => {
+    await service.loadModelFonts({ display: 'a', mask: 'a' })
+    await service.loadModelFonts({ display: 'a', mask: 'b' })
+    expect(added.map((face) => face.url)).toEqual(['a', 'b'])
   })
 
-  it('uses the backup fonts when a custom font fails, and says so', async () => {
-    const loading = loadModelFonts(custom)
-    network.custom.fail()
-    await vi.advanceTimersByTimeAsync(0)
-    network.lines.arrive()
-    network.plain.arrive()
-    expect(await loading).toEqual({
-      display: `"${familyOf('lines')}"`,
-      mask: `"${familyOf('plain')}"`,
-      failed: true,
+  it('uses the browser font when a font does not load', async () => {
+    expect(await service.loadModelFonts({ display: 'broken', mask: 'plain' })).toEqual({
+      display: 'cursive',
+      mask: 'cursive',
     })
-  })
-
-  it('uses the browser font when the backup fails too', async () => {
-    const loading = loadModelFonts(custom)
-    network.custom.fail()
-    await vi.advanceTimersByTimeAsync(0)
-    network.lines.fail()
-    expect(await loading).toEqual({ display: 'cursive', mask: 'cursive', failed: true })
-  })
-
-  it('gives up on a font that never answers, then uses it for the next character if it arrives late', async () => {
-    const loading = loadModelFonts(custom)
-    await vi.advanceTimersByTimeAsync(FONT_TIMEOUT_MS)
-    network.lines.arrive()
-    network.plain.arrive()
-    expect((await loading).failed).toBe(true)
-    // The next character does not wait again for the same silent address.
-    expect((await loadModelFonts(custom)).failed).toBe(true)
-
-    network.custom.arrive()
-    await vi.advanceTimersByTimeAsync(0)
-    const late = `"${familyOf('custom')}"`
-    expect(await loadModelFonts(custom)).toEqual({ display: late, mask: late, failed: false })
-  })
-
-  it('asks again for a font that failed', async () => {
-    const first = loadModelFonts({ display: 'lines', mask: 'lines' })
-    network.lines.fail()
-    expect((await first).failed).toBe(true)
-    const second = loadModelFonts({ display: 'lines', mask: 'lines' })
-    network.lines.arrive()
-    expect((await second).failed).toBe(false)
   })
 
   it('never gives two fonts the same family, even after a failure', async () => {
-    const failing = loadModelFonts({ display: 'bad', mask: 'good' })
-    network.bad.fail()
-    network.good.arrive()
-    await failing
-    const next = loadModelFonts({ display: 'other', mask: 'good' })
-    network.other.arrive()
-    const { display, mask } = await next
+    await service.loadModelFonts({ display: 'broken', mask: 'good' })
+    const { display, mask } = await service.loadModelFonts({ display: 'other', mask: 'good' })
     expect(display).not.toBe(mask)
+  })
+})
+
+describe('embedFont', () => {
+  const answer = (text, status = 200) => {
+    const blob = async () => new Blob([text], { type: 'font/woff2' })
+    vi.stubGlobal('fetch', vi.fn(async () => ({ ok: status === 200, status, blob })))
+  }
+
+  it('downloads the font of a web address into a data URL', async () => {
+    answer('abc')
+    expect(await service.embedFont('https://example.org/f.woff2')).toBe(`data:font/woff2;base64,${btoa('abc')}`)
+  })
+
+  it('refuses an address that answers with an error', async () => {
+    answer('Not found', 404)
+    await expect(service.embedFont('https://example.org/f.woff2')).rejects.toThrow('404')
+  })
+
+  it('gives up on an address that never answers', async () => {
+    const timeout = vi.spyOn(AbortSignal, 'timeout')
+    answer('abc')
+    await service.embedFont('https://example.org/f.woff2')
+    expect(timeout).toHaveBeenCalledWith(service.DOWNLOAD_TIMEOUT_MS)
+    expect(fetch.mock.calls[0][1].signal).toBe(timeout.mock.results[0].value)
+  })
+
+  it('takes a file already read, without the network', async () => {
+    answer('abc')
+    expect(await service.embedFont('data:font/ttf;base64,AAAA')).toBe('data:font/ttf;base64,AAAA')
+    expect(fetch).not.toHaveBeenCalled()
+  })
+
+  it('refuses a file that is not a font', async () => {
+    await expect(service.embedFont('data:broken')).rejects.toThrow('Not a font')
   })
 })

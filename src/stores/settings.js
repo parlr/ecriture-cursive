@@ -52,7 +52,7 @@ export const useSettingsStore = defineStore('settings', () => {
     setLocale: (code) => update({ locale: code }),
     setColor: (color) => isThemeColor(color) && update({ color }),
     useDefaultFont: () => update({ font: { source: 'default' } }),
-    useFontUrl: (url) => update({ font: { source: 'url', url: url.trim() } }),
+    useFontUrl: (url, data) => update({ font: { source: 'url', url: url.trim(), data } }),
     useFontFile: (name, url) => update({ font: { source: 'file', name, url } }),
   }
 })

@@ -26,8 +26,6 @@
   "practice-session-success-first-try": "Well done! First try.",
   "practice-session-empty": "There is nothing to write. Pick some characters in the settings.",
   "tracing-board-label": "Write $1 here",
-  "tracing-board-font-error": "This font does not work. Here is another one. Ask a grown-up to check the settings.",
-  "tracing-board-loading": "The letter is coming",
   "settings-view-title": "Settings",
   "settings-panel-order": "Character order",
   "settings-panel-alphabetical": "A, B, C…",
@@ -81,7 +79,7 @@
   "settings-panel-color": "Color",
   "color-swatches-label": "Interface color",
   "font-preview-sample": "The cat writes 123",
-  "font-preview-error": "This font does not work. The app uses its own font instead.",
+  "font-preview-error": "This font does not work. The app keeps the one before.",
   "font-preview-loading": "The font is loading",
   "changelog-view-entry-0-5-0": "Each child has their own settings: characters, font, threshold, language and color. A preview shows the chosen font.",
   "top-bar-add-user": "Add a child",
@@ -107,5 +105,5 @@
   "changelog-view-entry-0-12-0": "Try other scripts: Chinese, hiragana, katakana and Korean. Each character is written in a 田 grid, with a font that loads only when needed.",
   "changelog-view-entry-0-13-0": "Your drawing waits for you: open the settings or the leaderboard, come back, and carry on where you left off.",
   "changelog-view-entry-0-13-1": "Chinese, Japanese and Korean characters are drawn with a thinner line, and must be followed more closely to score 100%.",
-  "changelog-view-entry-0-13-2": "The letter shows only once its font is ready, never in another font first. If your own font does not work, the app says so and uses its own."
+  "changelog-view-entry-0-13-2": "The letter shows only once its font is ready, never in another font first. A font from a web address is downloaded in the settings, never during practice."
 }

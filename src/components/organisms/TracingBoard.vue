@@ -1,6 +1,5 @@
 <script setup>
 import { onActivated, onBeforeUnmount, onDeactivated, onMounted, ref, watch } from 'vue'
-import LoadingSpinner from '@/components/atoms/LoadingSpinner.vue'
 import { useModelFonts } from '@/composables/useModelFonts.js'
 import { DEFAULT_CHARACTERS } from '@/domain/characters.js'
 import { EM_SQUARE, alphaMask, glyphLayout, maskOutline, penFor, practiceGrid, sideSpaces } from '@/domain/glyph.js'
@@ -24,8 +23,8 @@ const MEASURE_SIZE = 100
 const frame = ref(null)
 const modelCanvas = ref(null)
 const drawCanvas = ref(null)
-// Null until loaded: meanwhile the board shows no letter and takes no ink.
-const { fonts: loadedFonts, isSlow } = useModelFonts(() => props.fonts)
+// Null for the few milliseconds that the embedded fonts take to open: no letter is drawn before.
+const loadedFonts = useModelFonts(() => props.fonts)
 let layout = null
 let size = { width: 0, height: 0 }
 // Each stroke is the list of points from finger down to finger up, so the last one can be undone.
@@ -169,7 +168,7 @@ const pointerOf = (event) => event.pointerId ?? 0
 const isActive = (event) => activePointer !== null && pointerOf(event) === activePointer
 
 function start(event) {
-  if (!loadedFonts.value || activePointer !== null) return
+  if (activePointer !== null) return
   const pen = context(drawCanvas.value)
   if (!pen) return
   activePointer = pointerOf(event)
@@ -202,7 +201,7 @@ function end(event) {
 }
 
 function check() {
-  if (loadedFonts.value && strokes.length) grade()
+  if (strokes.length) grade()
 }
 
 function redraw() {
@@ -245,10 +244,7 @@ onBeforeUnmount(() => observer?.disconnect())
 onActivated(render)
 // The finger can no longer be followed once the board leaves the page.
 onDeactivated(finishStroke)
-watch(loadedFonts, (now) => {
-  if (now) render()
-  else finishStroke()
-})
+watch(loadedFonts, render)
 watch(
   () => props.ink,
   (ink) => {
@@ -260,7 +256,7 @@ watch(
 
 <template>
   <div ref="frame" class="relative min-h-0 flex-1 overflow-hidden rounded-2xl bg-white">
-    <canvas v-show="loadedFonts" ref="modelCanvas" class="absolute inset-0 size-full" aria-hidden="true" />
+    <canvas ref="modelCanvas" class="absolute inset-0 size-full" aria-hidden="true" />
     <canvas
       ref="drawCanvas"
       role="img"
@@ -271,9 +267,5 @@ watch(
       @pointerup="end"
       @pointercancel="end"
     />
-    <LoadingSpinner v-if="isSlow" label-key="tracing-board-loading" class="pointer-events-none absolute inset-0" />
-    <p v-if="loadedFonts?.failed" role="alert" class="absolute inset-x-3 top-3 rounded-xl bg-accent p-2 text-sm text-white">
-      {{ $i18n('tracing-board-font-error') }}
-    </p>
   </div>
 </template>

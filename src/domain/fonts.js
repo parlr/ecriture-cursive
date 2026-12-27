@@ -20,12 +20,12 @@ const NOTO_SERIF = { han, kana, hangul }
  * whose letters sit exactly on the same outlines. Marelle has no Chinese, Japanese or Korean
  * glyphs: those draw in Noto Serif, for both display and grading.
  *
- * A custom font comes first. `missing` completes it with Noto Serif for the glyphs it lacks;
- * the browser completes it for Latin letters. `backup` replaces it when it does not load.
+ * A custom font comes first, as the data URL that the settings embedded. `missing` completes it
+ * with Noto Serif for the glyphs it lacks; the browser completes it for Latin letters.
  */
 export function modelFontUrls(font, character = '') {
   const noto = NOTO_SERIF[scriptOf(character)]
-  const own = noto ? { display: noto, mask: noto } : { display: marelleLignes, mask: marelle }
-  if (font.source === 'default') return own
-  return { display: font.url, mask: font.url, ...(noto && { missing: noto }), backup: own }
+  const custom = font.source === 'url' ? font.data : font.url
+  if (custom) return { display: custom, mask: custom, ...(noto && { missing: noto }) }
+  return noto ? { display: noto, mask: noto } : { display: marelleLignes, mask: marelle }
 }

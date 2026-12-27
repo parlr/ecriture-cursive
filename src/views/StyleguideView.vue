@@ -152,8 +152,8 @@ const screens = [
       </article>
       <article class="grid gap-2">
         <h3 class="font-semibold">LoadingSpinner</h3>
-        <p class="text-sm text-muted">Takes the place of a letter whose font is slow to load.</p>
-        <LoadingSpinner label-key="tracing-board-loading" class="justify-self-start" />
+        <p class="text-sm text-muted">Shown in the font preview while a custom font is downloaded.</p>
+        <LoadingSpinner label-key="font-preview-loading" class="justify-self-start" />
       </article>
       <article class="grid gap-2">
         <h3 class="font-semibold">LocaleToggle</h3>

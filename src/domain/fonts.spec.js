@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest'
 import { FONT_FILES, modelFontUrls } from './fonts.js'
 
 const DEFAULT = { source: 'default' }
-const CUSTOM = { source: 'url', url: 'https://example.org/f.woff2' }
+const DATA = 'data:font/woff2;base64,AAAA'
+const CUSTOM = { source: 'url', url: 'https://example.org/f.woff2', data: DATA }
 const MARELLE = { display: FONT_FILES.marelleLignes, mask: FONT_FILES.marelle }
 const noto = (script) => ({ display: FONT_FILES[script], mask: FONT_FILES[script] })
 
@@ -25,16 +26,16 @@ describe('modelFontUrls', () => {
     expect(modelFontUrls(DEFAULT, 'ㄱ')).toEqual(noto('hangul'))
   })
 
-  it('uses a custom font for both display and grading, with Marelle as backup if it fails', () => {
-    expect(modelFontUrls(CUSTOM, 'a')).toEqual({ display: CUSTOM.url, mask: CUSTOM.url, backup: MARELLE })
+  it('uses a custom font for both display and grading, from the data the settings embedded', () => {
+    expect(modelFontUrls(CUSTOM, 'a')).toEqual({ display: DATA, mask: DATA })
+    expect(modelFontUrls({ source: 'file', name: 'f.woff2', url: DATA }, 'a')).toEqual({ display: DATA, mask: DATA })
   })
 
-  it('completes a custom font with Noto Serif for CJK, which is also its backup', () => {
-    expect(modelFontUrls(CUSTOM, '水')).toEqual({
-      display: CUSTOM.url,
-      mask: CUSTOM.url,
-      missing: FONT_FILES.han,
-      backup: noto('han'),
-    })
+  it('never asks the network for a web address that was not embedded', () => {
+    expect(modelFontUrls({ source: 'url', url: 'https://example.org/f.woff2' }, 'a')).toEqual(MARELLE)
+  })
+
+  it('completes a custom font with Noto Serif for CJK', () => {
+    expect(modelFontUrls(CUSTOM, '水')).toEqual({ display: DATA, mask: DATA, missing: FONT_FILES.han })
   })
 })

@@ -8,30 +8,30 @@ vi.mock('@/services/fontFaces.js', () => ({ loadModelFonts: vi.fn() }))
 
 const fonts = { display: 'a', mask: 'a' }
 const querySample = () => screen.queryByText('font-preview-sample')
-let answer
 beforeEach(() => {
-  loadModelFonts.mockImplementation(() => new Promise((resolve) => (answer = resolve)))
+  loadModelFonts.mockImplementation(async ({ display }) => ({ display: `family-${display}` }))
 })
 
-async function renderLoaded(loaded) {
-  render(FontPreview, { props: { fonts } })
-  answer(loaded)
-  await flushPromises()
-}
-
 describe('FontPreview', () => {
-  it('shows the sample text only once its font is loaded', async () => {
+  it('shows the sample text in its font, and nothing in another font before', async () => {
     render(FontPreview, { props: { fonts } })
     expect(querySample()).not.toBeInTheDocument()
-    answer({ display: 'family-a', failed: false })
     await flushPromises()
     expect(querySample().style.fontFamily).toBe('family-a')
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
   })
 
-  it('warns when the font does not work, and shows the one used instead', async () => {
-    await renderLoaded({ display: 'marelle', failed: true })
+  it('shows that a new font is on its way', async () => {
+    render(FontPreview, { props: { fonts, isLoading: true } })
+    await flushPromises()
+    expect(screen.getByRole('status', { name: 'font-preview-loading' })).toBeInTheDocument()
+    expect(querySample()).not.toBeInTheDocument()
+  })
+
+  it('warns when the new font does not work, and shows the one still in use', async () => {
+    render(FontPreview, { props: { fonts, hasFailed: true } })
+    await flushPromises()
     expect(screen.getByRole('alert')).toHaveTextContent('font-preview-error')
-    expect(querySample().style.fontFamily).toBe('marelle')
+    expect(querySample().style.fontFamily).toBe('family-a')
   })
 })
