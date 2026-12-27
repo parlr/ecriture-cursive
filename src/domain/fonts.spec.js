@@ -1,35 +1,39 @@
 import { describe, expect, it } from 'vitest'
-import { modelFontUrls } from './fonts.js'
+import { FONT_FILES, modelFontUrls } from './fonts.js'
+
+const DEFAULT = { source: 'default' }
+const CUSTOM = { source: 'url', url: 'https://example.org/f.woff2' }
+const MARELLE = { display: FONT_FILES.marelleLignes, mask: FONT_FILES.marelle }
+const noto = (script) => ({ display: FONT_FILES[script], mask: FONT_FILES[script] })
+
+describe('FONT_FILES', () => {
+  it('embeds every font in the app, so none needs the network', () => {
+    const files = Object.values(FONT_FILES)
+    expect(new Set(files).size).toBe(5)
+    for (const file of files) expect(file).toMatch(/^data:font\/woff2;base64,/)
+  })
+})
 
 describe('modelFontUrls', () => {
   it('shows Marelle LIGNES and grades against plain Marelle by default', () => {
-    expect(modelFontUrls({ source: 'default' }, '/app/')).toEqual({
-      display: '/app/fonts/MarelleLIGNES-Regular.woff2',
-      mask: '/app/fonts/Marelle-Regular.woff2',
-    })
-  })
-
-  it('uses a custom font for both display and grading', () => {
-    const font = { source: 'url', url: 'https://example.org/f.woff2' }
-    expect(modelFontUrls(font, '/')).toEqual({
-      display: 'https://example.org/f.woff2',
-      mask: 'https://example.org/f.woff2',
-    })
+    expect(modelFontUrls(DEFAULT)).toEqual(MARELLE)
   })
 
   it('shows and grades a Chinese, Japanese or Korean character in its Noto Serif subset', () => {
-    const noto = (name) => ({ display: `/app/fonts/${name}`, mask: `/app/fonts/${name}` })
-    expect(modelFontUrls({ source: 'default' }, '/app/', '水')).toEqual(noto('NotoSerifTC-subset.woff2'))
-    expect(modelFontUrls({ source: 'default' }, '/app/', 'あ')).toEqual(noto('NotoSerifJP-subset.woff2'))
-    expect(modelFontUrls({ source: 'default' }, '/app/', 'ㄱ')).toEqual(noto('NotoSerifKR-subset.woff2'))
+    expect(modelFontUrls(DEFAULT, '水')).toEqual(noto('han'))
+    expect(modelFontUrls(DEFAULT, 'あ')).toEqual(noto('kana'))
+    expect(modelFontUrls(DEFAULT, 'ㄱ')).toEqual(noto('hangul'))
   })
 
-  it('keeps a custom font for CJK, with Noto Serif as fallback for missing glyphs', () => {
-    const font = { source: 'url', url: 'https://example.org/f.woff2' }
-    expect(modelFontUrls(font, '/', '水')).toEqual({
-      display: 'https://example.org/f.woff2',
-      mask: 'https://example.org/f.woff2',
-      fallback: '/fonts/NotoSerifTC-subset.woff2',
+  it('uses a custom font for both display and grading', () => {
+    expect(modelFontUrls(CUSTOM, 'a')).toEqual({ display: CUSTOM.url, mask: CUSTOM.url })
+  })
+
+  it('completes a custom font with Noto Serif for CJK', () => {
+    expect(modelFontUrls(CUSTOM, '水')).toEqual({
+      display: CUSTOM.url,
+      mask: CUSTOM.url,
+      fallback: FONT_FILES.han,
     })
   })
 })

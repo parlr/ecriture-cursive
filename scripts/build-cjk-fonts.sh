@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Cuts Noto Serif TC, JP and KR (SIL OFL 1.1, https://github.com/google/fonts) down to the
-# characters of our sets, at weight 400, as small woff2 files in public/fonts.
+# characters of our sets, at weight 400, as small woff2 files in src/assets/fonts.
 # Needs Node and fonttools with brotli: pip install fonttools brotli
 # Run again after changing a set in src/domain/characters.js.
 set -euo pipefail
@@ -26,8 +26,8 @@ build() {
   fonttools varLib.instancer -q "$WORK/$name.ttf" wght=400 -o "$WORK/$name-400.ttf"
   pyftsubset "$WORK/$name-400.ttf" --text="$(characters "$@")" --flavor=woff2 \
     --layout-features='' --no-hinting --desubroutinize \
-    --output-file="$ROOT/public/fonts/$name-subset.woff2"
-  echo "$name: $(wc -c < "$ROOT/public/fonts/$name-subset.woff2") bytes"
+    --output-file="$ROOT/src/assets/fonts/$name-subset.woff2"
+  echo "$name: $(wc -c < "$ROOT/src/assets/fonts/$name-subset.woff2") bytes"
 }
 
 build notoseriftc 'NotoSerifTC[wght].ttf' NotoSerifTC chinese

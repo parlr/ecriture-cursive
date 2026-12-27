@@ -27,7 +27,7 @@ const order = computed({ get: () => settings.order, set: settings.setOrder })
 const threshold = computed({ get: () => settings.threshold, set: settings.setThreshold })
 const color = computed({ get: () => settings.color, set: settings.setColor })
 const locale = computed({ get: () => settings.activeLocale, set: settings.setLocale })
-const previewUrl = computed(() => modelFontUrls(font.value, import.meta.env.BASE_URL).display)
+const previewUrl = computed(() => modelFontUrls(font.value).display)
 const ORDERS = [
   { value: 'alphabetical', labelKey: 'settings-panel-alphabetical' },
   { value: 'random', labelKey: 'settings-panel-random' },

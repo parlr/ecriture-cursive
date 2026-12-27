@@ -51,8 +51,8 @@ const orders = [
   { value: 'alphabetical', labelKey: 'settings-panel-alphabetical' },
   { value: 'random', labelKey: 'settings-panel-random' },
 ]
-const fonts = modelFontUrls({ source: 'default' }, import.meta.env.BASE_URL)
-const hanziFonts = modelFontUrls({ source: 'default' }, import.meta.env.BASE_URL, '愛')
+const fonts = modelFontUrls({ source: 'default' })
+const hanziFonts = modelFontUrls({ source: 'default' }, '愛')
 const lastScore = ref(null)
 const threshold = ref(95)
 const locale = ref('fr')
