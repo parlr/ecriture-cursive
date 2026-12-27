@@ -1,13 +1,9 @@
-<script setup>
+<script setup lang="ts">
 // Rises over the bottom of the board; a tap anywhere on it sends it away.
 import ResultBadge from '@/components/atoms/ResultBadge.vue'
 
-defineProps({
-  messageKey: { type: String, required: true },
-  score: { type: Number, required: true },
-  tone: { type: String, default: 'success', validator: (v) => ['success', 'retry'].includes(v) },
-})
-defineEmits(['dismiss'])
+withDefaults(defineProps<{ messageKey: string; score: number; tone?: 'success' | 'retry' }>(), { tone: 'success' })
+defineEmits<{ dismiss: [] }>()
 </script>
 
 <template>

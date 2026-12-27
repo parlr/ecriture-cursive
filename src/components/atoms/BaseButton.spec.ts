@@ -31,7 +31,7 @@ describe('BaseButton', () => {
   })
 
   it('is raised in every variant and sinks in when pressed', () => {
-    for (const [variant, shadow] of [['primary', 'shadow-raised-primary'], ['secondary', 'shadow-raised-soft'], ['success', 'shadow-raised-ok'], ['danger', 'shadow-raised-danger']]) {
+    for (const [variant, shadow] of [['primary', 'shadow-raised-primary'], ['secondary', 'shadow-raised-soft'], ['success', 'shadow-raised-ok'], ['danger', 'shadow-raised-danger']] as const) {
       const { unmount } = render(BaseButton, { props: { labelKey: variant, variant } })
       expect(screen.getByRole('button', { name: variant })).toHaveClass(shadow, 'active:translate-y-1', 'active:shadow-none')
       unmount()

@@ -5,7 +5,7 @@ import LeaderboardRow from './LeaderboardRow.vue'
 describe('LeaderboardRow', () => {
   it('shows rank, name, score and rate', () => {
     render(LeaderboardRow, {
-      props: { rank: 2, user: { name: 'Ulysse', firstTry: 12, total: 15 }, highlighted: true },
+      props: { rank: 2, user: { id: 'u1', name: 'Ulysse', firstTry: 12, total: 15 }, highlighted: true },
     })
     expect(screen.getByText('2')).toBeInTheDocument()
     expect(screen.getByText('Ulysse')).toBeInTheDocument()

@@ -36,3 +36,5 @@ export const ICONS = {
   signature: Signature,
   web: Globe,
 }
+
+export type IconName = keyof typeof ICONS

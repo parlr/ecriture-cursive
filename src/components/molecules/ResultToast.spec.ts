@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import ResultToast from './ResultToast.vue'
 
-const renderToast = (props) => render(ResultToast, { props: { messageKey: 'well-done', score: 0.97, ...props } })
+const renderToast = (props: { messageKey?: string; tone?: 'retry' } = {}) => render(ResultToast, { props: { messageKey: 'well-done', score: 0.97, ...props } })
 
 describe('ResultToast', () => {
   it('announces the message with the score', () => {

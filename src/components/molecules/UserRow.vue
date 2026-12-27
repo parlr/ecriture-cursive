@@ -1,30 +1,28 @@
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 import IconButton from '@/components/atoms/IconButton.vue'
-import { ICONS } from '@/components/atoms/icons.js'
+import { ICONS } from '@/components/atoms/icons.ts'
 import ScorePill from '@/components/atoms/ScorePill.vue'
 import UserAvatar from '@/components/atoms/UserAvatar.vue'
+import type { User } from '@/domain/users.ts'
 
-const props = defineProps({
-  user: { type: Object, required: true },
-  current: { type: Boolean, required: true },
-})
-const emit = defineEmits(['select', 'settings', 'delete'])
+const props = defineProps<{ user: User; current: boolean }>()
+const emit = defineEmits<{ select: [id: string]; settings: [id: string]; delete: [id: string] }>()
 
 // Swiping the row left slides it over a trash button; swiping right hides it again.
 const TRASH_WIDTH = 64
 const SWIPE_MIN = 40
 const open = ref(false)
 const offset = ref(0)
-let start = null
+let start: { x: number; y: number } | null = null
 let swiped = false
 
-function down(event) {
+function down(event: PointerEvent) {
   start = { x: event.clientX, y: event.clientY }
   swiped = false
 }
 
-function move(event) {
+function move(event: PointerEvent) {
   if (!start) return
   const dx = event.clientX - start.x
   if (Math.abs(dx) < Math.abs(event.clientY - start.y)) return
@@ -33,7 +31,7 @@ function move(event) {
   if (Math.abs(dx) > 5) swiped = true
 }
 
-function up(event) {
+function up(event: PointerEvent) {
   if (!start) return
   const dx = event.clientX - start.x
   if (dx <= -SWIPE_MIN) open.value = true

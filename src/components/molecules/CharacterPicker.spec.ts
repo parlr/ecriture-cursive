@@ -3,7 +3,16 @@ import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import CharacterPicker from './CharacterPicker.vue'
 
-const props = { characters: 'abc', groups: { uppercase: false, lowercase: true, digits: false } }
+const groups = {
+  uppercase: false,
+  lowercase: true,
+  digits: false,
+  chinese: false,
+  hiragana: false,
+  katakana: false,
+  hangul: false,
+}
+const props = { characters: 'abc', groups }
 
 describe('CharacterPicker', () => {
   it('emits a group toggle', async () => {
@@ -24,7 +33,7 @@ describe('CharacterPicker', () => {
   })
 
   it('emits a script toggle, pressed when the whole script is in the list', async () => {
-    const { emitted } = render(CharacterPicker, { props: { ...props, groups: { ...props.groups, hangul: true } } })
+    const { emitted } = render(CharacterPicker, { props: { ...props, groups: { ...groups, hangul: true } } })
     expect(screen.getByRole('button', { name: 'character-picker-hangul', pressed: true })).toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: 'character-picker-chinese' }))
     expect(emitted('toggle-group')).toEqual([['chinese', true]])

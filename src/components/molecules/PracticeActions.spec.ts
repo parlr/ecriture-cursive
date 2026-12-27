@@ -3,10 +3,10 @@ import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import PracticeActions from './PracticeActions.vue'
 
-const renderActions = (props) =>
+const renderActions = (props: { canCheck?: boolean; canUndo?: boolean; succeeded?: boolean } = {}) =>
   render(PracticeActions, { props: { canCheck: true, canUndo: true, succeeded: false, ...props } })
-const button = (name) => screen.getByRole('button', { name: `practice-session-${name}` })
-const queryButton = (name) => screen.queryByRole('button', { name: `practice-session-${name}` })
+const button = (name: string) => screen.getByRole('button', { name: `practice-session-${name}` })
+const queryButton = (name: string) => screen.queryByRole('button', { name: `practice-session-${name}` })
 
 describe('PracticeActions', () => {
   it('puts a wide check button between labelled undo and skip buttons', () => {

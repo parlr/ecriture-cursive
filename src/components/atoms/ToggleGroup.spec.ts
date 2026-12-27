@@ -2,6 +2,7 @@ import { render, screen, within } from '@testing-library/vue'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import ToggleGroup from './ToggleGroup.vue'
+import type { ToggleOption } from './toggleOption.ts'
 
 const options = [
   { value: 'upper', labelKey: 'uppercase' },
@@ -9,8 +10,9 @@ const options = [
   { value: 'digits', labelKey: 'digits' },
 ]
 
-const renderGroup = (props) => render(ToggleGroup, { props: { labelKey: 'characters', options, pressed: [], ...props } })
-const button = (name) => screen.getByRole('button', { name })
+const renderGroup = (props: { options?: ToggleOption[]; pressed?: string[]; tone?: 'secondary' } = {}) =>
+  render(ToggleGroup, { props: { labelKey: 'characters', options, pressed: [], ...props } })
+const button = (name: string) => screen.getByRole('button', { name })
 
 describe('ToggleGroup', () => {
   it('joins its options in one named group', () => {

@@ -1,26 +1,30 @@
-<script setup>
+<script setup lang="ts">
 import { onBeforeUnmount, ref } from 'vue'
-import { ICONS } from './icons.js'
+import { ICONS, type IconName } from './icons.ts'
 import SparkleBurst from './SparkleBurst.vue'
 
-const props = defineProps({
-  labelKey: { type: String, required: true },
-  icon: { type: String, required: true, validator: (v) => v in ICONS },
-  // How long the button must be held, in milliseconds.
-  duration: { type: Number, default: 400 },
-})
-const emit = defineEmits(['hold'])
+const props = withDefaults(
+  defineProps<{
+    labelKey: string
+    icon: IconName
+    /** How long the button must be held, in milliseconds. */
+    duration?: number
+  }>(),
+  { duration: 400 },
+)
+const emit = defineEmits<{ hold: [] }>()
 
 // Sparkles fly while the button is held, past the finger that hides it. They stop if it leaves
 // early; after a full hold, the last ones finish their flight.
 const LAST_SPARKLES_MS = 500
 const burst = ref(0)
 const sparkling = ref(false)
-let holdTimer = null
-let sparkleTimer = null
+type Timer = ReturnType<typeof setTimeout>
+let holdTimer: Timer | undefined
+let sparkleTimer: Timer | undefined
 
-function press(event) {
-  if (holdTimer || event?.repeat) return
+function press(event: PointerEvent | KeyboardEvent) {
+  if (holdTimer || ('repeat' in event && event.repeat)) return
   clearTimeout(sparkleTimer)
   burst.value++
   sparkling.value = true
@@ -28,7 +32,7 @@ function press(event) {
 }
 
 function complete() {
-  holdTimer = null
+  holdTimer = undefined
   sparkleTimer = setTimeout(() => (sparkling.value = false), LAST_SPARKLES_MS)
   emit('hold')
 }
@@ -36,7 +40,7 @@ function complete() {
 function release() {
   if (!holdTimer) return
   clearTimeout(holdTimer)
-  holdTimer = null
+  holdTimer = undefined
   sparkling.value = false
 }
 

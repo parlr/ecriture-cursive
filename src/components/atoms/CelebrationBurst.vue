@@ -1,8 +1,11 @@
-<script setup>
-defineProps({
-  // The star leaves with the success message; the confetti has already fallen by then.
-  star: { type: Boolean, default: true },
-})
+<script setup lang="ts">
+withDefaults(
+  defineProps<{
+    /** The star leaves with the success message; the confetti has already fallen by then. */
+    star?: boolean
+  }>(),
+  { star: true },
+)
 
 // Each piece flies to its own spot (x, y in px) while it spins (r in deg).
 const CONFETTI = [
@@ -19,7 +22,7 @@ const CONFETTI = [
   { x: -170, y: -300, r: 340, color: '#9ec5ff', delay: 0.1 },
   { x: 180, y: -250, r: -360, color: '#ff6b3d', delay: 0.14 },
 ]
-const pieceStyle = ({ x, y, r, color, delay }) => ({
+const pieceStyle = ({ x, y, r, color, delay }: (typeof CONFETTI)[number]) => ({
   '--x': `${x}px`,
   '--y': `${y}px`,
   '--r': `${r}deg`,

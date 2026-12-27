@@ -1,7 +1,5 @@
-<script setup>
-defineProps({
-  version: { type: String, required: true },
-})
+<script setup lang="ts">
+defineProps<{ version: string }>()
 
 const AUTHOR = { name: 'Édouard Lopez', url: 'https://github.com/edouard-lopez' }
 const LINK =
