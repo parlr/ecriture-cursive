@@ -1,18 +1,52 @@
+/** How long to wait for a font whose address does not answer. */
+export const FONT_TIMEOUT_MS = 5_000
+
+const BROWSER_FONT = { display: 'cursive', mask: 'cursive' }
+
+// By address: the promise of a CSS family name. A failure is kept too, so practice waits only once.
 const loaded = new Map()
 let familyCount = 0
 
-/** Loads a font file once and returns the CSS family name to draw with. */
+const timeout = (ms) =>
+  new Promise((_, reject) => setTimeout(() => reject(new Error('The font took too long to load')), ms))
+
+/** Loads a font once and returns the CSS family name to draw with. */
 export function loadFontFace(url) {
   if (typeof FontFace === 'undefined') return Promise.resolve('cursive')
   if (!loaded.has(url)) {
     const family = `model-font-${familyCount++}`
-    const face = new FontFace(family, `url("${url}")`)
-    const promise = face.load().then((f) => {
-      document.fonts.add(f)
+    const arrival = new FontFace(family, `url("${url}")`).load().then((face) => {
+      document.fonts.add(face)
       return family
     })
-    promise.catch(() => loaded.delete(url))
-    loaded.set(url, promise)
+    const inTime = Promise.race([arrival, timeout(FONT_TIMEOUT_MS)])
+    loaded.set(url, inTime)
+    // A font that arrives late serves the next characters.
+    arrival.then(
+      () => loaded.set(url, arrival),
+      () => {},
+    )
   }
   return loaded.get(url)
+}
+
+const fontStack = (...families) => families.map((family) => `"${family}"`).join(', ')
+
+async function loadStacks({ display, mask, missing }) {
+  const [displayFamily, maskFamily, ...rest] = await Promise.all(
+    [display, mask, missing].filter(Boolean).map(loadFontFace),
+  )
+  return { display: fontStack(displayFamily, ...rest), mask: fontStack(maskFamily, ...rest) }
+}
+
+/**
+ * Loads the fonts of `modelFontUrls`, and answers with the CSS font stacks to draw with: the backup
+ * fonts when a custom one does not load, or else the browser's.
+ */
+export async function loadModelFonts({ backup, ...urls }) {
+  try {
+    return await loadStacks(urls)
+  } catch {
+    return backup ? loadModelFonts(backup) : BROWSER_FONT
+  }
 }

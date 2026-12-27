@@ -18,11 +18,15 @@ const NOTO_SERIF = { han, kana, hangul }
  * The display font is what the child sees; the mask font is what the tracing is graded against.
  * Marelle LIGNES draws ruling lines inside each glyph, so grading uses plain Marelle,
  * whose letters sit exactly on the same outlines. Marelle has no Chinese, Japanese or Korean
- * glyphs: those draw in Noto Serif, for both display and grading. A custom font still comes
- * first, with Noto Serif as `fallback` for the glyphs it lacks.
+ * glyphs: those draw in Noto Serif, for both display and grading.
+ *
+ * A custom font comes first, from its own address. `missing` completes it with Noto Serif for the
+ * glyphs it lacks; the browser completes it for Latin letters. `backup` replaces it when it does
+ * not load.
  */
 export function modelFontUrls(font, character = '') {
   const noto = NOTO_SERIF[scriptOf(character)]
-  if (font.source === 'default') return noto ? { display: noto, mask: noto } : { display: marelleLignes, mask: marelle }
-  return { display: font.url, mask: font.url, ...(noto && { fallback: noto }) }
+  const own = noto ? { display: noto, mask: noto } : { display: marelleLignes, mask: marelle }
+  if (font.source === 'default') return own
+  return { display: font.url, mask: font.url, ...(noto && { missing: noto }), backup: own }
 }

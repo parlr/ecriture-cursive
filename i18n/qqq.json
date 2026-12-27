@@ -26,7 +26,6 @@
   "practice-session-success-first-try": "Message after a successful tracing at the first attempt.",
   "practice-session-empty": "Shown when the character list is empty.",
   "tracing-board-label": "Accessible label of the drawing area. $1: character to trace.",
-  "tracing-board-font-error": "Shown when the configured font fails to load.",
   "settings-view-title": "Title of the settings page.",
   "settings-panel-order": "Heading of the order setting.",
   "settings-panel-alphabetical": "Option: characters in list order.",

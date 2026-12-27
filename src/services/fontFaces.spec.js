@@ -14,12 +14,16 @@ class FakeFontFace {
     requests.push(this.url)
     return new Promise((resolve, reject) => {
       network[this.url] = { arrive: () => resolve(this), fail: () => reject(new Error('network')) }
+      if (this.url.startsWith('data:')) resolve(this)
     })
   }
 }
 let requests
+const stackOf = (...urls) => urls.map((url) => `"${added.find((face) => face.url === url).family}"`).join(', ')
+const settle = () => vi.advanceTimersByTimeAsync(0)
 
 beforeEach(async () => {
+  vi.useFakeTimers()
   network = {}
   added = []
   requests = []
@@ -29,19 +33,53 @@ beforeEach(async () => {
   service = await import('./fontFaces.js')
 })
 afterEach(() => {
+  vi.useRealTimers()
   vi.unstubAllGlobals()
   delete document.fonts
 })
 
-describe('loadFontFace', () => {
-  it('never gives two fonts the same family, even after a failure', async () => {
-    const bad = service.loadFontFace('bad')
-    const good = service.loadFontFace('good')
-    network.bad.fail()
-    network.good.arrive()
-    await expect(bad).rejects.toThrow()
-    const other = service.loadFontFace('other')
-    network.other.arrive()
-    expect(await other).not.toBe(await good)
+const own = { display: 'data:lines', mask: 'data:plain' }
+const custom = { display: 'custom', mask: 'custom', backup: own }
+
+describe('loadModelFonts', () => {
+  it('answers with the embedded fonts', async () => {
+    expect(await service.loadModelFonts(own)).toEqual({
+      display: stackOf('data:lines'),
+      mask: stackOf('data:plain'),
+    })
+  })
+
+  it('answers only once a custom font has arrived, with the font for missing glyphs after it', async () => {
+    const done = vi.fn()
+    const loading = service.loadModelFonts({ ...custom, missing: 'data:noto' }).then(done)
+    await settle()
+    expect(done).not.toHaveBeenCalled()
+    network.custom.arrive()
+    await loading
+    const both = stackOf('custom', 'data:noto')
+    expect(done).toHaveBeenCalledWith({ display: both, mask: both })
+  })
+
+  it('uses the backup when a custom font fails, and does not wait for it again', async () => {
+    const loading = service.loadModelFonts(custom)
+    network.custom.fail()
+    expect((await loading).display).toBe(stackOf('data:lines'))
+    expect((await service.loadModelFonts(custom)).display).toBe(stackOf('data:lines'))
+    expect(requests.filter((url) => url === 'custom')).toHaveLength(1)
+  })
+
+  it('uses the backup when a custom font is late, then the custom font once it arrives', async () => {
+    const loading = service.loadModelFonts(custom)
+    await vi.advanceTimersByTimeAsync(service.FONT_TIMEOUT_MS)
+    expect((await loading).display).toBe(stackOf('data:lines'))
+    network.custom.arrive()
+    await settle()
+    expect((await service.loadModelFonts(custom)).display).toBe(stackOf('custom'))
+  })
+
+  it('uses the browser font when nothing loads', async () => {
+    const loading = service.loadModelFonts({ display: 'a', mask: 'a' })
+    network.a.fail()
+    expect(await loading).toEqual({ display: 'cursive', mask: 'cursive' })
   })
 })
