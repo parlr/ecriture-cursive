@@ -47,14 +47,15 @@ export function tryFont(url) {
 const fontStack = (...families) => families.map((family) => `"${family}"`).join(', ')
 
 async function loadStacks({ display, mask, missing }) {
-  const urls = [display, mask, ...(missing ? [missing] : [])]
+  const urls = [display, mask, missing ?? []].flat()
   const [displayFamily, maskFamily, ...rest] = await Promise.all(urls.map(loadFontFace))
   return { display: fontStack(displayFamily, ...rest), mask: fontStack(maskFamily, ...rest) }
 }
 
 /**
  * Loads the fonts of `modelFontUrls`, and answers with the CSS font stacks to draw with: the backup
- * fonts when a custom one does not load, or else the browser's.
+ * fonts when a custom one does not load, or else the browser's. `missing` is one font or several,
+ * for the glyphs the first one lacks.
  */
 export async function loadModelFonts({ backup, ...urls }) {
   try {

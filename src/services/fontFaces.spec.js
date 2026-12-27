@@ -60,6 +60,11 @@ describe('loadModelFonts', () => {
     expect(done).toHaveBeenCalledWith({ display: both, mask: both })
   })
 
+  it('takes several fonts for missing glyphs, in order', async () => {
+    const { display } = await service.loadModelFonts({ display: 'data:lines', mask: 'data:lines', missing: ['data:han', 'data:kana'] })
+    expect(display).toBe(stackOf('data:lines', 'data:han', 'data:kana'))
+  })
+
   it('uses the backup when a custom font fails, and does not wait for it again', async () => {
     const loading = service.loadModelFonts(custom)
     network.custom.fail()

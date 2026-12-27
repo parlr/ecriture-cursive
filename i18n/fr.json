@@ -46,12 +46,10 @@
   "character-picker-list": "Liste des caractères",
   "character-picker-hint": "Modifie la liste librement, par exemple « é à ç ».",
   "font-picker-source": "Source de la police",
-  "font-picker-default": "Marelle LIGNES (par défaut)",
-  "font-picker-file": "Fichier…",
-  "font-picker-url": "Adresse web…",
+  "font-picker-default": "Marelle",
+  "font-picker-url": "Web",
   "font-picker-url-placeholder": "https://…/police.woff2",
   "font-picker-apply": "Appliquer",
-  "font-picker-current-file": "Fichier actuel : $1",
   "leaderboard-view-title": "Classement",
   "leaderboard-empty": "Personne n'a encore joué.",
   "leaderboard-rule": "Gagne qui réussit le plus souvent du premier coup. À égalité, celui qui a le plus écrit passe devant.",
@@ -79,6 +77,9 @@
   "settings-panel-color": "Couleur",
   "color-swatches-label": "Couleur de l’interface",
   "font-preview-sample": "Le chat écrit 123",
+  "font-preview-label": "Texte d’essai",
+  "font-preview-hint": "Écris ou colle un texte pour voir si la police a tous les signes.",
+  "font-preview-characters": "Essayer les signes à écrire",
   "font-preview-error": "Cette police ne marche pas. L’application garde celle d’avant.",
   "font-preview-loading": "La police se charge",
   "changelog-view-entry-0-5-0": "Chaque enfant a ses propres réglages : caractères, police, seuil, langue et couleur. Un aperçu montre la police choisie.",
@@ -105,5 +106,6 @@
   "changelog-view-entry-0-12-0": "Essaie d’autres écritures : chinois, hiragana, katakana et coréen. Chaque signe s’écrit dans une grille 田, avec une police qui se charge seulement quand on en a besoin.",
   "changelog-view-entry-0-13-0": "Ton dessin t’attend : ouvre les réglages ou le classement, reviens, et continue là où tu en étais.",
   "changelog-view-entry-0-13-1": "Les signes chinois, japonais et coréens s’écrivent avec un trait plus fin, et il faut les suivre de plus près pour avoir 100 %.",
-  "changelog-view-entry-0-13-2": "La lettre s’affiche seulement quand sa police est prête, jamais dans une autre police avant. Les réglages vérifient que ta police marche avant de l’utiliser."
+  "changelog-view-entry-0-13-2": "La lettre s’affiche seulement quand sa police est prête, jamais dans une autre police avant. Les réglages vérifient que ta police marche avant de l’utiliser.",
+  "changelog-view-entry-0-14-0": "La police se choisit avec deux boutons, Marelle ou Web, et l’application garde ta dernière adresse. On n’envoie plus de fichier de police. L’aperçu se modifie : colle un texte pour vérifier les signes d’une police."
 }

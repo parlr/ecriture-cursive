@@ -1,11 +1,12 @@
 import { DEFAULT_CHARACTERS } from './characters.js'
 import { DEFAULT_COLOR } from './colors.js'
+import { DEFAULT_FONT } from './fonts.js'
 import { DEFAULT_THRESHOLD } from './threshold.js'
 
 export const DEFAULT_SETTINGS = {
   order: 'alphabetical',
   characters: DEFAULT_CHARACTERS,
-  font: { source: 'default' },
+  font: DEFAULT_FONT,
   threshold: DEFAULT_THRESHOLD,
   locale: null,
   color: DEFAULT_COLOR,

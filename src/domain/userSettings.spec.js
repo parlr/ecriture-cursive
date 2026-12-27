@@ -7,7 +7,7 @@ describe('user settings', () => {
     expect(DEFAULT_SETTINGS).toEqual({
       order: 'alphabetical',
       characters: DEFAULT_CHARACTERS,
-      font: { source: 'default' },
+      font: { source: 'default', address: '' },
       threshold: 95,
       locale: null,
       color: '#6236ff',

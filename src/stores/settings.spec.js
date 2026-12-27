@@ -109,14 +109,12 @@ describe('settings store', () => {
     expect(store.font).toEqual({ source: 'url', url: 'https://example.org/font.woff2' })
   })
 
-  it('uses a font from a file', () => {
+  it('remembers the last address while the default font is used', () => {
     const store = useSettingsStore()
-    store.useFontFile('ma-police.ttf', 'data:font/ttf;base64,AAAA')
-    expect(store.font).toEqual({
-      source: 'file',
-      name: 'ma-police.ttf',
-      url: 'data:font/ttf;base64,AAAA',
-    })
+    store.useFontUrl('https://example.org/font.woff2')
+    store.useDefaultFont()
+    expect(store.font).toEqual({ source: 'default' })
+    expect(store.fontAddress).toBe('https://example.org/font.woff2')
   })
 
   it('keeps settings after a reload', () => {
