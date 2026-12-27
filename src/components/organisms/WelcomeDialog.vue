@@ -16,7 +16,7 @@ const locale = computed({ get: () => settings.activeLocale, set: settings.setLoc
 <template>
   <div v-if="!hasUser" class="fixed inset-0 z-30 grid place-items-center bg-ink/60 p-4">
     <div role="dialog" aria-modal="true" aria-labelledby="welcome-title" class="grid w-full max-w-md gap-3 rounded-2xl bg-white p-5 text-ink">
-      <LocaleToggle v-model="locale" :locales="LOCALES" class="justify-center" />
+      <LocaleToggle v-model="locale" :locales="LOCALES" />
       <h2 id="welcome-title" class="text-2xl font-extrabold">{{ $i18n('welcome-dialog-title') }}</h2>
       <NameForm submit-key="welcome-dialog-start" @submit="store.addUser" />
       <p class="text-sm text-muted">{{ $i18n('welcome-dialog-privacy') }}</p>

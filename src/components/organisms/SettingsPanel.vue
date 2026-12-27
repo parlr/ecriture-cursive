@@ -6,8 +6,8 @@ import BaseRange from '@/components/atoms/BaseRange.vue'
 import ColorSwatches from '@/components/atoms/ColorSwatches.vue'
 import FontPreview from '@/components/atoms/FontPreview.vue'
 import LocaleToggle from '@/components/atoms/LocaleToggle.vue'
+import ToggleGroup from '@/components/atoms/ToggleGroup.vue'
 import UserAvatar from '@/components/atoms/UserAvatar.vue'
-import SegmentedControl from '@/components/atoms/SegmentedControl.vue'
 import CharacterPicker from '@/components/molecules/CharacterPicker.vue'
 import FontPicker from '@/components/molecules/FontPicker.vue'
 import NameForm from '@/components/molecules/NameForm.vue'
@@ -63,7 +63,7 @@ const ORDERS = [
     </section>
     <section class="rounded-2xl bg-soft p-4">
       <h2 class="mb-2 font-extrabold">{{ $i18n('settings-panel-order') }}</h2>
-      <SegmentedControl v-model="order" :options="ORDERS" />
+      <ToggleGroup label-key="settings-panel-order" :options="ORDERS" :pressed="[order]" @toggle="order = $event" />
     </section>
     <section class="rounded-2xl bg-soft p-4">
       <h2 class="mb-2 font-extrabold">{{ $i18n('settings-panel-threshold') }}</h2>

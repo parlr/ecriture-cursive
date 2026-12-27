@@ -1,35 +1,31 @@
 <script setup>
-import ToggleChip from '@/components/atoms/ToggleChip.vue'
+import { computed } from 'vue'
+import ToggleGroup from '@/components/atoms/ToggleGroup.vue'
 import { PRIMARY_GROUPS, SECONDARY_GROUPS } from '@/domain/characters.js'
 
-defineProps({
+const props = defineProps({
   characters: { type: String, required: true },
   groups: { type: Object, required: true },
 })
 const emit = defineEmits(['toggle-group', 'update:characters'])
+
+const toOption = (group) => ({ value: group, labelKey: `character-picker-${group}` })
+const PRIMARY_OPTIONS = PRIMARY_GROUPS.map(toOption)
+const SECONDARY_OPTIONS = SECONDARY_GROUPS.map(toOption)
+const pressed = computed(() => Object.keys(props.groups).filter((group) => props.groups[group]))
+const toggle = (group, isOn) => emit('toggle-group', group, isOn)
 </script>
 
 <template>
   <div class="grid gap-2">
-    <div class="flex flex-wrap gap-2">
-      <ToggleChip
-        v-for="group in PRIMARY_GROUPS"
-        :key="group"
-        :label-key="`character-picker-${group}`"
-        :pressed="groups[group]"
-        @toggle="emit('toggle-group', group, $event)"
-      />
-    </div>
-    <div role="group" :aria-label="$i18n('character-picker-scripts')" class="flex flex-wrap gap-2">
-      <ToggleChip
-        v-for="group in SECONDARY_GROUPS"
-        :key="group"
-        tone="secondary"
-        :label-key="`character-picker-${group}`"
-        :pressed="groups[group]"
-        @toggle="emit('toggle-group', group, $event)"
-      />
-    </div>
+    <ToggleGroup label-key="settings-panel-characters" :options="PRIMARY_OPTIONS" :pressed="pressed" @toggle="toggle" />
+    <ToggleGroup
+      label-key="character-picker-scripts"
+      tone="secondary"
+      :options="SECONDARY_OPTIONS"
+      :pressed="pressed"
+      @toggle="toggle"
+    />
     <textarea
       :value="characters"
       rows="3"

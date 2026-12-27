@@ -2,7 +2,7 @@
 import { computed, ref, watch } from 'vue'
 import BaseButton from '@/components/atoms/BaseButton.vue'
 import BaseInput from '@/components/atoms/BaseInput.vue'
-import ToggleChip from '@/components/atoms/ToggleChip.vue'
+import ToggleGroup from '@/components/atoms/ToggleGroup.vue'
 
 const props = defineProps({
   source: { type: String, required: true, validator: (s) => ['default', 'url'].includes(s) },
@@ -44,16 +44,7 @@ function applyAddress() {
 
 <template>
   <div class="grid gap-3">
-    <div role="group" :aria-label="$i18n('font-picker-source')" class="flex flex-wrap gap-2">
-      <ToggleChip
-        v-for="option in SOURCES"
-        :key="option.value"
-        :label-key="option.labelKey"
-        :icon="option.icon"
-        :pressed="source === option.value"
-        @toggle="pick(option.value)"
-      />
-    </div>
+    <ToggleGroup label-key="font-picker-source" :options="SOURCES" :pressed="[source]" @toggle="pick" />
     <form v-if="showsAddress" class="flex gap-2" @submit.prevent="applyAddress">
       <BaseInput v-model="typedAddress" type="url" label-key="font-picker-url-placeholder" />
       <BaseButton type="submit" label-key="font-picker-apply" class="shrink-0" />
