@@ -1,12 +1,13 @@
 import { shallowRef, watch } from 'vue'
-import { loadModelFonts } from '@/services/fontFaces.js'
+import type { FontUrls } from '@/domain/fonts.ts'
+import { type FontStacks, loadModelFonts } from '@/services/fontFaces.ts'
 
 /**
  * Follows the fonts of `modelFontUrls` that `getUrls` returns, as CSS font stacks.
  * It is null until the first ones are ready, so nothing is drawn in another font before.
  */
-export function useModelFonts(getUrls) {
-  const fonts = shallowRef(null)
+export function useModelFonts(getUrls: () => FontUrls) {
+  const fonts = shallowRef<FontStacks | null>(null)
   watch(
     [() => getUrls().display, () => getUrls().mask, () => getUrls().missing],
     async (_new, _old, onCleanup) => {

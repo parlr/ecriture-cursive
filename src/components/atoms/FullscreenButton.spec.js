@@ -5,7 +5,7 @@ import { nextTick, ref } from 'vue'
 import FullscreenButton from './FullscreenButton.vue'
 
 const state = { isSupported: true, isFullscreen: ref(false), toggle: vi.fn() }
-vi.mock('@/composables/useFullscreen.js', () => ({ useFullscreen: () => state }))
+vi.mock('@/composables/useFullscreen.ts', () => ({ useFullscreen: () => state }))
 
 function renderButton({ isSupported = true, isFullscreen = false } = {}) {
   state.isSupported = isSupported

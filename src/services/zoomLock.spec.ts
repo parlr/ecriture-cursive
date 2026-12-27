@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest'
-import { lockZoom } from './zoomLock.js'
+import { lockZoom } from './zoomLock.ts'
 
 let unlock = () => {}
 afterEach(() => unlock())

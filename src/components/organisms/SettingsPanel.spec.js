@@ -2,13 +2,13 @@ import { fireEvent, render, screen, within } from '@testing-library/vue'
 import userEvent from '@testing-library/user-event'
 import { flushPromises } from '@vue/test-utils'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { tryFont } from '@/services/fontFaces.js'
-import { useSettingsStore } from '@/stores/settings.js'
-import { useUsersStore } from '@/stores/users.js'
+import { tryFont } from '@/services/fontFaces.ts'
+import { useSettingsStore } from '@/stores/settings.ts'
+import { useUsersStore } from '@/stores/users.ts'
 import { setupApp } from './testing.js'
 import SettingsPanel from './SettingsPanel.vue'
 
-vi.mock('@/services/fontFaces.js', () => ({
+vi.mock('@/services/fontFaces.ts', () => ({
   tryFont: vi.fn(),
   loadModelFonts: async ({ display, mask }) => ({ display, mask }),
 }))

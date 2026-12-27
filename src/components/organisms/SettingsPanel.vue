@@ -11,13 +11,13 @@ import UserAvatar from '@/components/atoms/UserAvatar.vue'
 import CharacterPicker from '@/components/molecules/CharacterPicker.vue'
 import FontPicker from '@/components/molecules/FontPicker.vue'
 import NameForm from '@/components/molecules/NameForm.vue'
-import { useFontTrial } from '@/composables/useFontTrial.js'
+import { useFontTrial } from '@/composables/useFontTrial.ts'
 import { THEME_COLORS } from '@/domain/colors.ts'
 import { previewFontUrls } from '@/domain/fonts.ts'
 import { LOCALES } from '@/domain/locales.ts'
 import { MAX_THRESHOLD, MIN_THRESHOLD } from '@/domain/threshold.ts'
-import { useSettingsStore } from '@/stores/settings.js'
-import { useUsersStore } from '@/stores/users.js'
+import { useSettingsStore } from '@/stores/settings.ts'
+import { useUsersStore } from '@/stores/users.ts'
 
 const settings = useSettingsStore()
 const { characters, groups, font, fontAddress } = storeToRefs(settings)

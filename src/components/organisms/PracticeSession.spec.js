@@ -3,13 +3,13 @@ import userEvent from '@testing-library/user-event'
 import { flushPromises } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { FONT_FILES } from '@/domain/fonts.ts'
-import { useSettingsStore } from '@/stores/settings.js'
-import { useUsersStore } from '@/stores/users.js'
+import { useSettingsStore } from '@/stores/settings.ts'
+import { useUsersStore } from '@/stores/users.ts'
 import { setupApp } from './testing.js'
 import PracticeSession from './PracticeSession.vue'
 
 // jsdom has no Fullscreen API: pretend the browser has one, so the button shows.
-vi.mock('@/composables/useFullscreen.js', async () => {
+vi.mock('@/composables/useFullscreen.ts', async () => {
   const { ref } = await import('vue')
   return { useFullscreen: () => ({ isSupported: true, isFullscreen: ref(false), toggle: () => {} }) }
 })

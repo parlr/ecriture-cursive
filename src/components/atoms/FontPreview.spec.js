@@ -2,10 +2,10 @@ import { render, screen } from '@testing-library/vue'
 import userEvent from '@testing-library/user-event'
 import { flushPromises } from '@vue/test-utils'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { loadModelFonts } from '@/services/fontFaces.js'
+import { loadModelFonts } from '@/services/fontFaces.ts'
 import FontPreview from './FontPreview.vue'
 
-vi.mock('@/services/fontFaces.js', () => ({ loadModelFonts: vi.fn() }))
+vi.mock('@/services/fontFaces.ts', () => ({ loadModelFonts: vi.fn() }))
 
 const fonts = { display: 'a', mask: 'a' }
 const queryText = () => screen.queryByRole('textbox', { name: 'font-preview-label' })

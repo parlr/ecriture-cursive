@@ -1,13 +1,13 @@
 import { createPinia } from 'pinia'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createApp } from 'vue'
-import { STORAGE, createMemoryStorage, load, save } from './storage.js'
-import { useSettingsStore } from './settings.js'
-import { useUsersStore } from './users.js'
+import { type AppStorage, STORAGE, createMemoryStorage, load, save } from './storage.ts'
+import { useSettingsStore } from './settings.ts'
+import { useUsersStore } from './users.ts'
 
 beforeEach(() => localStorage.clear())
 
-function appWith(storage) {
+function appWith(storage: AppStorage) {
   const app = createApp({ render: () => null })
   const pinia = createPinia()
   app.use(pinia).provide(STORAGE, storage)
@@ -45,7 +45,7 @@ describe('stores with a provided storage', () => {
     const seed = { users: { users: [{ id: 'u', name: 'Léa', firstTry: 1, total: 2 }], currentId: 'u' } }
     const app = appWith(createMemoryStorage(seed))
     const users = app.runWithContext(() => useUsersStore())
-    expect(users.current.name).toBe('Léa')
+    expect(users.current?.name).toBe('Léa')
     users.addUser('Noé')
     app.runWithContext(() => useSettingsStore()).setThreshold(85)
     expect(localStorage.length).toBe(0)

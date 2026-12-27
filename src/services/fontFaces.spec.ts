@@ -1,12 +1,14 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 // jsdom has no FontFace: each test answers for the network through `network[url]`.
-let network
-let added
-let service
+let network: Record<string, { arrive: () => void; fail: () => void }>
+let added: FakeFontFace[]
+let service: typeof import('./fontFaces.ts')
 
 class FakeFontFace {
-  constructor(family, source) {
+  readonly family: string
+  readonly url: string
+  constructor(family: string, source: string) {
     this.family = family
     this.url = source.slice('url("'.length, -'")'.length)
   }
@@ -18,8 +20,8 @@ class FakeFontFace {
     })
   }
 }
-let requests
-const stackOf = (...urls) => urls.map((url) => `"${added.find((face) => face.url === url).family}"`).join(', ')
+let requests: string[]
+const stackOf = (...urls: string[]) => urls.map((url) => `"${added.find((face) => face.url === url)!.family}"`).join(', ')
 const settle = () => vi.advanceTimersByTimeAsync(0)
 
 beforeEach(async () => {
@@ -28,14 +30,14 @@ beforeEach(async () => {
   added = []
   requests = []
   vi.stubGlobal('FontFace', FakeFontFace)
-  Object.defineProperty(document, 'fonts', { configurable: true, value: { add: (face) => added.push(face) } })
+  Object.defineProperty(document, 'fonts', { configurable: true, value: { add: (face: FakeFontFace) => added.push(face) } })
   vi.resetModules() // Forgets the fonts of the previous test.
-  service = await import('./fontFaces.js')
+  service = await import('./fontFaces.ts')
 })
 afterEach(() => {
   vi.useRealTimers()
   vi.unstubAllGlobals()
-  delete document.fonts
+  Reflect.deleteProperty(document, 'fonts')
 })
 
 const own = { display: 'data:lines', mask: 'data:plain' }

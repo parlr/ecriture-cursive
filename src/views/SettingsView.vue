@@ -3,8 +3,8 @@ import { storeToRefs } from 'pinia'
 import AppFooter from '@/components/molecules/AppFooter.vue'
 import SettingsPanel from '@/components/organisms/SettingsPanel.vue'
 import { possessive } from '@/domain/names.ts'
-import { useSettingsStore } from '@/stores/settings.js'
-import { useUsersStore } from '@/stores/users.js'
+import { useSettingsStore } from '@/stores/settings.ts'
+import { useUsersStore } from '@/stores/users.ts'
 import { version } from '../../package.json'
 
 const { current } = storeToRefs(useUsersStore())

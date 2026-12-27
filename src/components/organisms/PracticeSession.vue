@@ -22,8 +22,8 @@ import {
   undoStroke,
 } from '@/domain/practice.ts'
 import { toRatio } from '@/domain/threshold.ts'
-import { useSettingsStore } from '@/stores/settings.js'
-import { useUsersStore } from '@/stores/users.js'
+import { useSettingsStore } from '@/stores/settings.ts'
+import { useUsersStore } from '@/stores/users.ts'
 import TracingBoard from './TracingBoard.vue'
 
 const settings = useSettingsStore()

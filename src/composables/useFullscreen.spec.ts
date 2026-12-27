@@ -1,12 +1,12 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { effectScope } from 'vue'
-import { useFullscreen } from './useFullscreen.js'
+import { useFullscreen } from './useFullscreen.ts'
 
 // jsdom has no Fullscreen API: each test describes the browser it runs in.
 function fakeBrowser({ prefix = '', supported = true } = {}) {
   const root = document.documentElement
-  const name = (standard, webkit) => (prefix ? webkit : standard)
-  let element = null
+  const name = (standard: string, webkit: string) => (prefix ? webkit : standard)
+  let element: Element | null = null
   const change = () => document.dispatchEvent(new Event(`${prefix}fullscreenchange`))
   const enter = vi.fn(async () => {
     element = root
@@ -36,14 +36,13 @@ function fakeBrowser({ prefix = '', supported = true } = {}) {
 
 const KEYS = ['fullscreenEnabled', 'fullscreenElement', 'exitFullscreen', 'webkitFullscreenEnabled', 'webkitFullscreenElement', 'webkitExitFullscreen']
 afterEach(() => {
-  for (const key of KEYS) delete document[key]
-  delete document.documentElement.requestFullscreen
-  delete document.documentElement.webkitRequestFullscreen
+  for (const key of KEYS) Reflect.deleteProperty(document, key)
+  for (const key of ['requestFullscreen', 'webkitRequestFullscreen']) Reflect.deleteProperty(document.documentElement, key)
 })
 
 function inScope() {
   const scope = effectScope()
-  const fullscreen = scope.run(useFullscreen)
+  const fullscreen = scope.run(() => useFullscreen())!
   return { ...fullscreen, stop: () => scope.stop() }
 }
 

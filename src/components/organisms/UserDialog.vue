@@ -8,8 +8,8 @@ import DeleteUserDialog from '@/components/molecules/DeleteUserDialog.vue'
 import NameForm from '@/components/molecules/NameForm.vue'
 import UserRow from '@/components/molecules/UserRow.vue'
 import { LOCALES } from '@/domain/locales.ts'
-import { useSettingsStore } from '@/stores/settings.js'
-import { useUsersStore } from '@/stores/users.js'
+import { useSettingsStore } from '@/stores/settings.ts'
+import { useUsersStore } from '@/stores/users.ts'
 
 const props = defineProps({
   // Opened from the "+" button: the new name field gets the focus.

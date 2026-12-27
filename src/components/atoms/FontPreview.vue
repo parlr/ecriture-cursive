@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue'
-import { useModelFonts } from '@/composables/useModelFonts.js'
+import { useModelFonts } from '@/composables/useModelFonts.ts'
 import BaseButton from './BaseButton.vue'
 import LoadingSpinner from './LoadingSpinner.vue'
 

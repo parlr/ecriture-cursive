@@ -2,17 +2,19 @@ import { defineStore } from 'pinia'
 import { computed, ref, watch } from 'vue'
 import {
   CHARACTER_GROUPS,
+  type CharacterGroup,
+  type CharacterOrder,
   hasGroup,
   parseCharacters,
   toggleGroup as toggleGroupIn,
 } from '../domain/characters.ts'
 import { isThemeColor, themeColor } from '../domain/colors.ts'
 import { activeFont } from '../domain/fonts.ts'
-import { resolveLocale } from '../domain/locales.ts'
+import { type LocaleCode, resolveLocale } from '../domain/locales.ts'
 import { clampThreshold } from '../domain/threshold.ts'
-import { forgetUser, readSettings, settingsFor, updateFor } from '../domain/userSettings.ts'
-import { useStorage } from './storage.js'
-import { useUsersStore } from './users.js'
+import { type SavedSettings, type Settings, forgetUser, readSettings, settingsFor, updateFor } from '../domain/userSettings.ts'
+import { useStorage } from './storage.ts'
+import { useUsersStore } from './users.ts'
 
 const KEY = 'settings'
 
@@ -20,18 +22,19 @@ const KEY = 'settings'
 export const useSettingsStore = defineStore('settings', () => {
   const { load, save } = useStorage()
   const users = useUsersStore()
-  const state = ref(readSettings(load(KEY, {})))
+  const state = ref(readSettings(load<SavedSettings>(KEY, {})))
   watch(state, () => save(KEY, state.value), { deep: true, flush: 'sync' })
 
   const current = computed(() => settingsFor(state.value, users.currentId))
-  const update = (patch) => (state.value = updateFor(state.value, users.currentId, patch))
-  const field = (name) => computed(() => current.value[name])
+  const update = (patch: Partial<Settings>) => (state.value = updateFor(state.value, users.currentId, patch))
+  const field = <K extends keyof Settings>(name: K) => computed(() => current.value[name])
 
   const characters = field('characters')
   const characterList = computed(() => parseCharacters(characters.value))
-  const groups = computed(() =>
-    Object.fromEntries(Object.keys(CHARACTER_GROUPS).map((g) => [g, hasGroup(characters.value, g)])),
-  )
+  const groups = computed(() => {
+    const names = Object.keys(CHARACTER_GROUPS) as CharacterGroup[]
+    return Object.fromEntries(names.map((g) => [g, hasGroup(characters.value, g)])) as Record<CharacterGroup, boolean>
+  })
 
   const savedFont = field('font')
   const font = computed(() => activeFont(savedFont.value))
@@ -51,14 +54,14 @@ export const useSettingsStore = defineStore('settings', () => {
     characterList,
     groups,
     activeLocale,
-    forgetUser: (userId) => (state.value = forgetUser(state.value, userId)),
-    setOrder: (order) => update({ order }),
-    setCharacters: (text) => update({ characters: text }),
-    toggleGroup: (group, enabled) => update({ characters: toggleGroupIn(characters.value, group, enabled) }),
-    setThreshold: (percent) => update({ threshold: clampThreshold(percent) }),
-    setLocale: (code) => update({ locale: code }),
-    setColor: (color) => isThemeColor(color) && update({ color }),
+    forgetUser: (userId: string) => (state.value = forgetUser(state.value, userId)),
+    setOrder: (order: CharacterOrder) => update({ order }),
+    setCharacters: (text: string) => update({ characters: text }),
+    toggleGroup: (group: CharacterGroup, enabled: boolean) => update({ characters: toggleGroupIn(characters.value, group, enabled) }),
+    setThreshold: (percent: number) => update({ threshold: clampThreshold(percent) }),
+    setLocale: (code: LocaleCode) => update({ locale: code }),
+    setColor: (color: string) => isThemeColor(color) && update({ color }),
     useDefaultFont: () => update({ font: { source: 'default', address: fontAddress.value } }),
-    useFontUrl: (url) => update({ font: { source: 'url', address: url.trim() } }),
+    useFontUrl: (url: string) => update({ font: { source: 'url', address: url.trim() } }),
   }
 })

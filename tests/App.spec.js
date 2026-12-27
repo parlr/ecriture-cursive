@@ -51,7 +51,7 @@ describe('App theme', () => {
   it('paints the interface with the current child color', async () => {
     await renderApp()
     await startAs('Léa')
-    const { useSettingsStore } = await import('../src/stores/settings.js')
+    const { useSettingsStore } = await import('../src/stores/settings.ts')
     useSettingsStore().setColor('#db2777')
     await nextTick()
     expect(document.documentElement.style.getPropertyValue('--color-primary')).toBe('#db2777')
@@ -60,11 +60,11 @@ describe('App theme', () => {
   it('keeps a styleguide demo color inside its own screen', async () => {
     document.documentElement.style.setProperty('--color-primary', '#3b2fc9')
     const { pinia } = setupApp()
-    const { STORAGE, createMemoryStorage } = await import('../src/stores/storage.js')
+    const { STORAGE, createMemoryStorage } = await import('../src/stores/storage.ts')
     const router = createAppRouter('memory')
     router.push('/')
     await router.isReady()
-    const { useSettingsStore } = await import('../src/stores/settings.js')
+    const { useSettingsStore } = await import('../src/stores/settings.ts')
     const { container } = render(App, {
       global: { plugins: [pinia, router], provide: { setLocale: () => {}, [STORAGE]: createMemoryStorage() } },
     })
@@ -87,7 +87,7 @@ describe('App practice state', () => {
   async function startOnSecondCharacter() {
     await renderApp()
     await startAs('Ulysse')
-    const { useSettingsStore } = await import('../src/stores/settings.js')
+    const { useSettingsStore } = await import('../src/stores/settings.ts')
     useSettingsStore().setCharacters('ab')
     await nextTick()
     await click('practice-session-skip')
@@ -105,7 +105,7 @@ describe('App practice state', () => {
   it('starts over when the characters changed in the settings', async () => {
     await startOnSecondCharacter()
     await visit('settings')
-    const { useSettingsStore } = await import('../src/stores/settings.js')
+    const { useSettingsStore } = await import('../src/stores/settings.ts')
     useSettingsStore().setCharacters('xyz')
     await visit('practice')
     expect(tracing()).toBe('tracing-board-label(x)')
@@ -114,8 +114,8 @@ describe('App practice state', () => {
   it('is not handed to another child', async () => {
     await startOnSecondCharacter()
     await visit('settings')
-    const { useSettingsStore } = await import('../src/stores/settings.js')
-    const { useUsersStore } = await import('../src/stores/users.js')
+    const { useSettingsStore } = await import('../src/stores/settings.ts')
+    const { useUsersStore } = await import('../src/stores/users.ts')
     useUsersStore().addUser('Merlin')
     useSettingsStore().setCharacters('ab')
     await visit('practice')

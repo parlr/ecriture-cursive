@@ -1,6 +1,6 @@
 import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it } from 'vitest'
-import { useUsersStore } from './users.js'
+import { useUsersStore } from './users.ts'
 
 beforeEach(() => {
   localStorage.clear()
@@ -29,10 +29,10 @@ describe('users store', () => {
   it('selects another user', () => {
     const store = useUsersStore()
     store.addUser('Ulysse')
-    const ulysse = store.current.id
+    const ulysse = store.current!.id
     store.addUser('Léa')
     store.select(ulysse)
-    expect(store.current.name).toBe('Ulysse')
+    expect(store.current?.name).toBe('Ulysse')
   })
 
   it('counts a first-try success', () => {
@@ -54,34 +54,34 @@ describe('users store', () => {
   it('keeps users after a reload', () => {
     useUsersStore().addUser('Ulysse')
     setActivePinia(createPinia())
-    expect(useUsersStore().current.name).toBe('Ulysse')
+    expect(useUsersStore().current?.name).toBe('Ulysse')
   })
 
   it('removes a user, and the first one left becomes current', () => {
     const store = useUsersStore()
     store.addUser('Ulysse')
     store.addUser('Léa')
-    store.removeUser(store.current.id)
+    store.removeUser(store.current!.id)
     expect(store.users.map((u) => u.name)).toEqual(['Ulysse'])
-    expect(store.current.name).toBe('Ulysse')
-    store.removeUser(store.current.id)
+    expect(store.current?.name).toBe('Ulysse')
+    store.removeUser(store.current!.id)
     expect(store.current).toBeNull()
   })
 
   it('keeps the current user when removing another one', () => {
     const store = useUsersStore()
     store.addUser('Ulysse')
-    const ulysse = store.current.id
+    const ulysse = store.current!.id
     store.addUser('Léa')
     store.select(ulysse)
     store.removeUser(store.users[1].id)
-    expect(store.current.name).toBe('Ulysse')
+    expect(store.current?.name).toBe('Ulysse')
   })
 
   it('renames the current user', () => {
     const store = useUsersStore()
     store.addUser('Ulyse')
     store.renameCurrent(' Ulysse ')
-    expect(store.current.name).toBe('Ulysse')
+    expect(store.current?.name).toBe('Ulysse')
   })
 })

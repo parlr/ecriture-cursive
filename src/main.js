@@ -5,7 +5,7 @@ import en from '../i18n/en.json'
 import fr from '../i18n/fr.json'
 import App from './App.vue'
 import { createAppRouter } from './router.js'
-import { lockZoom } from './services/zoomLock.js'
+import { lockZoom } from './services/zoomLock.ts'
 import './main.css'
 
 lockZoom()

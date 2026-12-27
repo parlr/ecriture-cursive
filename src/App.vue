@@ -2,8 +2,8 @@
 import { computed, getCurrentInstance, inject, watch } from 'vue'
 import TopBar from '@/components/organisms/TopBar.vue'
 import WelcomeDialog from '@/components/organisms/WelcomeDialog.vue'
-import { useSettingsStore } from '@/stores/settings.js'
-import { STORAGE } from '@/stores/storage.js'
+import { useSettingsStore } from '@/stores/settings.ts'
+import { STORAGE } from '@/stores/storage.ts'
 
 const settings = useSettingsStore()
 const setLocale = inject('setLocale', () => {})

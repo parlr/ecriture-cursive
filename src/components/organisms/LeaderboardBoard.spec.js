@@ -1,6 +1,6 @@
 import { render, screen, within } from '@testing-library/vue'
 import { describe, expect, it } from 'vitest'
-import { useUsersStore } from '@/stores/users.js'
+import { useUsersStore } from '@/stores/users.ts'
 import { setupApp } from './testing.js'
 import LeaderboardBoard from './LeaderboardBoard.vue'
 

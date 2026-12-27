@@ -2,10 +2,10 @@ import { fireEvent, render, screen } from '@testing-library/vue'
 import userEvent from '@testing-library/user-event'
 import { flushPromises } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { loadModelFonts } from '@/services/fontFaces.js'
+import { loadModelFonts } from '@/services/fontFaces.ts'
 import TracingBoard from './TracingBoard.vue'
 
-vi.mock('@/services/fontFaces.js', () => ({ loadModelFonts: vi.fn() }))
+vi.mock('@/services/fontFaces.ts', () => ({ loadModelFonts: vi.fn() }))
 
 const fonts = { display: '/d.woff2', mask: '/m.woff2' }
 
