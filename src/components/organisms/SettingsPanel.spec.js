@@ -1,10 +1,17 @@
 import { fireEvent, render, screen, within } from '@testing-library/vue'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it } from 'vitest'
+import { flushPromises } from '@vue/test-utils'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { tryFont } from '@/services/fontFaces.js'
 import { useSettingsStore } from '@/stores/settings.js'
 import { useUsersStore } from '@/stores/users.js'
 import { setupApp } from './testing.js'
 import SettingsPanel from './SettingsPanel.vue'
+
+vi.mock('@/services/fontFaces.js', () => ({
+  tryFont: vi.fn(),
+  loadModelFonts: async ({ display, mask }) => ({ display, mask }),
+}))
 
 function renderPanel() {
   const { plugins } = setupApp()
@@ -60,6 +67,48 @@ describe('SettingsPanel', () => {
   it('previews the model font', async () => {
     renderPanel()
     expect(await screen.findByText('font-preview-sample')).toBeInTheDocument()
+  })
+
+  describe('with a font from a web address', () => {
+    const ADDRESS = 'https://example.org/f.woff2'
+    let arrive
+    let fail
+    beforeEach(() => {
+      tryFont.mockImplementation(() => new Promise((resolve, reject) => ([arrive, fail] = [resolve, reject])))
+    })
+
+    async function apply() {
+      renderPanel()
+      await userEvent.selectOptions(screen.getByRole('combobox', { name: 'font-picker-source' }), 'url')
+      await userEvent.type(screen.getByRole('textbox', { name: 'font-picker-url-placeholder' }), ADDRESS)
+      await userEvent.click(screen.getByRole('button', { name: 'font-picker-apply' }))
+    }
+
+    it('tries it here, then keeps its address', async () => {
+      await apply()
+      expect(screen.getByRole('status', { name: 'font-preview-loading' })).toBeInTheDocument()
+      expect(useSettingsStore().font).toEqual({ source: 'default' })
+      arrive()
+      await flushPromises()
+      expect(useSettingsStore().font).toEqual({ source: 'url', url: ADDRESS })
+    })
+
+    it('warns when it does not work, and keeps the font in use', async () => {
+      await apply()
+      fail(new Error())
+      await flushPromises()
+      expect(screen.getByRole('alert')).toHaveTextContent('font-preview-error')
+      expect(useSettingsStore().font).toEqual({ source: 'default' })
+    })
+
+    it('does not give it to another child chosen meanwhile', async () => {
+      await apply()
+      useUsersStore().addUser('Merlin')
+      await flushPromises()
+      arrive()
+      await flushPromises()
+      expect(useSettingsStore().font).toEqual({ source: 'default' })
+    })
   })
 
   it('renames the current child', async () => {

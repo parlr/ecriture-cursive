@@ -9,6 +9,7 @@ import FontPreview from '@/components/atoms/FontPreview.vue'
 import FullscreenButton from '@/components/atoms/FullscreenButton.vue'
 import HoldButton from '@/components/atoms/HoldButton.vue'
 import IconButton from '@/components/atoms/IconButton.vue'
+import LoadingSpinner from '@/components/atoms/LoadingSpinner.vue'
 import LocaleToggle from '@/components/atoms/LocaleToggle.vue'
 import PracticePrompt from '@/components/atoms/PracticePrompt.vue'
 import ProgressBar from '@/components/atoms/ProgressBar.vue'
@@ -148,6 +149,11 @@ const screens = [
           <IconButton icon="gear" label-key="top-bar-settings" />
           <IconButton icon="trash" label-key="user-row-delete" />
         </div>
+      </article>
+      <article class="grid gap-2">
+        <h3 class="font-semibold">LoadingSpinner</h3>
+        <p class="text-sm text-muted">Shown in the font preview while a custom font loads.</p>
+        <LoadingSpinner label-key="font-preview-loading" class="justify-self-start" />
       </article>
       <article class="grid gap-2">
         <h3 class="font-semibold">LocaleToggle</h3>

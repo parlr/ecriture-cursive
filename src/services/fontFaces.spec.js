@@ -83,3 +83,32 @@ describe('loadModelFonts', () => {
     expect(await loading).toEqual({ display: 'cursive', mask: 'cursive' })
   })
 })
+
+describe('tryFont', () => {
+  it('tells when a font does not work, and tries again when asked again', async () => {
+    const first = service.tryFont('custom')
+    network.custom.fail()
+    await expect(first).rejects.toThrow()
+    const second = service.tryFont('custom')
+    network.custom.arrive()
+    await expect(second).resolves.toBeTruthy()
+  })
+
+  it('leaves the font ready for practice', async () => {
+    const trying = service.tryFont('custom')
+    network.custom.arrive()
+    await trying
+    await service.loadModelFonts(custom)
+    expect(requests).toEqual(['custom'])
+  })
+
+  it('never gives two fonts the same family, even after a failure', async () => {
+    const failing = service.tryFont('custom')
+    const { display } = await service.loadModelFonts({ display: 'data:lines', mask: 'data:lines' })
+    network.custom.fail()
+    await expect(failing).rejects.toThrow()
+    const again = service.tryFont('custom')
+    network.custom.arrive()
+    expect(display).not.toContain(await again)
+  })
+})
