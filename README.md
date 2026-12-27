@@ -46,7 +46,7 @@ Le comparatif des polices est servi sous `/docs/fonts/`. Le styleguide est servi
 - `src/components/{atoms,molecules,organisms}/` : design atomique ; chaque composant a son test `*.spec.js`, écrit avec Vue Testing Library : il cherche ce que l'enfant voit (rôle, nom accessible, texte) et agit avec `user-event`, comme un vrai utilisateur.
 - `src/styleguide/` : `DemoScreen` lance un composant dans une app de démo, avec des données en mémoire.
 - `i18n/` : messages banana i18n (`fr`, `en`, `qqq` pour les traducteurs).
-- `public/fonts/` : Marelle LIGNES (affichage) et Marelle (notation du tracé, mêmes contours sans les lignes). Noto Serif TC, JP et KR réduites à nos jeux de caractères chinois, japonais et coréens (`scripts/build-cjk-fonts.sh`) ; chacune se charge seulement quand un de ses caractères est à tracer.
+- `src/assets/fonts/` : Marelle LIGNES (affichage) et Marelle (notation du tracé, mêmes contours sans les lignes). Noto Serif TC, JP et KR réduites à nos jeux de caractères chinois, japonais et coréens (`scripts/build-cjk-fonts.sh`) . Le build les embarque toutes dans le code de l'application : elles n'attendent jamais le réseau.
 - `scripts/` : `build-hanzi.mjs` génère `src/domain/hanzi.js` (liste d'écriture HSK 3.0, niveau élémentaire, en caractères traditionnels) ; `build-cjk-fonts.sh` génère les polices Noto réduites.
 
 ### Notation du tracé
@@ -69,8 +69,8 @@ Sur l'écran d'entraînement, un bouton rond en bas à droite de la zone de dess
 
 ## Licences
 
-`public/fonts/Marelle*.woff2` : police Marelle (https://marelle.forge.apps.education.fr/), SIL Open Font License 1.1.
+`src/assets/fonts/Marelle*.woff2` : police Marelle (https://marelle.forge.apps.education.fr/), SIL Open Font License 1.1.
 
-`public/fonts/NotoSerif*-subset.woff2` : Noto Serif TC, JP et KR (https://github.com/google/fonts), SIL Open Font License 1.1.
+`src/assets/fonts/NotoSerif*-subset.woff2` : Noto Serif TC, JP et KR (https://github.com/google/fonts), SIL Open Font License 1.1.
 
 `src/domain/hanzi.js` : généré depuis https://github.com/ivankra/hsk30 (licence MIT), d'après la norme officielle GF0025-2021.

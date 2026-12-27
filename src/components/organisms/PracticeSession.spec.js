@@ -2,6 +2,7 @@ import { fireEvent, render, screen, within } from '@testing-library/vue'
 import userEvent from '@testing-library/user-event'
 import { flushPromises } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { FONT_FILES } from '@/domain/fonts.js'
 import { useSettingsStore } from '@/stores/settings.js'
 import { useUsersStore } from '@/stores/users.js'
 import { setupApp } from './testing.js'
@@ -66,7 +67,7 @@ describe('PracticeSession', () => {
 
   it('gives the board the fonts of the current character, such as Noto Serif for a hanzi', () => {
     renderSession('水a')
-    expect(board.fonts.display).toMatch(/NotoSerifTC-subset\.woff2$/)
+    expect(board.fonts.display).toBe(FONT_FILES.han)
   })
 
   it('celebrates a first-try success and scores it', async () => {
