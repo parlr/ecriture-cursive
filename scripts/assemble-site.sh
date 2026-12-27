@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Assembles the GitHub Pages site from the artifacts of the Test workflow:
-# "site" (main) at the root, and "site-pr-<number>" of each open pull request in pr-<number>/.
+# "site" (main) at the root, and "site-<name>" of each open pull request in preview/<name>/.
+# preview-name.sh gives the name, such as 39-feat-joined-toggle-buttons.
 #
 # Usage: GITHUB_REPOSITORY=owner/repo scripts/assemble-site.sh <site folder> <previews file>
 # The previews file lists each published preview as "<folder><TAB><commit>".
@@ -9,6 +10,7 @@ set -euo pipefail
 site=$1
 previews=$2
 repo=$GITHUB_REPOSITORY
+scripts=$(dirname "${BASH_SOURCE[0]}")
 
 # Prints "<run id><TAB><commit>" of the newest artifact with this name, built from this repository.
 # A fork's run could upload any name, so its artifacts never count.
@@ -41,13 +43,14 @@ download_site "$run" site "$site"
 gh api --paginate -X GET "repos/$repo/pulls" -f state=open -f per_page=100 |
   jq -r --arg repo "$repo" '
     .[] | select(.head.repo.full_name == $repo)
-      | .number' |
-  while read -r number; do
-    folder="pr-$number"
-    if IFS=$'\t' read -r run sha < <(newest_build "site-$folder") &&
-      download_site "$run" "site-$folder" "$site/$folder" < /dev/null; then
+      | [.number, .head.ref] | @tsv' |
+  while IFS=$'\t' read -r number branch; do
+    name=$("$scripts/preview-name.sh" "$number" "$branch")
+    folder="preview/$name"
+    if IFS=$'\t' read -r run sha < <(newest_build "site-$name") &&
+      download_site "$run" "site-$name" "$site/$folder" < /dev/null; then
       printf '%s\t%s\n' "$folder" "$sha" >> "$previews"
     else
-      echo "::warning::$folder has no built site yet, so it gets no preview"
+      echo "::warning::#$number has no built site for $folder yet, so it gets no preview"
     fi
   done
