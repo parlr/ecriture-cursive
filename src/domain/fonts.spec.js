@@ -25,15 +25,16 @@ describe('modelFontUrls', () => {
     expect(modelFontUrls(DEFAULT, 'ㄱ')).toEqual(noto('hangul'))
   })
 
-  it('uses a custom font for both display and grading', () => {
-    expect(modelFontUrls(CUSTOM, 'a')).toEqual({ display: CUSTOM.url, mask: CUSTOM.url })
+  it('uses a custom font for both display and grading, with Marelle as backup if it does not load', () => {
+    expect(modelFontUrls(CUSTOM, 'a')).toEqual({ display: CUSTOM.url, mask: CUSTOM.url, backup: MARELLE })
   })
 
-  it('completes a custom font with Noto Serif for CJK', () => {
+  it('completes a custom font with Noto Serif for CJK, which is also its backup', () => {
     expect(modelFontUrls(CUSTOM, '水')).toEqual({
       display: CUSTOM.url,
       mask: CUSTOM.url,
-      fallback: FONT_FILES.han,
+      missing: FONT_FILES.han,
+      backup: noto('han'),
     })
   })
 })

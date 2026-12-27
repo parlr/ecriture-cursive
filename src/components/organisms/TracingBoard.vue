@@ -1,10 +1,10 @@
 <script setup>
-import { onActivated, onBeforeUnmount, onDeactivated, onMounted, ref, watch } from 'vue'
+import { onActivated, onBeforeUnmount, onDeactivated, onMounted, ref, shallowRef, watch } from 'vue'
 import { DEFAULT_CHARACTERS } from '@/domain/characters.js'
 import { EM_SQUARE, alphaMask, glyphLayout, maskOutline, penFor, practiceGrid, sideSpaces } from '@/domain/glyph.js'
 import { isSquareScript } from '@/domain/scripts.js'
 import { compareMasks } from '@/domain/similarity.js'
-import { loadFontFace } from '@/services/fontFaces.js'
+import { loadModelFonts } from '@/services/fontFaces.js'
 
 const props = defineProps({
   character: { type: String, required: true },
@@ -23,8 +23,7 @@ const MEASURE_SIZE = 100
 const frame = ref(null)
 const modelCanvas = ref(null)
 const drawCanvas = ref(null)
-const fontError = ref(false)
-const families = { display: 'cursive', mask: 'cursive', fallback: null }
+const loadedFonts = shallowRef({ display: 'cursive', mask: 'cursive' })
 let layout = null
 let size = { width: 0, height: 0 }
 // Each stroke is the list of points from finger down to finger up, so the last one can be undone.
@@ -46,11 +45,8 @@ function fitCanvas(canvas) {
 
 const square = () => isSquareScript(props.character)
 
-/** The family to draw with, then the Noto Serif fallback for the glyphs a custom font lacks. */
-const fontStack = (family) => [family, families.fallback].filter(Boolean).map((f) => `"${f}"`).join(', ')
-
-function drawGlyph(ctx, family, text, scale = 1) {
-  ctx.font = `${layout.fontSize * scale}px ${fontStack(family)}`
+function drawGlyph(ctx, fontStack, text, scale = 1) {
+  ctx.font = `${layout.fontSize * scale}px ${fontStack}`
   ctx.textAlign = 'center'
   ctx.textBaseline = 'alphabetic'
   ctx.fillText(text, layout.x * scale, layout.baseline * scale)
@@ -58,7 +54,7 @@ function drawGlyph(ctx, family, text, scale = 1) {
 
 /** The glyph graded against, its outline thickened where the font's strokes are thinner than the pen. */
 function drawMask(ctx, scale) {
-  drawGlyph(ctx, families.mask, props.character, scale)
+  drawGlyph(ctx, loadedFonts.value.mask, props.character, scale)
   const outline = maskOutline(props.character, layout.fontSize * scale)
   if (!outline) return
   ctx.lineWidth = outline
@@ -88,7 +84,7 @@ function drawPracticeGrid(ctx) {
  */
 function modelText(ctx) {
   if (square()) return props.character
-  ctx.font = `${layout.fontSize}px ${fontStack(families.display)}`
+  ctx.font = `${layout.fontSize}px ${loadedFonts.value.display}`
   const spaces = ' '.repeat(sideSpaces(size.width, ctx.measureText(' ').width))
   return `${spaces}${props.character}${spaces}`
 }
@@ -97,7 +93,7 @@ function measure(ctx) {
   const fallback = { ascent: 1, descent: 0.5, width: 1 }
   if (square()) return EM_SQUARE
   if (!ctx) return fallback
-  ctx.font = `${MEASURE_SIZE}px ${fontStack(families.display)}`
+  ctx.font = `${MEASURE_SIZE}px ${loadedFonts.value.display}`
   const all = ctx.measureText(REFERENCE_TEXT)
   const glyph = ctx.measureText(props.character)
   return {
@@ -131,7 +127,7 @@ function render() {
   if (model) {
     if (square()) drawPracticeGrid(model)
     model.fillStyle = GHOST
-    drawGlyph(model, families.display, modelText(model))
+    drawGlyph(model, loadedFonts.value.display, modelText(model))
   }
   const pen = fitCanvas(drawCanvas.value)
   if (pen) {
@@ -145,19 +141,7 @@ function render() {
 }
 
 async function loadFonts() {
-  try {
-    // A Chinese, Japanese or Korean font loads only here, when one of its characters is traced.
-    const [display, mask, fallback] = await Promise.all([
-      loadFontFace(props.fonts.display),
-      loadFontFace(props.fonts.mask),
-      props.fonts.fallback ? loadFontFace(props.fonts.fallback) : null,
-    ])
-    Object.assign(families, { display, mask, fallback })
-    fontError.value = false
-  } catch {
-    Object.assign(families, { display: 'cursive', mask: 'cursive', fallback: null })
-    fontError.value = true
-  }
+  loadedFonts.value = await loadModelFonts(props.fonts)
   render()
 }
 
@@ -263,7 +247,7 @@ onBeforeUnmount(() => observer?.disconnect())
 onActivated(render)
 // The finger can no longer be followed once the board leaves the page.
 onDeactivated(finishStroke)
-watch(() => [props.fonts.display, props.fonts.mask, props.fonts.fallback], loadFonts)
+watch(() => [props.fonts.display, props.fonts.mask, props.fonts.missing], loadFonts)
 watch(
   () => props.ink,
   (ink) => {
@@ -286,8 +270,5 @@ watch(
       @pointerup="end"
       @pointercancel="end"
     />
-    <p v-if="fontError" role="alert" class="absolute inset-x-3 top-3 rounded-xl bg-accent p-2 text-sm text-white">
-      {{ $i18n('tracing-board-font-error') }}
-    </p>
   </div>
 </template>

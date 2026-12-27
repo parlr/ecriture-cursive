@@ -2,10 +2,10 @@ import { fireEvent, render, screen } from '@testing-library/vue'
 import userEvent from '@testing-library/user-event'
 import { flushPromises } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { loadModelFonts } from '@/services/fontFaces.js'
 import TracingBoard from './TracingBoard.vue'
 
-// Each font file loads as a family named after it, so tests can see which fonts draw.
-vi.mock('@/services/fontFaces.js', () => ({ loadFontFace: async (url) => `font:${url}` }))
+vi.mock('@/services/fontFaces.js', () => ({ loadModelFonts: vi.fn() }))
 
 const fonts = { display: '/d.woff2', mask: '/m.woff2' }
 
@@ -47,7 +47,10 @@ function stubContext() {
   byCanvas.set(this, pen)
   return pen
 }
+// Each font file loads as a family named after it, so tests can see which fonts draw.
+const loadedFonts = ({ display, mask }) => ({ display: `"font:${display}"`, mask: `"font:${mask}"` })
 beforeEach(() => {
+  loadModelFonts.mockImplementation(async (urls) => loadedFonts(urls))
   pens = []
   byCanvas = new WeakMap()
   vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(stubContext)
@@ -149,10 +152,20 @@ describe('TracingBoard', () => {
     expect(events.stroke).toHaveBeenCalledTimes(2)
   })
 
-  it('draws a CJK character in its Noto Serif font, after a custom font', async () => {
-    renderBoard({ character: '水', fonts: { ...fonts, fallback: '/noto.woff2' } })
+  it('shows the font it draws and grades with', async () => {
+    renderBoard()
+    await drawStroke()
+    expect(pens[0].font).toContain('"font:/d.woff2"')
+    await press('check')
+    expect(pens.at(-1).font).toContain('"font:/m.woff2"')
+  })
+
+  it('draws in the new font when it changes in the settings', async () => {
+    const { rerender } = renderBoard()
     await flushPromises()
-    expect(pens[0].font).toContain('"font:/d.woff2", "font:/noto.woff2"')
+    await rerender({ fonts: { display: '/other.woff2', mask: '/other.woff2' } })
+    await flushPromises()
+    expect(pens[0].font).toContain('"font:/other.woff2"')
   })
 
   describe('when the board changes size, such as entering fullscreen', () => {
