@@ -22,7 +22,10 @@ function loadFontFace(url) {
     })
     const inTime = Promise.race([arrival, timeout(FONT_TIMEOUT_MS)])
     loaded.set(url, inTime)
-    inTime.catch(() => failed.add(url))
+    inTime.catch(() => {
+      // An earlier try may have arrived meanwhile: then the font works.
+      if (loaded.get(url) === inTime) failed.add(url)
+    })
     // A font that arrives late serves the next characters.
     arrival.then(
       () => {

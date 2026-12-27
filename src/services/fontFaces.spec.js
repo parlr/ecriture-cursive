@@ -94,6 +94,19 @@ describe('tryFont', () => {
     await expect(second).resolves.toBeTruthy()
   })
 
+  it('keeps a font that arrives late, even when the second try fails', async () => {
+    const first = service.tryFont('custom')
+    const { arrive } = network.custom
+    await Promise.all([expect(first).rejects.toThrow(), vi.advanceTimersByTimeAsync(service.FONT_TIMEOUT_MS)])
+    const second = service.tryFont('custom')
+    arrive()
+    await settle()
+    network.custom.fail()
+    await expect(second).rejects.toThrow()
+    await expect(service.tryFont('custom')).resolves.toBeTruthy()
+    expect((await service.loadModelFonts(custom)).display).toBe(stackOf('custom'))
+  })
+
   it('leaves the font ready for practice', async () => {
     const trying = service.tryFont('custom')
     network.custom.arrive()
