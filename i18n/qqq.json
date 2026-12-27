@@ -79,6 +79,8 @@
   "settings-panel-color": "Title of the theme color section in SettingsPanel.",
   "color-swatches-label": "Accessible name of the ColorSwatches radio group.",
   "font-preview-sample": "Short sample text shown in the model font, under the font picker.",
+  "font-preview-error": "Shown above the font preview when a custom font cannot be used: the font already in use stays.",
+  "font-preview-loading": "Accessible label of the spinner shown while the font of the preview loads.",
   "changelog-view-entry-0-5-0": "Changelog entry for version 0.5.0: per-child settings, colour picker and font preview.",
   "top-bar-add-user": "Label of the raised + button in the top bar: opens the user dialog to add a child.",
   "user-row-settings": "Label of the gear button on a row of the user list: opens that child's settings.",
@@ -103,5 +105,5 @@
   "changelog-view-entry-0-12-0": "Changelog entry for version 0.12.0: Chinese, Japanese and Korean character sets, 田 practice grid, fonts loaded on demand.",
   "changelog-view-entry-0-13-0": "Changelog entry for version 0.13.0: the practice screen keeps its character and drawing during a visit to another screen.",
   "changelog-view-entry-0-13-1": "Changelog entry for version 0.13.1: thinner pen and stricter score for Chinese, Japanese and Korean characters.",
-  "changelog-view-entry-0-13-2": "Changelog entry for version 0.13.2: no letter before its font is ready."
+  "changelog-view-entry-0-13-2": "Changelog entry for version 0.13.2: no letter before its font is ready; the settings check a custom font before using it."
 }

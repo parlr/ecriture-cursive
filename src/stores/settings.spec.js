@@ -103,7 +103,7 @@ describe('settings store', () => {
     expect(store.characterList.at(-1)).toBe('ㅣ')
   })
 
-  it('uses a font from a web address', () => {
+  it('keeps only the address of a font from the web', () => {
     const store = useSettingsStore()
     store.useFontUrl(' https://example.org/font.woff2 ')
     expect(store.font).toEqual({ source: 'url', url: 'https://example.org/font.woff2' })

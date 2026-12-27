@@ -1,6 +1,6 @@
 <script setup>
 import { storeToRefs } from 'pinia'
-import { computed } from 'vue'
+import { computed, watch } from 'vue'
 import BaseButton from '@/components/atoms/BaseButton.vue'
 import BaseRange from '@/components/atoms/BaseRange.vue'
 import ColorSwatches from '@/components/atoms/ColorSwatches.vue'
@@ -11,6 +11,7 @@ import SegmentedControl from '@/components/atoms/SegmentedControl.vue'
 import CharacterPicker from '@/components/molecules/CharacterPicker.vue'
 import FontPicker from '@/components/molecules/FontPicker.vue'
 import NameForm from '@/components/molecules/NameForm.vue'
+import { useFontTrial } from '@/composables/useFontTrial.js'
 import { THEME_COLORS } from '@/domain/colors.js'
 import { modelFontUrls } from '@/domain/fonts.js'
 import { LOCALES } from '@/domain/locales.js'
@@ -27,7 +28,18 @@ const order = computed({ get: () => settings.order, set: settings.setOrder })
 const threshold = computed({ get: () => settings.threshold, set: settings.setThreshold })
 const color = computed({ get: () => settings.color, set: settings.setColor })
 const locale = computed({ get: () => settings.activeLocale, set: settings.setLocale })
+
+// A custom font is tried here first, so a wrong address never reaches practice.
 const previewFonts = computed(() => modelFontUrls(font.value))
+const { isLoading, hasFailed, tryThen, cancel } = useFontTrial()
+const useFontUrl = (url) => tryThen(url.trim(), () => settings.useFontUrl(url))
+const useFontFile = (name, data) => tryThen(data, () => settings.useFontFile(name, data))
+function useDefaultFont() {
+  cancel()
+  settings.useDefaultFont()
+}
+watch(() => current.value?.id, cancel)
+
 const ORDERS = [
   { value: 'alphabetical', labelKey: 'settings-panel-alphabetical' },
   { value: 'random', labelKey: 'settings-panel-random' },
@@ -72,11 +84,11 @@ const ORDERS = [
       <h2 class="mb-2 font-extrabold">{{ $i18n('settings-panel-font') }}</h2>
       <FontPicker
         :font="font"
-        @use-default="settings.useDefaultFont"
-        @use-url="settings.useFontUrl"
-        @use-file="settings.useFontFile"
+        @use-default="useDefaultFont"
+        @use-url="useFontUrl"
+        @use-file="useFontFile"
       />
-      <FontPreview data-test="font-preview" :fonts="previewFonts" />
+      <FontPreview data-test="font-preview" :fonts="previewFonts" :is-loading="isLoading" :has-failed="hasFailed" />
     </section>
     <section class="rounded-2xl bg-soft p-4">
       <h2 class="mb-2 font-extrabold">{{ $i18n('settings-panel-color') }}</h2>

@@ -5,6 +5,7 @@ const BROWSER_FONT = { display: 'cursive', mask: 'cursive' }
 
 // By address: the promise of a CSS family name. A failure is kept too, so practice waits only once.
 const loaded = new Map()
+const failed = new Set()
 let familyCount = 0
 
 const timeout = (ms) =>
@@ -21,13 +22,23 @@ function loadFontFace(url) {
     })
     const inTime = Promise.race([arrival, timeout(FONT_TIMEOUT_MS)])
     loaded.set(url, inTime)
+    inTime.catch(() => failed.add(url))
     // A font that arrives late serves the next characters.
     arrival.then(
-      () => loaded.set(url, arrival),
+      () => {
+        loaded.set(url, arrival)
+        failed.delete(url)
+      },
       () => {},
     )
   }
   return loaded.get(url)
+}
+
+/** Tries a font chosen in the settings, again if it failed before. Rejects when it does not work. */
+export function tryFont(url) {
+  if (failed.delete(url)) loaded.delete(url)
+  return loadFontFace(url)
 }
 
 const fontStack = (...families) => families.map((family) => `"${family}"`).join(', ')

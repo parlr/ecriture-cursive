@@ -4,6 +4,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Expand,
+  LoaderCircle,
   Minimize2,
   Plus,
   Settings,
@@ -29,4 +30,5 @@ export const ICONS = {
   expand: Expand,
   minimize: Minimize2,
   trash: Trash2,
+  loading: LoaderCircle,
 }
