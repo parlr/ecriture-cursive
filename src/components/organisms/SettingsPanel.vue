@@ -11,7 +11,7 @@ import SegmentedControl from '@/components/atoms/SegmentedControl.vue'
 import CharacterPicker from '@/components/molecules/CharacterPicker.vue'
 import FontPicker from '@/components/molecules/FontPicker.vue'
 import NameForm from '@/components/molecules/NameForm.vue'
-import { useFontDownload } from '@/composables/useFontDownload.js'
+import { useFontTrial } from '@/composables/useFontTrial.js'
 import { THEME_COLORS } from '@/domain/colors.js'
 import { modelFontUrls } from '@/domain/fonts.js'
 import { LOCALES } from '@/domain/locales.js'
@@ -29,11 +29,11 @@ const threshold = computed({ get: () => settings.threshold, set: settings.setThr
 const color = computed({ get: () => settings.color, set: settings.setColor })
 const locale = computed({ get: () => settings.activeLocale, set: settings.setLocale })
 
-// A custom font is downloaded and tried here, so practice never waits for it.
+// A custom font is tried here first, so a wrong address never reaches practice.
 const previewFonts = computed(() => modelFontUrls(font.value))
-const { isLoading, hasFailed, download, cancel } = useFontDownload()
-const useFontUrl = (url) => download(url.trim(), (data) => settings.useFontUrl(url, data))
-const useFontFile = (name, file) => download(file, (data) => settings.useFontFile(name, data))
+const { isLoading, hasFailed, tryThen, cancel } = useFontTrial()
+const useFontUrl = (url) => tryThen(url.trim(), () => settings.useFontUrl(url))
+const useFontFile = (name, data) => tryThen(data, () => settings.useFontFile(name, data))
 function useDefaultFont() {
   cancel()
   settings.useDefaultFont()

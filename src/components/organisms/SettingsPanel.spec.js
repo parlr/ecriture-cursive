@@ -2,14 +2,14 @@ import { fireEvent, render, screen, within } from '@testing-library/vue'
 import userEvent from '@testing-library/user-event'
 import { flushPromises } from '@vue/test-utils'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { embedFont } from '@/services/fontFaces.js'
+import { tryFont } from '@/services/fontFaces.js'
 import { useSettingsStore } from '@/stores/settings.js'
 import { useUsersStore } from '@/stores/users.js'
 import { setupApp } from './testing.js'
 import SettingsPanel from './SettingsPanel.vue'
 
 vi.mock('@/services/fontFaces.js', () => ({
-  embedFont: vi.fn(),
+  tryFont: vi.fn(),
   loadModelFonts: async ({ display, mask }) => ({ display, mask }),
 }))
 
@@ -74,7 +74,7 @@ describe('SettingsPanel', () => {
     let arrive
     let fail
     beforeEach(() => {
-      embedFont.mockImplementation(() => new Promise((resolve, reject) => ([arrive, fail] = [resolve, reject])))
+      tryFont.mockImplementation(() => new Promise((resolve, reject) => ([arrive, fail] = [resolve, reject])))
     })
 
     async function apply() {
@@ -84,13 +84,13 @@ describe('SettingsPanel', () => {
       await userEvent.click(screen.getByRole('button', { name: 'font-picker-apply' }))
     }
 
-    it('downloads it here, then keeps it for practice', async () => {
+    it('tries it here, then keeps its address', async () => {
       await apply()
       expect(screen.getByRole('status', { name: 'font-preview-loading' })).toBeInTheDocument()
       expect(useSettingsStore().font).toEqual({ source: 'default' })
-      arrive('data:font')
+      arrive()
       await flushPromises()
-      expect(useSettingsStore().font).toEqual({ source: 'url', url: ADDRESS, data: 'data:font' })
+      expect(useSettingsStore().font).toEqual({ source: 'url', url: ADDRESS })
     })
 
     it('warns when it does not work, and keeps the font in use', async () => {
@@ -105,7 +105,7 @@ describe('SettingsPanel', () => {
       await apply()
       useUsersStore().addUser('Merlin')
       await flushPromises()
-      arrive('data:font')
+      arrive()
       await flushPromises()
       expect(useSettingsStore().font).toEqual({ source: 'default' })
     })

@@ -105,5 +105,5 @@
   "changelog-view-entry-0-12-0": "Essaie d’autres écritures : chinois, hiragana, katakana et coréen. Chaque signe s’écrit dans une grille 田, avec une police qui se charge seulement quand on en a besoin.",
   "changelog-view-entry-0-13-0": "Ton dessin t’attend : ouvre les réglages ou le classement, reviens, et continue là où tu en étais.",
   "changelog-view-entry-0-13-1": "Les signes chinois, japonais et coréens s’écrivent avec un trait plus fin, et il faut les suivre de plus près pour avoir 100 %.",
-  "changelog-view-entry-0-13-2": "La lettre s’affiche seulement quand sa police est prête, jamais dans une autre police avant. Une police d’une adresse web se télécharge dans les réglages, jamais pendant l’entraînement."
+  "changelog-view-entry-0-13-2": "La lettre s’affiche seulement quand sa police est prête, jamais dans une autre police avant. Les réglages vérifient que ta police marche avant de l’utiliser."
 }

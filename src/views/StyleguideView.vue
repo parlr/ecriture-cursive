@@ -152,7 +152,7 @@ const screens = [
       </article>
       <article class="grid gap-2">
         <h3 class="font-semibold">LoadingSpinner</h3>
-        <p class="text-sm text-muted">Shown in the font preview while a custom font is downloaded.</p>
+        <p class="text-sm text-muted">Shown in the font preview while a custom font loads.</p>
         <LoadingSpinner label-key="font-preview-loading" class="justify-self-start" />
       </article>
       <article class="grid gap-2">

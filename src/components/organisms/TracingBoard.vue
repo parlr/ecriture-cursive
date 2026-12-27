@@ -23,7 +23,7 @@ const MEASURE_SIZE = 100
 const frame = ref(null)
 const modelCanvas = ref(null)
 const drawCanvas = ref(null)
-// Null for the few milliseconds that the embedded fonts take to open: no letter is drawn before.
+// Null until the fonts are ready: no letter is drawn before.
 const loadedFonts = useModelFonts(() => props.fonts)
 let layout = null
 let size = { width: 0, height: 0 }
