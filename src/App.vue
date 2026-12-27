@@ -1,13 +1,14 @@
-<script setup>
+<script setup lang="ts">
 import { computed, getCurrentInstance, inject, watch } from 'vue'
 import TopBar from '@/components/organisms/TopBar.vue'
 import WelcomeDialog from '@/components/organisms/WelcomeDialog.vue'
+import type { LocaleCode } from '@/domain/locales.ts'
 import { useSettingsStore } from '@/stores/settings.ts'
 import { STORAGE } from '@/stores/storage.ts'
 
 const settings = useSettingsStore()
-const setLocale = inject('setLocale', () => {})
-const translate = getCurrentInstance().appContext.config.globalProperties.$i18n
+const setLocale = inject<(locale: LocaleCode) => void>('setLocale', () => {})
+const translate = getCurrentInstance()!.appContext.config.globalProperties.$i18n
 
 watch(
   () => settings.activeLocale,

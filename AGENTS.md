@@ -1,12 +1,12 @@
 # AGENTS.md
 
-Cursive handwriting practice app for children aged 5 to 8. Vue 3, Pinia, Tailwind 4, vue-banana-i18n, Vitest. See `README.md` for the architecture.
+Cursive handwriting practice app for children aged 5 to 8. Vue 3, TypeScript, Pinia, Tailwind 4, vue-banana-i18n, Vitest. See `README.md` for the architecture.
 
 ## Working rules
 
 - Test first (TDD: red, green, refactor), then clean code. `npm run typecheck`, `npm test` and `npm run build` must pass.
 - Tests use Vue Testing Library: find elements by role, accessible name or text, act with `user-event`.
-- Atomic design: `atoms/`, `molecules/`, `organisms/`, `views/`. Atoms and molecules never import a store. Each component has its `*.spec.js` next to it.
+- Atomic design: `atoms/`, `molecules/`, `organisms/`, `views/`. Atoms and molecules never import a store. Each component has its `*.spec.ts` next to it.
 - Every visible text goes through i18n, in `i18n/fr.json`, `en.json` and `qqq.json`.
 - The styleguide (`#/styleguide`) is the living mockup. Add new components and screens to it. There are no HTML mockups.
 - One topic per PR. Base every PR on `main`, never on another PR. Rebase on `main` before merging, and merge with "rebase and merge".

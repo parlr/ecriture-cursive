@@ -2,9 +2,9 @@ import { within } from '@testing-library/vue'
 import { flushPromises } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import App from '@/App.vue'
-import { createDemoApp } from './createDemoApp.js'
+import { createDemoApp } from './createDemoApp.ts'
 
-let host
+let host: HTMLElement
 beforeEach(() => {
   localStorage.clear()
   host = document.createElement('div')

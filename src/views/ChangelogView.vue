@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 const entries = [
   {
     date: '2026-12-27',

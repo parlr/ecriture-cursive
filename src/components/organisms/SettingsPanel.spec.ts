@@ -2,15 +2,16 @@ import { fireEvent, render, screen, within } from '@testing-library/vue'
 import userEvent from '@testing-library/user-event'
 import { flushPromises } from '@vue/test-utils'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import type { FontUrls } from '@/domain/fonts.ts'
 import { tryFont } from '@/services/fontFaces.ts'
 import { useSettingsStore } from '@/stores/settings.ts'
 import { useUsersStore } from '@/stores/users.ts'
-import { setupApp } from './testing.js'
+import { setupApp } from './testing.ts'
 import SettingsPanel from './SettingsPanel.vue'
 
 vi.mock('@/services/fontFaces.ts', () => ({
   tryFont: vi.fn(),
-  loadModelFonts: async ({ display, mask }) => ({ display, mask }),
+  loadModelFonts: async ({ display, mask }: FontUrls) => ({ display, mask }),
 }))
 
 function renderPanel() {
@@ -43,7 +44,7 @@ describe('SettingsPanel', () => {
     const users = useUsersStore()
     users.recordResult({ firstTry: true })
     await userEvent.click(screen.getByRole('button', { name: 'settings-panel-reset' }))
-    expect(users.current.total).toBe(0)
+    expect(users.current?.total).toBe(0)
   })
 
   it('says the settings belong to the current child', () => {
@@ -78,22 +79,22 @@ describe('SettingsPanel', () => {
 
   it('comes back to an address after a tap on Marelle', async () => {
     renderPanel()
-    tryFont.mockResolvedValue('family')
+    vi.mocked(tryFont).mockResolvedValue('family')
     const settings = useSettingsStore()
     settings.useFontUrl('https://example.org/f.woff2')
     await userEvent.click(screen.getByRole('button', { name: 'font-picker-default' }))
     expect(settings.font.source).toBe('default')
     await userEvent.click(screen.getByRole('button', { name: 'font-picker-url' }))
     await flushPromises()
-    expect(settings.font.url).toBe('https://example.org/f.woff2')
+    expect(settings.font).toEqual({ source: 'url', url: 'https://example.org/f.woff2' })
   })
 
   describe('with a font from a web address', () => {
     const ADDRESS = 'https://example.org/f.woff2'
-    let arrive
-    let fail
+    let arrive: (family: string) => void
+    let fail: (error: Error) => void
     beforeEach(() => {
-      tryFont.mockImplementation(() => new Promise((resolve, reject) => ([arrive, fail] = [resolve, reject])))
+      vi.mocked(tryFont).mockImplementation(() => new Promise((resolve, reject) => ([arrive, fail] = [resolve, reject])))
     })
 
     async function apply() {
@@ -107,7 +108,7 @@ describe('SettingsPanel', () => {
       await apply()
       expect(screen.getByRole('status', { name: 'font-preview-loading' })).toBeInTheDocument()
       expect(useSettingsStore().font).toEqual({ source: 'default' })
-      arrive()
+      arrive('family')
       await flushPromises()
       expect(useSettingsStore().font).toEqual({ source: 'url', url: ADDRESS })
     })
@@ -123,7 +124,7 @@ describe('SettingsPanel', () => {
     it('is forgotten when another pill is tapped meanwhile', async () => {
       await apply()
       await userEvent.click(screen.getByRole('button', { name: 'font-picker-default' }))
-      arrive()
+      arrive('family')
       await flushPromises()
       expect(useSettingsStore().font).toEqual({ source: 'default' })
     })
@@ -132,7 +133,7 @@ describe('SettingsPanel', () => {
       await apply()
       useUsersStore().addUser('Merlin')
       await flushPromises()
-      arrive()
+      arrive('family')
       await flushPromises()
       expect(useSettingsStore().font).toEqual({ source: 'default' })
     })
@@ -145,6 +146,6 @@ describe('SettingsPanel', () => {
     await userEvent.clear(name)
     await userEvent.type(name, 'Ulysse B.')
     await userEvent.click(screen.getByRole('button', { name: 'settings-panel-name-save' }))
-    expect(useUsersStore().current.name).toBe('Ulysse B.')
+    expect(useUsersStore().current?.name).toBe('Ulysse B.')
   })
 })

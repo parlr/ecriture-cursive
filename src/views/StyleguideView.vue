@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 import BaseButton from '@/components/atoms/BaseButton.vue'
 import BaseInput from '@/components/atoms/BaseInput.vue'
@@ -35,33 +35,42 @@ import TopBar from '@/components/organisms/TopBar.vue'
 import TracingBoard from '@/components/organisms/TracingBoard.vue'
 import UserDialog from '@/components/organisms/UserDialog.vue'
 import WelcomeDialog from '@/components/organisms/WelcomeDialog.vue'
-import { PRIMARY_GROUPS, SECONDARY_GROUPS } from '@/domain/characters.ts'
+import { type CharacterGroup, type CharacterOrder, PRIMARY_GROUPS, SECONDARY_GROUPS } from '@/domain/characters.ts'
 import { DEFAULT_COLOR, THEME_COLORS } from '@/domain/colors.ts'
 import { modelFontUrls, previewFontUrls } from '@/domain/fonts.ts'
-import { LOCALES } from '@/domain/locales.ts'
+import { LOCALES, type LocaleCode } from '@/domain/locales.ts'
 import { useSettingsStore } from '@/stores/settings.ts'
 import App from '@/App.vue'
 import DemoScreen from '@/styleguide/DemoScreen.vue'
-import { FIRST_VISIT, WITH_USERS } from '@/styleguide/demoData.js'
+import { FIRST_VISIT, WITH_USERS } from '@/styleguide/demoData.ts'
 
 // Demo data only: organisms that read stores are shown on their own pages.
+const demoGroups = {
+  uppercase: false,
+  lowercase: true,
+  digits: false,
+  chinese: false,
+  hiragana: false,
+  katakana: false,
+  hangul: false,
+}
 const demoUser = { id: 'demo', name: 'Ulysse', firstTry: 12, total: 15 }
 const longUser = { id: 'long', name: 'Maximilien-Alexandre', firstTry: 3, total: 9 }
 const text = ref('Ulysse')
-const order = ref('alphabetical')
-const orders = [
+const order = ref<CharacterOrder>('alphabetical')
+const orders: { value: CharacterOrder; labelKey: string }[] = [
   { value: 'alphabetical', labelKey: 'settings-panel-alphabetical' },
   { value: 'random', labelKey: 'settings-panel-random' },
 ]
-const toOption = (group) => ({ value: group, labelKey: `character-picker-${group}` })
+const toOption = (group: CharacterGroup) => ({ value: group, labelKey: `character-picker-${group}` })
 const letterSets = PRIMARY_GROUPS.map(toOption)
 const scripts = SECONDARY_GROUPS.map(toOption)
 const fonts = modelFontUrls({ source: 'default' })
 const hanziFonts = modelFontUrls({ source: 'default' }, '愛')
 const previewFonts = previewFontUrls({ source: 'default' })
-const lastScore = ref(null)
+const lastScore = ref<number | null>(null)
 const threshold = ref(95)
-const locale = ref('fr')
+const locale = ref<LocaleCode>('fr')
 const color = ref(DEFAULT_COLOR)
 const deleteOpen = ref(false)
 const celebration = ref(0)
@@ -249,7 +258,7 @@ const screens = [
       <article class="grid gap-2">
         <h3 class="font-semibold">CharacterPicker</h3>
         <p class="text-sm text-muted">Character groups and the editable list.</p>
-        <CharacterPicker characters="abcdefghijklmnopqrstuvwxyz" :groups="{ uppercase: false, lowercase: true, digits: false }" />
+        <CharacterPicker characters="abcdefghijklmnopqrstuvwxyz" :groups="demoGroups" />
       </article>
       <article class="grid gap-2">
         <h3 class="font-semibold">DeleteUserDialog</h3>

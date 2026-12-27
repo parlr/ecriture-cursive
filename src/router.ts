@@ -4,7 +4,7 @@ import PracticeView from './views/PracticeView.vue'
 import SettingsView from './views/SettingsView.vue'
 
 // Hash history works on GitHub Pages and in a future native wrapper without server rewrites.
-export function createAppRouter(history = 'hash') {
+export function createAppRouter(history: 'hash' | 'memory' = 'hash') {
   return createRouter({
     history: history === 'memory' ? createMemoryHistory() : createWebHashHistory(),
     routes: [

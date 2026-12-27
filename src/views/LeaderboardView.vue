@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import LeaderboardBoard from '@/components/organisms/LeaderboardBoard.vue'
 </script>
 

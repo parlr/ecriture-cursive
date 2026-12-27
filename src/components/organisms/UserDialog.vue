@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { storeToRefs } from 'pinia'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
@@ -8,22 +8,23 @@ import DeleteUserDialog from '@/components/molecules/DeleteUserDialog.vue'
 import NameForm from '@/components/molecules/NameForm.vue'
 import UserRow from '@/components/molecules/UserRow.vue'
 import { LOCALES } from '@/domain/locales.ts'
+import type { User } from '@/domain/users.ts'
 import { useSettingsStore } from '@/stores/settings.ts'
 import { useUsersStore } from '@/stores/users.ts'
 
-const props = defineProps({
-  // Opened from the "+" button: the new name field gets the focus.
-  adding: { type: Boolean, default: false },
-})
-const emit = defineEmits(['close'])
+const props = defineProps<{
+  /** Opened from the "+" button: the new name field gets the focus. */
+  adding?: boolean
+}>()
+const emit = defineEmits<{ close: [] }>()
 const store = useUsersStore()
 const { users, currentId } = storeToRefs(store)
 const settings = useSettingsStore()
 const router = useRouter()
-const addForm = ref(null)
-const deleting = ref(null)
+const addForm = ref<InstanceType<typeof NameForm> | null>(null)
+const deleting = ref<User | null>(null)
 
-const closeOnEscape = (event) => {
+const closeOnEscape = (event: KeyboardEvent) => {
   if (event.key !== 'Escape') return
   if (deleting.value) deleting.value = null
   else emit('close')
@@ -36,23 +37,24 @@ onMounted(async () => {
 })
 onBeforeUnmount(() => window.removeEventListener('keydown', closeOnEscape))
 
-function select(id) {
+function select(id: string) {
   store.select(id)
   emit('close')
 }
 
-function add(name) {
+function add(name: string) {
   store.addUser(name)
   emit('close')
 }
 
-function openSettings(id) {
+function openSettings(id: string) {
   store.select(id)
   emit('close')
   router.push({ name: 'settings' })
 }
 
 function remove() {
+  if (!deleting.value) return
   settings.forgetUser(deleting.value.id)
   store.removeUser(deleting.value.id)
   deleting.value = null

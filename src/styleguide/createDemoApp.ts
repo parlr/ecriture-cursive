@@ -1,17 +1,34 @@
 import { createPinia } from 'pinia'
-import { createApp } from 'vue'
+import { type Component, createApp } from 'vue'
 import { createI18n } from 'vue-banana-i18n'
 import en from '../../i18n/en.json'
 import fr from '../../i18n/fr.json'
-import { createAppRouter } from '../router.js'
+import type { LocaleCode } from '../domain/locales.ts'
+import { createAppRouter } from '../router.ts'
 import { STORAGE, createMemoryStorage } from '../stores/storage.ts'
+
+/** The stored state by key, as the stores save it. */
+export interface DemoSeed {
+  users?: object
+  settings?: object
+}
+
+interface DemoOptions {
+  seed?: DemoSeed
+  route?: string
+  locale?: LocaleCode
+  /** Props of the component. */
+  props?: Record<string, unknown>
+}
 
 /**
  * A separate app that shows one component with demo data, for the styleguide.
  * It keeps its data in memory, so the device's real children and scores stay untouched.
- * `seed` holds the stored state by key ('users', 'settings'), as the stores save it.
  */
-export async function createDemoApp(component, { seed = {}, route = '/', locale = 'fr', props = {} } = {}) {
+export async function createDemoApp(
+  component: Component,
+  { seed = {}, route = '/', locale = 'fr', props = {} }: DemoOptions = {},
+) {
   const router = createAppRouter('memory')
   router.push(route)
   await router.isReady()

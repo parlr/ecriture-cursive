@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/vue'
 import userEvent from '@testing-library/user-event'
 import { flushPromises } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import type { FontUrls } from '@/domain/fonts.ts'
 import { loadModelFonts } from '@/services/fontFaces.ts'
 import TracingBoard from './TracingBoard.vue'
 
@@ -22,38 +23,61 @@ const Host = {
     <button @click="$refs.board.clear()">clear</button>
   `,
 }
-let events
+const createEvents = () => ({ score: vi.fn(), stroke: vi.fn(), cleared: vi.fn(), undone: vi.fn() })
+let events: ReturnType<typeof createEvents>
 function renderBoard(attrs = {}) {
-  events = { score: vi.fn(), stroke: vi.fn(), cleared: vi.fn(), undone: vi.fn() }
+  events = createEvents()
   const listeners = { onScore: events.score, onStroke: events.stroke, onCleared: events.cleared, onUndone: events.undone }
   return render(Host, { attrs: { character: 'a', fonts, ...listeners, ...attrs } })
 }
 const board = () => screen.getByRole('img', { name: 'tracing-board-label(a)' })
-const press = (name) => userEvent.click(screen.getByRole('button', { name }))
+const press = (name: string) => userEvent.click(screen.getByRole('button', { name }))
 
 // jsdom has no canvas: a stub context lets the board draw and grade.
-let pens = []
-let byCanvas = new WeakMap()
+const createPen = () => ({
+  font: '',
+  lineWidth: 0,
+  strokeStyle: '',
+  setTransform() {},
+  beginPath() {},
+  moveTo: vi.fn<(x: number, y: number) => void>(),
+  lineTo() {},
+  stroke() {},
+  clearRect: vi.fn(),
+  fillText: vi.fn<(text: string, x: number, y: number) => void>(),
+  drawImage() {},
+  strokeText: vi.fn(),
+  strokeRect: vi.fn(),
+  setLineDash() {},
+  measureText: () => ({
+    width: 50,
+    actualBoundingBoxAscent: 70,
+    actualBoundingBoxDescent: 30,
+    actualBoundingBoxLeft: 0,
+    actualBoundingBoxRight: 50,
+  }),
+  getImageData: (_x: number, _y: number, w: number, h: number) => ({ data: new Uint8ClampedArray(w * h * 4) }),
+})
+type PenStub = ReturnType<typeof createPen>
+let pens: PenStub[] = []
+let byCanvas = new WeakMap<HTMLCanvasElement, PenStub>()
 // Like a real canvas, each canvas keeps one context.
-function stubContext() {
-  if (byCanvas.has(this)) return byCanvas.get(this)
-  const pen = {
-  setTransform() {}, beginPath() {}, moveTo: vi.fn(), lineTo() {}, stroke() {}, clearRect: vi.fn(), fillText: vi.fn(), drawImage() {},
-  strokeText: vi.fn(), strokeRect: vi.fn(), setLineDash() {},
-  measureText: () => ({ width: 50, actualBoundingBoxAscent: 70, actualBoundingBoxDescent: 30, actualBoundingBoxLeft: 0, actualBoundingBoxRight: 50 }),
-  getImageData: (x, y, w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }),
-  }
+function stubContext(this: HTMLCanvasElement) {
+  const known = byCanvas.get(this)
+  if (known) return known
+  const pen = createPen()
   pens.push(pen)
   byCanvas.set(this, pen)
   return pen
 }
+const lastPen = () => pens[pens.length - 1]
 // Each font file loads as a family named after it, so tests can see which fonts draw.
-const loadedFonts = ({ display, mask }) => ({ display: `"font:${display}"`, mask: `"font:${mask}"` })
+const loadedFonts = ({ display, mask }: FontUrls) => ({ display: `"font:${display}"`, mask: `"font:${mask}"` })
 beforeEach(() => {
-  loadModelFonts.mockImplementation(async (urls) => loadedFonts(urls))
+  vi.mocked(loadModelFonts).mockImplementation(async (urls) => loadedFonts(urls))
   pens = []
   byCanvas = new WeakMap()
-  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(stubContext)
+  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(stubContext as unknown as HTMLCanvasElement['getContext'])
   vi.spyOn(Element.prototype, 'setPointerCapture').mockImplementation(() => {})
 })
 afterEach(() => vi.restoreAllMocks())
@@ -104,7 +128,7 @@ describe('TracingBoard', () => {
     const { rerender } = renderBoard({ ink: '#3b2fc9' })
     await flushPromises()
     await rerender({ ink: '#2e7d32' })
-    expect(pens.at(-1).strokeStyle).toBe('#2e7d32')
+    expect(lastPen().strokeStyle).toBe('#2e7d32')
   })
 
   it('undoes the last stroke and redraws the ones before it', async () => {
@@ -157,17 +181,17 @@ describe('TracingBoard', () => {
     await drawStroke()
     expect(pens[0].font).toContain('"font:/d.woff2"')
     await press('check')
-    expect(pens.at(-1).font).toContain('"font:/m.woff2"')
+    expect(lastPen().font).toContain('"font:/m.woff2"')
   })
 
   it('draws no letter before its font is ready, even when the board gets its size', async () => {
-    let arrive
-    let resized
-    loadModelFonts.mockImplementation((urls) => new Promise((resolve) => (arrive = () => resolve(loadedFonts(urls)))))
+    let arrive = () => {}
+    let resized = () => {}
+    vi.mocked(loadModelFonts).mockImplementation((urls) => new Promise((resolve) => (arrive = () => resolve(loadedFonts(urls)))))
     vi.stubGlobal(
       'ResizeObserver',
       class {
-        constructor(callback) {
+        constructor(callback: () => void) {
           resized = callback
         }
         observe() {}
@@ -194,15 +218,15 @@ describe('TracingBoard', () => {
   })
 
   describe('when the board changes size, such as entering fullscreen', () => {
-    let box
-    let resized
+    let box: { left: number; top: number; width: number; height: number }
+    let resized: () => void
     beforeEach(() => {
       box = { left: 0, top: 0, width: 200, height: 100 }
-      vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(() => ({ ...box }))
+      vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(() => ({ ...box }) as DOMRect)
       vi.stubGlobal(
         'ResizeObserver',
         class {
-          constructor(callback) {
+          constructor(callback: () => void) {
             resized = callback
           }
           observe() {}
@@ -212,7 +236,7 @@ describe('TracingBoard', () => {
     })
     afterEach(() => vi.unstubAllGlobals())
 
-    async function resizeTo(width, height) {
+    async function resizeTo(width: number, height: number) {
       box = { ...box, width, height }
       drawPen().moveTo.mockClear()
       resized()
@@ -246,7 +270,7 @@ describe('TracingBoard', () => {
       renderBoard()
       await drawStroke(100)
       await press('check')
-      expect(pens.at(-1).fillText.mock.calls.map(([text]) => text)).toEqual(['a'])
+      expect(lastPen().fillText.mock.calls.map(([text]) => text)).toEqual(['a'])
     })
 
     // A square glyph fills 94 px of the 100 px board: x 100, baseline 86, its em square from y 3.
@@ -275,7 +299,7 @@ describe('TracingBoard', () => {
         renderBoard({ character: '水' })
         await drawStroke(100, square())
         await press('check')
-        const grading = pens.at(-1)
+        const grading = lastPen()
         expect(grading.strokeText).toHaveBeenCalledWith('水', 25, 21.5)
         expect(grading.lineWidth).toBe(1)
       })
@@ -285,7 +309,7 @@ describe('TracingBoard', () => {
       renderBoard()
       await drawStroke(100)
       await press('check')
-      expect(pens.at(-1).strokeText).not.toHaveBeenCalled()
+      expect(lastPen().strokeText).not.toHaveBeenCalled()
       expect(pens[0].strokeRect).not.toHaveBeenCalled()
     })
 

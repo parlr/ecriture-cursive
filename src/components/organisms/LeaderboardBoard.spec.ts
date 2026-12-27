@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/vue'
 import { describe, expect, it } from 'vitest'
 import { useUsersStore } from '@/stores/users.ts'
-import { setupApp } from './testing.js'
+import { setupApp } from './testing.ts'
 import LeaderboardBoard from './LeaderboardBoard.vue'
 
 describe('LeaderboardBoard', () => {
