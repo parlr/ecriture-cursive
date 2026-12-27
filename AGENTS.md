@@ -4,7 +4,7 @@ Cursive handwriting practice app for children aged 5 to 8. Vue 3, Pinia, Tailwin
 
 ## Working rules
 
-- Test first (TDD: red, green, refactor), then clean code. `npm test` and `npm run build` must pass.
+- Test first (TDD: red, green, refactor), then clean code. `npm run typecheck`, `npm test` and `npm run build` must pass.
 - Tests use Vue Testing Library: find elements by role, accessible name or text, act with `user-event`.
 - Atomic design: `atoms/`, `molecules/`, `organisms/`, `views/`. Atoms and molecules never import a store. Each component has its `*.spec.js` next to it.
 - Every visible text goes through i18n, in `i18n/fr.json`, `en.json` and `qqq.json`.
