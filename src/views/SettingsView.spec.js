@@ -1,8 +1,8 @@
 import { render, screen } from '@testing-library/vue'
 import { describe, expect, it } from 'vitest'
 import { setupApp } from '@/components/organisms/testing.js'
-import { useSettingsStore } from '@/stores/settings.js'
-import { useUsersStore } from '@/stores/users.js'
+import { useSettingsStore } from '@/stores/settings.ts'
+import { useUsersStore } from '@/stores/users.ts'
 import { version } from '../../package.json'
 import SettingsView from './SettingsView.vue'
 

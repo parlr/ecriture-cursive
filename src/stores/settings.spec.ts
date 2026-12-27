@@ -1,8 +1,8 @@
 import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { DEFAULT_CHARACTERS } from '../domain/characters.ts'
-import { useSettingsStore } from './settings.js'
-import { useUsersStore } from './users.js'
+import { useSettingsStore } from './settings.ts'
+import { useUsersStore } from './users.ts'
 
 beforeEach(() => {
   localStorage.clear()
@@ -126,12 +126,12 @@ describe('settings store', () => {
   it('forgets the settings of a removed child', () => {
     const users = useUsersStore()
     users.addUser('Léa')
-    const lea = users.current.id
+    const lea = users.current!.id
     const store = useSettingsStore()
     store.setThreshold(85)
     store.forgetUser(lea)
     users.addUser('Noé')
     expect(store.threshold).toBe(95)
-    expect(JSON.parse(localStorage.getItem('ecriture-cursive:settings')).byUser).toEqual({})
+    expect(JSON.parse(localStorage.getItem('ecriture-cursive:settings')!).byUser).toEqual({})
   })
 })

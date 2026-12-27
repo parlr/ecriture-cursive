@@ -1,5 +1,5 @@
 import { onScopeDispose, ref } from 'vue'
-import { tryFont } from '@/services/fontFaces.js'
+import { tryFont } from '@/services/fontFaces.ts'
 
 /** Tries a custom font before the settings keep it: `isLoading` and `hasFailed` tell how it goes. */
 export function useFontTrial() {
@@ -15,7 +15,7 @@ export function useFontTrial() {
   }
 
   /** Calls `save` only if the font works and nothing replaced it meanwhile. */
-  async function tryThen(url, save) {
+  async function tryThen(url: string, save: () => void) {
     cancel()
     const request = latest
     isLoading.value = true

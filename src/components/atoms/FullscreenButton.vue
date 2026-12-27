@@ -1,6 +1,6 @@
 <script setup>
 import { computed } from 'vue'
-import { useFullscreen } from '@/composables/useFullscreen.js'
+import { useFullscreen } from '@/composables/useFullscreen.ts'
 import { ICONS } from './icons.js'
 
 const { isSupported, isFullscreen, toggle } = useFullscreen()

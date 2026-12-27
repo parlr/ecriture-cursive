@@ -6,7 +6,7 @@ import IconButton from '@/components/atoms/IconButton.vue'
 import { ICONS } from '@/components/atoms/icons.js'
 import ScorePill from '@/components/atoms/ScorePill.vue'
 import UserAvatar from '@/components/atoms/UserAvatar.vue'
-import { useUsersStore } from '@/stores/users.js'
+import { useUsersStore } from '@/stores/users.ts'
 import UserDialog from './UserDialog.vue'
 
 const { current } = storeToRefs(useUsersStore())

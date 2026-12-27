@@ -1,7 +1,7 @@
 <script setup>
 import { storeToRefs } from 'pinia'
 import PracticeSession from '@/components/organisms/PracticeSession.vue'
-import { useUsersStore } from '@/stores/users.js'
+import { useUsersStore } from '@/stores/users.ts'
 
 const { currentId } = storeToRefs(useUsersStore())
 </script>

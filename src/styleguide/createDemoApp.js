@@ -4,7 +4,7 @@ import { createI18n } from 'vue-banana-i18n'
 import en from '../../i18n/en.json'
 import fr from '../../i18n/fr.json'
 import { createAppRouter } from '../router.js'
-import { STORAGE, createMemoryStorage } from '../stores/storage.js'
+import { STORAGE, createMemoryStorage } from '../stores/storage.ts'
 
 /**
  * A separate app that shows one component with demo data, for the styleguide.

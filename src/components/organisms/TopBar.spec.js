@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from '@testing-library/vue'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
-import { useUsersStore } from '@/stores/users.js'
+import { useUsersStore } from '@/stores/users.ts'
 import { setupApp } from './testing.js'
 import TopBar from './TopBar.vue'
 

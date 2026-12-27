@@ -1,6 +1,6 @@
 <script setup>
 import { onActivated, onBeforeUnmount, onDeactivated, onMounted, ref, watch } from 'vue'
-import { useModelFonts } from '@/composables/useModelFonts.js'
+import { useModelFonts } from '@/composables/useModelFonts.ts'
 import { DEFAULT_CHARACTERS } from '@/domain/characters.ts'
 import { EM_SQUARE, alphaMask, glyphLayout, maskOutline, penFor, practiceGrid, sideSpaces } from '@/domain/glyph.ts'
 import { isSquareScript } from '@/domain/scripts.ts'
