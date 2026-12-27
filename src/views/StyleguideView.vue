@@ -18,6 +18,7 @@ import ScorePill from '@/components/atoms/ScorePill.vue'
 import SparkleBurst from '@/components/atoms/SparkleBurst.vue'
 import ToggleGroup from '@/components/atoms/ToggleGroup.vue'
 import UserAvatar from '@/components/atoms/UserAvatar.vue'
+import AppFooter from '@/components/molecules/AppFooter.vue'
 import CharacterDialog from '@/components/molecules/CharacterDialog.vue'
 import CharacterPicker from '@/components/molecules/CharacterPicker.vue'
 import DeleteUserDialog from '@/components/molecules/DeleteUserDialog.vue'
@@ -228,6 +229,11 @@ const screens = [
 
     <section class="grid gap-6">
       <h2 class="text-2xl font-bold">Molecules</h2>
+      <article class="grid gap-2">
+        <h3 class="font-semibold">AppFooter</h3>
+        <p class="text-sm text-muted">Bottom of the settings: the app version, which opens the changelog, and the author's GitHub profile.</p>
+        <AppFooter version="1.2.3" />
+      </article>
       <article class="grid gap-2">
         <h3 class="font-semibold">CharacterDialog</h3>
         <p class="text-sm text-muted">Paginated list of the characters to practise. Picked: {{ demoCharacters[pickedIndex] }}</p>

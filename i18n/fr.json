@@ -108,5 +108,8 @@
   "changelog-view-entry-0-13-1": "Les signes chinois, japonais et coréens s’écrivent avec un trait plus fin, et il faut les suivre de plus près pour avoir 100 %.",
   "changelog-view-entry-0-13-2": "La lettre s’affiche seulement quand sa police est prête, jamais dans une autre police avant. Les réglages vérifient que ta police marche avant de l’utiliser.",
   "changelog-view-entry-0-14-0": "La police se choisit avec deux boutons, Marelle ou Web, et l’application garde ta dernière adresse. On n’envoie plus de fichier de police. L’aperçu se modifie : colle un texte pour vérifier les signes d’une police.",
-  "changelog-view-entry-0-15-0": "Les boutons d’un même réglage sont maintenant collés. Ceux qui sont choisis restent enfoncés, comme les touches d’un piano."
+  "changelog-view-entry-0-15-0": "Les boutons d’un même réglage sont maintenant collés. Ceux qui sont choisis restent enfoncés, comme les touches d’un piano.",
+  "app-footer-version": "Version $1 : nouveautés",
+  "app-footer-author": "Édouard Lopez sur GitHub",
+  "changelog-view-entry-0-16-0": "En bas des réglages, tu vois la version de l’application. Touche-la pour lire les nouveautés. Un lien mène aussi au profil GitHub d’Édouard Lopez."
 }

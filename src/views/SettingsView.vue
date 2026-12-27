@@ -1,9 +1,11 @@
 <script setup>
 import { storeToRefs } from 'pinia'
+import AppFooter from '@/components/molecules/AppFooter.vue'
 import SettingsPanel from '@/components/organisms/SettingsPanel.vue'
 import { possessive } from '@/domain/names.js'
 import { useSettingsStore } from '@/stores/settings.js'
 import { useUsersStore } from '@/stores/users.js'
+import { version } from '../../package.json'
 
 const { current } = storeToRefs(useUsersStore())
 const { activeLocale } = storeToRefs(useSettingsStore())
@@ -15,5 +17,6 @@ const { activeLocale } = storeToRefs(useSettingsStore())
       {{ current ? $i18n('settings-view-title-user', possessive(current.name, activeLocale)) : $i18n('settings-view-title') }}
     </h1>
     <SettingsPanel />
+    <AppFooter :version="version" class="mt-4" />
   </div>
 </template>

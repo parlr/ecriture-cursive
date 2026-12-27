@@ -2,6 +2,13 @@
 const entries = [
   {
     date: '2026-12-27',
+    version: '0.16.0',
+    textKey: 'changelog-view-entry-0-16-0',
+    type: 'feat',
+    scope: 'settings',
+  },
+  {
+    date: '2026-12-27',
     version: '0.15.0',
     textKey: 'changelog-view-entry-0-15-0',
     type: 'feat',
