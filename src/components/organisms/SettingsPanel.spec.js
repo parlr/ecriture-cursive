@@ -57,9 +57,9 @@ describe('SettingsPanel', () => {
     expect(useSettingsStore().locale).toBe('fr')
   })
 
-  it('previews the model font', () => {
+  it('previews the model font', async () => {
     renderPanel()
-    expect(screen.getByText('font-preview-sample')).toBeInTheDocument()
+    expect(await screen.findByText('font-preview-sample')).toBeInTheDocument()
   })
 
   it('renames the current child', async () => {

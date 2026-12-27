@@ -1,35 +1,16 @@
 <script setup>
-import { ref, watch } from 'vue'
-import { loadFontFace } from '@/services/fontFaces.js'
+import { useModelFonts } from '@/composables/useModelFonts.js'
 
 const props = defineProps({
-  url: { type: String, required: true },
+  fonts: { type: Object, required: true },
 })
-const family = ref('cursive')
-
-watch(
-  () => props.url,
-  async (url, _, onCleanup) => {
-    let stale = false
-    onCleanup(() => (stale = true))
-    let loaded = 'cursive'
-    try {
-      loaded = await loadFontFace(url)
-    } catch {
-      // Keep the fallback family.
-    }
-    if (!stale) family.value = loaded
-  },
-  { immediate: true },
-)
+const loadedFonts = useModelFonts(() => props.fonts)
 </script>
 
 <template>
-  <p
-    :data-url="url"
-    class="rounded-xl bg-white text-3xl leading-[3.2] break-words text-ink"
-    :style="{ fontFamily: `'${family}', cursive` }"
-  >
-    {{ $i18n('font-preview-sample') }}
-  </p>
+  <div class="grid min-h-24 rounded-xl bg-white text-ink">
+    <p v-if="loadedFonts" class="text-3xl leading-[3.2] break-words" :style="{ fontFamily: loadedFonts.display }">
+      {{ $i18n('font-preview-sample') }}
+    </p>
+  </div>
 </template>

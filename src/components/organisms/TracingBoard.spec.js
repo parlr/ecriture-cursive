@@ -160,6 +160,31 @@ describe('TracingBoard', () => {
     expect(pens.at(-1).font).toContain('"font:/m.woff2"')
   })
 
+  it('draws no letter before its font is ready, even when the board gets its size', async () => {
+    let arrive
+    let resized
+    loadModelFonts.mockImplementation((urls) => new Promise((resolve) => (arrive = () => resolve(loadedFonts(urls)))))
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        constructor(callback) {
+          resized = callback
+        }
+        observe() {}
+        disconnect() {}
+      },
+    )
+    renderBoard()
+    resized()
+    await flushPromises()
+    expect(pens.flatMap((pen) => pen.fillText.mock.calls)).toEqual([])
+    arrive()
+    await flushPromises()
+    expect(pens[0].fillText).toHaveBeenCalledTimes(1)
+    expect(pens[0].font).toContain('"font:/d.woff2"')
+    vi.unstubAllGlobals()
+  })
+
   it('draws in the new font when it changes in the settings', async () => {
     const { rerender } = renderBoard()
     await flushPromises()

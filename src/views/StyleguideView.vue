@@ -127,7 +127,7 @@ const screens = [
       <article class="grid gap-2">
         <h3 class="font-semibold">FontPreview</h3>
         <p class="text-sm text-muted">Sample text in the chosen font, under the font picker.</p>
-        <FontPreview :url="fonts.display" />
+        <FontPreview :fonts="fonts" />
       </article>
       <article class="grid gap-2">
         <h3 class="font-semibold">FullscreenButton</h3>
