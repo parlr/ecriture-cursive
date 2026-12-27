@@ -35,7 +35,7 @@ npm run dev     # serveur local
 Si les tests passent, le site est construit, puis `.github/workflows/deploy.yml` publie sur GitHub Pages :
 
 - `main` à la racine du site ;
-- un aperçu de chaque pull request ouverte, dans `/pr-<numéro>/`. Le lien est dans les vérifications de la pull request, à la ligne « Preview ». Un aperçu garde ses données à part de la vraie app. Il disparaît au déploiement qui suit la fermeture de la pull request. Les forks n'ont pas d'aperçu.
+- un aperçu de chaque pull request ouverte, dans `/pr-<numéro>/`. Le lien est dans les vérifications de la pull request, à la ligne « Preview », et dans le résumé de l'exécution du workflow Test. Un aperçu garde ses données à part de la vraie app. Il disparaît au déploiement qui suit la fermeture de la pull request. Les forks n'ont pas d'aperçu.
 
 Le comparatif des polices est servi sous `/docs/fonts/`. Le styleguide est servi sous `#/styleguide`.
 
