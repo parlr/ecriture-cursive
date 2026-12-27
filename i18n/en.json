@@ -109,7 +109,8 @@
   "changelog-view-entry-0-13-2": "The letter shows only once its font is ready, never in another font first. The settings check that your own font works before using it.",
   "changelog-view-entry-0-14-0": "Pick the font with two buttons, Marelle or Web: the app keeps your last address. Font files are no longer possible. The preview is editable: paste a text to check the characters of a font.",
   "changelog-view-entry-0-15-0": "The buttons of one setting are now joined. The ones in use stay pushed in, like piano keys.",
-  "app-footer-version": "Version $1: what's new",
-  "app-footer-author": "Édouard Lopez on GitHub",
-  "changelog-view-entry-0-16-0": "The bottom of the settings shows the app version. Tap it to read what's new. A link also opens the GitHub profile of Édouard Lopez."
+  "app-footer-version": "v $1",
+  "app-footer-changelog": "Changelog",
+  "app-footer-author": "Made with 💖 by",
+  "changelog-view-entry-0-16-0": "The bottom of the settings shows the app version. Tap “Changelog” to read what's new, or the name of Édouard Lopez to open the author's GitHub profile."
 }

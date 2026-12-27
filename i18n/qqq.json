@@ -109,7 +109,8 @@
   "changelog-view-entry-0-13-2": "Changelog entry for version 0.13.2: no letter before its font is ready; the settings check a custom font before using it.",
   "changelog-view-entry-0-14-0": "Changelog entry for version 0.14.0: font source pills, saved address, no more font file upload, editable font preview.",
   "changelog-view-entry-0-15-0": "Changelog entry for version 0.15.0: joined toggle buttons in the settings and dialogs; the selected ones stay pushed in.",
-  "app-footer-version": "Link at the bottom of the settings: opens the changelog page. $1: version number of the app, such as 0.16.0.",
-  "app-footer-author": "Link at the bottom of the settings: opens the author's GitHub profile in a new tab.",
+  "app-footer-version": "Short version of the app, at the bottom of the settings. $1: version number, such as 0.16.0.",
+  "app-footer-changelog": "Link after app-footer-version: opens the changelog page.",
+  "app-footer-author": "Credit at the bottom of the settings. The author's name follows it, as a link to the GitHub profile.",
   "changelog-view-entry-0-16-0": "Changelog entry for version 0.16.0: app version, changelog link and author's GitHub profile at the bottom of the settings."
 }

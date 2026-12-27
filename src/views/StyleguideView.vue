@@ -231,7 +231,7 @@ const screens = [
       <h2 class="text-2xl font-bold">Molecules</h2>
       <article class="grid gap-2">
         <h3 class="font-semibold">AppFooter</h3>
-        <p class="text-sm text-muted">Bottom of the settings: the app version, which opens the changelog, and the author's GitHub profile.</p>
+        <p class="text-sm text-muted">Bottom of the settings: the app version, a link to the changelog, and the author, whose name opens the GitHub profile.</p>
         <AppFooter version="1.2.3" />
       </article>
       <article class="grid gap-2">
