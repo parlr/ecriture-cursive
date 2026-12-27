@@ -19,7 +19,7 @@ describe('the device storage', () => {
 
   it('keeps the data of a PR preview apart from the real app, on the same site', () => {
     save('users', { currentId: 'real' })
-    vi.stubEnv('VITE_PREVIEW', 'pr-28')
+    vi.stubEnv('VITE_PREVIEW', '28-fix-cjk-stricter-matching')
     expect(load('users', { currentId: null })).toEqual({ currentId: null })
     save('users', { currentId: 'preview' })
     vi.unstubAllEnvs()
