@@ -11,16 +11,22 @@ function renderFooter() {
 }
 
 describe('AppFooter', () => {
-  it('opens the changelog from the version', async () => {
+  it('shows the version', () => {
+    renderFooter()
+    expect(screen.getByText('app-footer-version(1.2.3)')).toBeInTheDocument()
+  })
+
+  it('opens the changelog', async () => {
     const router = renderFooter()
-    await userEvent.click(screen.getByRole('link', { name: 'app-footer-version(1.2.3)' }))
+    await userEvent.click(screen.getByRole('link', { name: 'app-footer-changelog' }))
     await router.isReady()
     expect(router.currentRoute.value.name).toBe('changelog')
   })
 
-  it('links to the author on GitHub, in a new tab', () => {
+  it('links only the name of the author to GitHub, in a new tab', () => {
     renderFooter()
-    const author = screen.getByRole('link', { name: 'app-footer-author' })
+    expect(screen.getByText('app-footer-author')).toBeInTheDocument()
+    const author = screen.getByRole('link', { name: 'Édouard Lopez' })
     expect(author).toHaveAttribute('href', 'https://github.com/edouard-lopez')
     expect(author).toHaveAttribute('target', '_blank')
   })

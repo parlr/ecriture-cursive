@@ -18,6 +18,6 @@ describe('SettingsView', () => {
   it('shows the version of the app at the bottom', () => {
     const { plugins } = setupApp()
     render(SettingsView, { global: { plugins } })
-    expect(screen.getByRole('link', { name: `app-footer-version(${version})` })).toBeInTheDocument()
+    expect(screen.getByText(`app-footer-version(${version})`)).toBeInTheDocument()
   })
 })
