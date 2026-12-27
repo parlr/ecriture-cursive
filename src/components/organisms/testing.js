@@ -13,6 +13,7 @@ export function setupApp() {
       { path: '/', name: 'practice', component: view },
       { path: '/reglages', name: 'settings', component: view },
       { path: '/classement', name: 'leaderboard', component: view },
+      { path: '/nouveautes', name: 'changelog', component: view },
     ],
   })
   return { pinia, router, plugins: [pinia, router] }
