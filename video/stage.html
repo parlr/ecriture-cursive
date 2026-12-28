@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    width: 1600px; height: 900px; overflow: hidden; position: relative;
+    background: radial-gradient(circle at 50% 35%, #4a2fd0, #21136b 75%);
+    font-family: Nunito, sans-serif; color: #1d1a33;
+  }
+  /* The band under the tablet stays empty: video players put the captions there. */
+  .tablet {
+    position: absolute; left: 286px; top: 24px; width: 1028px; height: 748px; padding: 14px;
+    border-radius: 38px; background: #15122b; box-shadow: 0 18px 50px rgb(0 0 0 / .45);
+  }
+  iframe { width: 1000px; height: 720px; border: 0; border-radius: 24px; display: block; background: #fff7e3; }
+  .finger {
+    position: absolute; left: -28px; top: -28px; width: 56px; height: 56px; border-radius: 50%;
+    background: rgb(255 107 61 / .45); border: 4px solid #fff; box-shadow: 0 3px 10px rgb(0 0 0 / .4);
+    pointer-events: none; opacity: 0; transition: opacity .25s;
+  }
+  .finger.shown { opacity: 1; }
+  .card {
+    position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 90px;
+    padding-bottom: 120px; background: #fff7e3; text-align: center;
+    opacity: 0; pointer-events: none; transition: opacity .4s;
+  }
+  .card.shown { opacity: 1; }
+  .card::before {
+    content: ''; position: absolute; inset: 0 0 auto; height: 16px;
+    background: linear-gradient(90deg, #ff5e7e, #ff9f43, #ffd23f, #3ddc97, #4cc3ff, #9b6bff);
+  }
+  .written { font: 150px/2.1 'Marelle LIGNES'; color: #6236ff; white-space: pre; clip-path: inset(-30% 100% -30% 0); }
+  .shown .written { clip-path: inset(-30% 0); transition: clip-path 1.5s .3s linear; }
+  .subtitle { font-size: 46px; font-weight: 800; }
+  .address { font-size: 52px; font-weight: 800; color: #fff; background: #6236ff; padding: 20px 44px; border-radius: 28px; box-shadow: 0 7px 0 #3b2099; }
+</style>
+<div class="tablet"><iframe name="app"></iframe></div>
+<div class="finger"></div>
+<section class="card" id="title">
+  <p class="written"> Écriture cursive </p>
+  <p class="subtitle">Pour les enfants de 5 à 8 ans</p>
+</section>
+<section class="card" id="end">
+  <p class="written"> À vous ! </p>
+  <p class="address">parlr.github.io/ecriture-cursive</p>
+</section>
+</html>

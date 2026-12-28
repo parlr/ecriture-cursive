@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "typecheck": "vue-tsc --noEmit"
+    "typecheck": "vue-tsc --noEmit",
+    "video": "node video/record.ts"
   },
   "dependencies": {
     "@lucide/vue": "^1.95.0",
@@ -19,6 +20,7 @@
     "vue-router": "^5.7.6"
   },
   "devDependencies": {
+    "@fontsource-variable/nunito": "^6.0.1",
     "@pinia/testing": "^2.0.3",
     "@tailwindcss/vite": "^4.3.5",
     "@testing-library/jest-dom": "^8.0.0",
@@ -28,6 +30,7 @@
     "@vitejs/plugin-vue": "^6.1.2",
     "@vue/test-utils": "^2.6.0",
     "jsdom": "^31.3.0",
+    "playwright": "^1.63.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
     "vite": "^8.4.5",
