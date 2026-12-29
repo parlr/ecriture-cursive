@@ -6,6 +6,7 @@ import { chromium } from 'playwright'
 import { Camera } from './camera.ts'
 import { toSrt, toVtt } from './captions.ts'
 import { Finger } from './finger.ts'
+import { FORMATS, formatName } from './formats.ts'
 import { play } from './scenario.ts'
 
 const APP_URL = process.env.APP_URL ?? 'https://parlr.github.io/ecriture-cursive/'
@@ -13,7 +14,9 @@ const OUTPUT = process.argv[2] ?? fileURLToPath(new URL('output', import.meta.ur
 const STAGE_URL = 'https://stage.invalid/'
 // A rehearsal films 2 images per second instead of 30, to check the story quickly.
 const REHEARSAL = process.env.REHEARSAL === '1'
-const NAME = 'ecriture-cursive-tutoriel'
+const FORMAT_NAME = formatName(process.env.FORMAT)
+const FORMAT = FORMATS[FORMAT_NAME]
+const NAME = `ecriture-cursive-tutoriel${FORMAT.fileSuffix}`
 
 const STAGE = new URL('stage.html', import.meta.url)
 const MARELLE = new URL('../src/assets/fonts/MarelleLIGNES-Regular.woff2', import.meta.url)
@@ -46,8 +49,8 @@ const fonts = [
 const browser = await chromium.launch()
 const page = await browser.newPage({
   locale: 'fr-FR',
-  viewport: { width: 1600, height: 900 },
-  deviceScaleFactor: 1.2, // 1920 × 1080
+  viewport: FORMAT.stage,
+  deviceScaleFactor: FORMAT.scale,
 })
 page.on('pageerror', (error) => console.error('Page error:', error.message))
 await page.clock.install()
@@ -57,13 +60,14 @@ await page.route(STAGE_URL, async (route) =>
   route.fulfill({ contentType: 'text/html', body: await readFile(STAGE, 'utf8') }),
 )
 await page.goto(STAGE_URL)
+await page.evaluate((format) => document.body.classList.add(format), FORMAT_NAME)
 await page.addStyleTag({ content: fonts })
 await page.evaluate(() => Promise.all([...document.fonts].map((font) => font.load())))
 
 const app = page.frame({ name: 'app' })
 if (!app) throw new Error('stage.html has no "app" frame')
 const camera = new Camera(page, join(OUTPUT, `${NAME}.mp4`), { filmEvery: REHEARSAL ? 15 : 1 })
-const finger = new Finger(camera, app)
+const finger = new Finger(camera, app, FORMAT.rest)
 
 const openApp = async () => {
   await app.goto(APP_URL)

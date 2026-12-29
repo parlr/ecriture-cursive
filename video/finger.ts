@@ -20,17 +20,21 @@ async function boxOf(locator: Locator) {
   return box
 }
 
-/** A finger on the tablet: the dot people see, and the real pointer events the app gets. */
+/** A finger on the screen: the dot people see, and the real pointer events the app gets. */
 export class Finger {
   readonly camera: Camera
   readonly app: Frame
   readonly page: Page
-  #at: Point = [1250, 700]
+  /** Where it waits, away from the letter and the buttons. */
+  readonly rest: Point
+  #at: Point
 
-  constructor(camera: Camera, app: Frame) {
+  constructor(camera: Camera, app: Frame, rest: Point) {
     this.camera = camera
     this.app = app
     this.page = camera.page
+    this.rest = rest
+    this.#at = rest
   }
 
   async show(shown = true) {
@@ -57,6 +61,17 @@ export class Finger {
       await this.#place([from[0] + (target[0] - from[0]) * t, from[1] + (target[1] - from[1]) * t], false)
       await this.camera.tick()
     }
+  }
+
+  /** Leaves the button it has just tapped, so people can read the screen. */
+  async stepAside() {
+    await this.moveTo(this.rest)
+  }
+
+  /** Points just above an element, without hiding it. */
+  async pointAt(locator: Locator) {
+    const { x, y, width } = await boxOf(locator)
+    await this.moveTo([x + width / 2, y - 30])
   }
 
   async tap(locator: Locator, seconds?: number) {
