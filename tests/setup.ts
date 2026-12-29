@@ -5,9 +5,11 @@ import { afterEach } from 'vitest'
 
 // Components show message keys in tests: assertions do not depend on translations.
 // Testing Library renders with Vue Test Utils, so this global config applies to `render` too.
-config.global.mocks = {
-  $i18n: (key: string, ...params: unknown[]) => (params.length ? `${key}(${params.join(',')})` : key),
-}
+config.global.plugins = [
+  (app) => {
+    app.config.globalProperties.$i18n = (key, ...params) => (params.length ? `${key}(${params.join(',')})` : key)
+  },
+]
 
 // The components already mark what tests need with `data-test`.
 configure({ testIdAttribute: 'data-test' })

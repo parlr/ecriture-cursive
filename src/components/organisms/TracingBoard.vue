@@ -43,7 +43,7 @@ let strokes: Point[][] = []
 let activePointer: number | null = null
 let observer: ResizeObserver | null = null
 
-const context = (canvas: HTMLCanvasElement | null) => canvas?.getContext?.('2d') ?? null
+const context = (canvas: HTMLCanvasElement | null) => canvas?.getContext('2d') ?? null
 
 function fitCanvas(canvas: HTMLCanvasElement | null) {
   if (!canvas) return null
@@ -178,15 +178,14 @@ function point(event: PointerEvent, canvas: HTMLCanvasElement): Point {
   return [event.clientX - rect.left, event.clientY - rect.top]
 }
 
-const pointerOf = (event: PointerEvent) => event.pointerId ?? 0
-const isActive = (event: PointerEvent) => activePointer !== null && pointerOf(event) === activePointer
+const isActive = (event: PointerEvent) => event.pointerId === activePointer
 
 function start(event: PointerEvent) {
   if (activePointer !== null) return
   const canvas = drawCanvas.value
   const pen = context(canvas)
   if (!canvas || !pen) return
-  activePointer = pointerOf(event)
+  activePointer = event.pointerId
   canvas.setPointerCapture?.(event.pointerId)
   const at = point(event, canvas)
   strokes.push([at])

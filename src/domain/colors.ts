@@ -1,9 +1,10 @@
 // Theme colors a child can pick: bright, and each keeps white text readable (WCAG AA).
-export const THEME_COLORS = ['#6236ff', '#2563eb', '#0f766e', '#15803d', '#c2410c', '#db2777', '#9333ea', '#dc2626']
-export const DEFAULT_COLOR = THEME_COLORS[0]
+export const THEME_COLORS = ['#6236ff', '#2563eb', '#0f766e', '#15803d', '#c2410c', '#db2777', '#9333ea', '#dc2626'] as const
+export type ThemeColor = (typeof THEME_COLORS)[number]
+export const DEFAULT_COLOR: ThemeColor = THEME_COLORS[0]
 
 // The duller colors offered before, mapped to their brighter replacement.
-const FORMER_COLORS: Record<string, string> = {
+const FORMER_COLORS: Record<string, ThemeColor> = {
   '#3b2fc9': '#6236ff',
   '#0f62a8': '#2563eb',
   '#0e7c86': '#0f766e',
@@ -14,10 +15,11 @@ const FORMER_COLORS: Record<string, string> = {
   '#334155': '#dc2626',
 }
 
-export const isThemeColor = (color: string) => THEME_COLORS.includes(color)
+const isThemeColor = (color: string): color is ThemeColor => THEME_COLORS.some((c) => c === color)
 
 /** A saved color as it shows today: a former color becomes its replacement. */
-export const themeColor = (color: string) => FORMER_COLORS[color] ?? (isThemeColor(color) ? color : DEFAULT_COLOR)
+export const themeColor = (color: string): ThemeColor =>
+  FORMER_COLORS[color] ?? (isThemeColor(color) ? color : DEFAULT_COLOR)
 
 const channel = (value: number) => {
   const c = value / 255

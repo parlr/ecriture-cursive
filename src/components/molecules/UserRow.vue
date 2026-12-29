@@ -67,7 +67,7 @@ const translate = () => (offset.value ? offset.value : open.value ? -TRASH_WIDTH
     </div>
     <div
       data-test="swipe"
-      :data-open="String(open)"
+      :data-open="open"
       class="relative flex touch-pan-y items-center gap-2 rounded-xl border-2 p-2 transition-transform"
       :class="[
         current ? 'border-primary bg-soft' : 'border-line bg-white',

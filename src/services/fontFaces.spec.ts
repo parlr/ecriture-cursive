@@ -77,7 +77,7 @@ describe('loadModelFonts', () => {
 
   it('uses the backup when the custom address is empty', async () => {
     const loading = service.loadModelFonts({ display: '', mask: '', missing: 'data:noto', backup: own })
-    network['']?.fail()
+    network[''].fail()
     expect(await loading).toEqual({ display: stackOf('data:lines'), mask: stackOf('data:plain') })
   })
 

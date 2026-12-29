@@ -1,8 +1,8 @@
-<script setup lang="ts">
+<script setup lang="ts" generic="Color extends string">
 import { nextTick, ref } from 'vue'
 
-const props = defineProps<{ colors: string[] }>()
-const model = defineModel<string>({ required: true })
+const props = defineProps<{ colors: readonly Color[] }>()
+const model = defineModel<Color>({ required: true })
 const swatches = ref<HTMLButtonElement[]>([])
 const STEPS: Record<string, number> = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }
 
