@@ -20,6 +20,5 @@ describe('locales', () => {
 
   it('falls back to French for an unknown language', () => {
     expect(resolveLocale('de', 'es-ES')).toBe('fr')
-    expect(resolveLocale(null, undefined)).toBe('fr')
   })
 })

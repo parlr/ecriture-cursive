@@ -8,7 +8,7 @@ import {
   parseCharacters,
   toggleGroup as toggleGroupIn,
 } from '../domain/characters.ts'
-import { isThemeColor, themeColor } from '../domain/colors.ts'
+import { type ThemeColor, themeColor } from '../domain/colors.ts'
 import { activeFont } from '../domain/fonts.ts'
 import { type LocaleCode, resolveLocale } from '../domain/locales.ts'
 import { clampThreshold } from '../domain/threshold.ts'
@@ -38,10 +38,10 @@ export const useSettingsStore = defineStore('settings', () => {
 
   const savedFont = field('font')
   const font = computed(() => activeFont(savedFont.value))
-  const fontAddress = computed(() => savedFont.value.address ?? '')
+  const fontAddress = computed(() => savedFont.value.address)
 
   const locale = field('locale')
-  const activeLocale = computed(() => resolveLocale(locale.value, globalThis.navigator?.language))
+  const activeLocale = computed(() => resolveLocale(locale.value, navigator.language))
 
   return {
     order: field('order'),
@@ -60,7 +60,7 @@ export const useSettingsStore = defineStore('settings', () => {
     toggleGroup: (group: CharacterGroup, enabled: boolean) => update({ characters: toggleGroupIn(characters.value, group, enabled) }),
     setThreshold: (percent: number) => update({ threshold: clampThreshold(percent) }),
     setLocale: (code: LocaleCode) => update({ locale: code }),
-    setColor: (color: string) => isThemeColor(color) && update({ color }),
+    setColor: (color: ThemeColor) => update({ color }),
     useDefaultFont: () => update({ font: { source: 'default', address: fontAddress.value } }),
     useFontUrl: (url: string) => update({ font: { source: 'url', address: url.trim() } }),
   }

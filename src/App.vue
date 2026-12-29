@@ -15,7 +15,7 @@ watch(
   (locale) => {
     setLocale(locale)
     document.documentElement.lang = locale
-    if (translate) document.title = translate('app-title')
+    document.title = translate('app-title')
   },
   { immediate: true },
 )

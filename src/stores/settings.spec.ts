@@ -40,11 +40,9 @@ describe('settings store', () => {
     expect(store.activeLocale).toBe('en')
   })
 
-  it('offers only readable theme colors', () => {
+  it('chooses a theme color', () => {
     const store = useSettingsStore()
     store.setColor('#db2777')
-    expect(store.color).toBe('#db2777')
-    store.setColor('#ffff00')
     expect(store.color).toBe('#db2777')
   })
 

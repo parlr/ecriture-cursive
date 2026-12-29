@@ -12,11 +12,11 @@ export const LOCALES: Locale[] = [
 ]
 
 const DEFAULT_LOCALE: LocaleCode = 'fr'
-const isSupported = (code?: string | null): code is LocaleCode => LOCALES.some((l) => l.code === code)
+const isSupported = (code: string | null): code is LocaleCode => LOCALES.some((l) => l.code === code)
 
 /** The chosen locale wins, then the browser language, then French. */
-export function resolveLocale(chosen: string | null, browserLanguage?: string): LocaleCode {
+export function resolveLocale(chosen: string | null, browserLanguage: string): LocaleCode {
   if (isSupported(chosen)) return chosen
-  const browser = browserLanguage?.split('-')[0]
+  const browser = browserLanguage.split('-')[0]
   return isSupported(browser) ? browser : DEFAULT_LOCALE
 }

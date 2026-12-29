@@ -45,6 +45,11 @@ describe('App', () => {
     expect(setLocale).toHaveBeenLastCalledWith('fr')
     expect(document.documentElement.lang).toBe('fr')
   })
+
+  it('names the page in the interface language', async () => {
+    await renderApp()
+    expect(document.title).toBe('app-title')
+  })
 })
 
 describe('App theme', () => {

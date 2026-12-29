@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { type ActiveFont, activeFont, FONT_FILES, modelFontUrls, previewFontUrls, type SavedFont } from './fonts.ts'
+import { type ActiveFont, activeFont, FONT_FILES, modelFontUrls, previewFontUrls } from './fonts.ts'
 
 const DEFAULT: ActiveFont = { source: 'default' }
 const CUSTOM = { source: 'url', url: 'https://example.org/f.woff2' } satisfies ActiveFont
@@ -22,8 +22,7 @@ describe('activeFont', () => {
     expect(activeFont({ source: 'url', address })).toEqual(CUSTOM)
   })
 
-  it('is the default font without an address, or for a file saved by an older version', () => {
-    expect(activeFont({ source: 'file', address } as unknown as SavedFont)).toEqual(DEFAULT)
+  it('is the default font without an address', () => {
     expect(activeFont({ source: 'url', address: '' })).toEqual(DEFAULT)
   })
 })

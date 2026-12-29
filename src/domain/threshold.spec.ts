@@ -10,11 +10,7 @@ describe('threshold', () => {
     expect(clampThreshold(87)).toBe(87)
     expect(clampThreshold(50)).toBe(80)
     expect(clampThreshold(100)).toBe(99)
-    expect(clampThreshold('90.6')).toBe(91)
-  })
-
-  it('falls back to the default for a value that is not a number', () => {
-    expect(clampThreshold('abc')).toBe(95)
+    expect(clampThreshold(90.6)).toBe(91)
   })
 
   it('turns a percent into a ratio', () => {
