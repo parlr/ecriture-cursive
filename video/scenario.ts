@@ -17,8 +17,6 @@ type Studio = {
  */
 export async function play({ camera, finger, app, openApp, showCard }: Studio) {
   const button = (name: string) => app.getByRole('button', { name, exact: true })
-  // Away from the button it has just tapped, so people can read the screen.
-  const stepAside = () => finger.moveTo([1180, 420], 0.5)
 
   // Off camera: a child who practises "é".
   await openApp()
@@ -42,7 +40,7 @@ export async function play({ camera, finger, app, openApp, showCard }: Studio) {
       await finger.tap(button('Vérifier'), 0.4)
     },
   )
-  await stepAside()
+  await finger.stepAside()
   await camera.wait(1.2)
 
   await showCard('title', true)
@@ -84,8 +82,8 @@ export async function play({ camera, finger, app, openApp, showCard }: Studio) {
 
   await camera.caption(
     { fr: '2. Elle repasse sur la lettre\navec le doigt.', en: '2. She traces the letter\nwith her finger.' },
-    3.5,
-    () => finger.trace('A', 0, 3.2),
+    3.2,
+    () => finger.trace('A', 0, 2.4),
   )
   await camera.caption(
     { fr: '3. Elle touche « Vérifier ».', en: '3. She taps “Vérifier” (check).' },
@@ -94,17 +92,18 @@ export async function play({ camera, finger, app, openApp, showCard }: Studio) {
   )
   await camera.caption(
     {
-      fr: 'Il manque la barre du A !\nL’application l’invite à réessayer.',
-      en: 'The bar of the A is missing!\nThe app invites her to try again.',
+      fr: 'Le A n’est pas fini !\nL’application l’invite à réessayer.',
+      en: 'The A is not finished!\nThe app invites her to try again.',
     },
     3.4,
-    stepAside,
+    () => finger.stepAside(),
   )
   await camera.caption(
-    { fr: 'Léa ajoute la barre\net vérifie encore.', en: 'Léa adds the bar\nand checks again.' },
+    { fr: 'Léa finit la lettre\net vérifie encore.', en: 'Léa finishes the letter\nand checks again.' },
     2.4,
     async () => {
-      await finger.trace('A', 1, 0.9)
+      await finger.trace('A', 1, 1.2)
+      await finger.trace('A', 2, 0.7)
       await finger.tap(button('Vérifier'), 0.6)
     },
   )
@@ -114,7 +113,7 @@ export async function play({ camera, finger, app, openApp, showCard }: Studio) {
       en: 'Bravo! The drawing is close enough\nto the model: the letter is done.',
     },
     3.6,
-    stepAside,
+    () => finger.stepAside(),
   )
 
   await camera.caption(
@@ -126,7 +125,7 @@ export async function play({ camera, finger, app, openApp, showCard }: Studio) {
     async () => {
       await finger.tap(button('Réglages'), 0.7)
       await camera.wait(0.9)
-      await finger.moveTo([800, 640], 0.5)
+      await finger.pointAt(button('Minuscules'))
     },
   )
   await camera.caption(
@@ -139,7 +138,7 @@ export async function play({ camera, finger, app, openApp, showCard }: Studio) {
       await finger.tap(button('Majuscules'), 0.5)
       await camera.wait(0.7)
       await finger.tap(button('Retour'), 0.8)
-      await stepAside()
+      await finger.stepAside()
       await camera.wait(1.4)
     },
   )

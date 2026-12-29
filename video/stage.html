@@ -8,8 +8,8 @@
     background: radial-gradient(circle at 50% 35%, #4a2fd0, #21136b 75%);
     font-family: Nunito, sans-serif; color: #1d1a33;
   }
-  /* The band under the tablet stays empty: video players put the captions there. */
-  .tablet {
+  /* The band under the device stays empty: video players put the captions there. */
+  .device {
     position: absolute; left: 286px; top: 24px; width: 1028px; height: 748px; padding: 14px;
     border-radius: 38px; background: #15122b; box-shadow: 0 18px 50px rgb(0 0 0 / .45);
   }
@@ -34,11 +34,24 @@
   .shown .written { clip-path: inset(-30% 0); transition: clip-path 1.5s .3s linear; }
   .subtitle { font-size: 46px; font-weight: 800; }
   .address { font-size: 52px; font-weight: 800; color: #fff; background: #6236ff; padding: 20px 44px; border-radius: 28px; box-shadow: 0 7px 0 #3b2099; }
+  .phone-break { display: none; }
+
+  body.phone { width: 540px; height: 960px; }
+  .phone .device { left: 55px; top: 22px; width: 430px; height: 784px; padding: 10px; border-radius: 44px; }
+  .phone iframe { width: 410px; height: 764px; border-radius: 34px; }
+  .phone .finger { left: -24px; top: -24px; width: 48px; height: 48px; }
+  .phone .card { gap: 56px; padding-bottom: 150px; }
+  /* 2.4 is the height of the writing lines: those of two rows meet. */
+  .phone .written { font-size: 92px; line-height: 2.4; }
+  .phone #end .written { font-size: 82px; }
+  .phone .phone-break { display: inline; }
+  .phone .subtitle { font-size: 32px; }
+  .phone .address { font-size: 29px; padding: 16px 24px; border-radius: 20px; }
 </style>
-<div class="tablet"><iframe name="app"></iframe></div>
+<div class="device"><iframe name="app"></iframe></div>
 <div class="finger"></div>
 <section class="card" id="title">
-  <p class="written"> Écriture cursive </p>
+  <p class="written"> Écriture<br class="phone-break" /> cursive </p>
   <p class="subtitle">Pour les enfants de 5 à 8 ans</p>
 </section>
 <section class="card" id="end">
