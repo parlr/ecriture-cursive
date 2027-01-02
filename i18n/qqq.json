@@ -113,5 +113,12 @@
   "app-footer-changelog": "Link after app-footer-version: opens the changelog page.",
   "app-footer-author": "Credit at the bottom of the settings. The author's name follows it, as a link to the GitHub profile.",
   "changelog-view-entry-0-16-0": "Changelog entry for version 0.16.0: app version, changelog link and author's GitHub profile at the bottom of the settings.",
-  "changelog-view-entry-0-16-1": "Changelog entry for version 0.16.1: a character skipped without any drawing no longer counts in the score."
+  "changelog-view-entry-0-16-1": "Changelog entry for version 0.16.1: a character skipped without any drawing no longer counts in the score.",
+  "support-view-title": "Title of the donation page, and the button that opens it at the bottom of the settings.",
+  "support-view-text": "Text of the donation page. It speaks to adults: use the polite form.",
+  "support-view-kofi": "Donation button: brand name, do not translate.",
+  "support-view-kofi-hint": "Hint under support-view-kofi: the ways to pay.",
+  "support-view-github": "Donation button: brand name, do not translate.",
+  "support-view-github-hint": "Hint under support-view-github: donors must have a GitHub account.",
+  "changelog-view-entry-0-17-0": "Changelog entry for version 0.17.0: donation page, opened from the bottom of the settings."
 }

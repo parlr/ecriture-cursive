@@ -9,6 +9,7 @@ import FontPreview from '@/components/atoms/FontPreview.vue'
 import FullscreenButton from '@/components/atoms/FullscreenButton.vue'
 import HoldButton from '@/components/atoms/HoldButton.vue'
 import IconButton from '@/components/atoms/IconButton.vue'
+import LinkButton from '@/components/atoms/LinkButton.vue'
 import LoadingSpinner from '@/components/atoms/LoadingSpinner.vue'
 import LocaleToggle from '@/components/atoms/LocaleToggle.vue'
 import PracticePrompt from '@/components/atoms/PracticePrompt.vue'
@@ -98,6 +99,7 @@ const screens = [
   { name: 'SettingsView', purpose: 'Settings for the whole device.', route: '/reglages', seed: WITH_USERS },
   { name: 'LeaderboardView', purpose: 'Ranking by first-try success rate.', route: '/classement', seed: WITH_USERS },
   { name: 'ChangelogView', purpose: 'What changed in each version.', route: '/nouveautes', seed: WITH_USERS },
+  { name: 'SupportView', purpose: 'For adults: why and where to donate.', route: '/soutenir', seed: WITH_USERS },
 ]
 </script>
 
@@ -162,6 +164,14 @@ const screens = [
           <IconButton icon="trophy" label-key="top-bar-leaderboard" />
           <IconButton icon="gear" label-key="top-bar-settings" />
           <IconButton icon="trash" label-key="user-row-delete" />
+        </div>
+      </article>
+      <article class="grid gap-2">
+        <h3 class="font-semibold">LinkButton</h3>
+        <p class="text-sm text-muted">Link that looks like a button, with an icon and an optional hint. A web address opens in a new tab.</p>
+        <div class="grid gap-3 sm:grid-cols-2">
+          <LinkButton to="https://ko-fi.com/edouard_lopez" icon="coffee" label-key="support-view-kofi" hint-key="support-view-kofi-hint" />
+          <LinkButton :to="{ name: 'support' }" icon="heart" variant="secondary" label-key="support-view-title" />
         </div>
       </article>
       <article class="grid gap-2">

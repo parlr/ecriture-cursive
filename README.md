@@ -6,7 +6,7 @@ Application web d'entraînement à l'écriture cursive pour enfant (majuscules, 
 
 Version 0.2.0 : l'application fonctionne (entraînement, utilisateurs, configuration, classement, langue).
 
-- Application : `#/` entraînement, `#/reglages`, `#/classement`, `#/nouveautes`, `#/styleguide`.
+- Application : `#/` entraînement, `#/reglages`, `#/classement`, `#/nouveautes`, `#/soutenir`, `#/styleguide`.
 
 - `docs/fonts/` : comparatif des polices proposées. Police retenue : **Marelle LIGNES** (licence OFL, https://marelle.forge.apps.education.fr/).
 - `#/styleguide` : catalogue vivant des composants (atomes, molécules, organismes) et des écrans dans des cadres de téléphone, avec des données d'exemple en mémoire. Il remplace les maquettes.

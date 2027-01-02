@@ -29,6 +29,7 @@ Cursive handwriting practice app for children aged 5 to 8. Vue 3, TypeScript, Pi
 
 Newest first. A new decision replaces any older one it contradicts.
 
+- 2027-01-02: Donations go to Édouard Lopez, through Ko-fi first (card or PayPal, no GitHub account) and GitHub Sponsors. They have their own page, for adults, opened by a button at the bottom of the settings. Practice never asks for money. Nothing blocks a child: the platforms ask for the payment details. Check the app stores' rules before a native app.
 - 2026-12-27: A letter skipped without drawing on it does not count in the score. Once the child has drawn on it, skipping counts it as missed, even if the drawing was undone or cleared.
 - 2026-12-27: A PR preview is served in `/preview/<number>-<branch>/`, such as `/preview/39-feat-joined-toggle-buttons/` (was `/pr-<number>/`). `scripts/preview-name.sh` is the only place that builds this name. The number keeps two branches with alike names apart; the `preview` folder keeps previews away from the app's own files. Old addresses are not redirected.
 - 2026-12-27: Toggle buttons of one setting are joined, with no gap (`ToggleGroup`): order, characters, font and language. All are raised, and the ones in use stay pushed in, so position and colour both show the choice. The four scripts take two rows on a phone and one on a tablet. They keep a lighter colour, with dark text to stay readable.

@@ -12,7 +12,7 @@ describe('StyleguideView', () => {
     for (const name of ['LeaderboardBoard', 'PracticeSession', 'SettingsPanel', 'TopBar', 'UserDialog', 'WelcomeDialog']) {
       expect(screen.getByLabelText(name)).toBeInTheDocument()
     }
-    expect(screen.getAllByLabelText('App')).toHaveLength(5)
+    expect(screen.getAllByLabelText('App')).toHaveLength(6)
     expect(localStorage.length).toBe(0)
   })
 })

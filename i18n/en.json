@@ -113,5 +113,12 @@
   "app-footer-changelog": "Changelog",
   "app-footer-author": "Made with 💖 by",
   "changelog-view-entry-0-16-0": "The bottom of the settings shows the app version. Tap “Changelog” to read what's new, or the name of Édouard Lopez to open the author's GitHub profile.",
-  "changelog-view-entry-0-16-1": "Skipping a letter without drawing on it no longer changes your score."
+  "changelog-view-entry-0-16-1": "Skipping a letter without drawing on it no longer changes your score.",
+  "support-view-title": "Support the app",
+  "support-view-text": "This app is free and has no ads. If it helps your child, you can support Édouard, who builds it.",
+  "support-view-kofi": "Ko-fi",
+  "support-view-kofi-hint": "Card or PayPal",
+  "support-view-github": "GitHub Sponsors",
+  "support-view-github-hint": "GitHub account needed",
+  "changelog-view-entry-0-17-0": "At the bottom of the settings, a “Support the app” button shows adults how to donate."
 }

@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/vue'
+import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import { setupApp } from '@/components/organisms/testing.ts'
 import { useSettingsStore } from '@/stores/settings.ts'
@@ -19,5 +20,13 @@ describe('SettingsView', () => {
     const { plugins } = setupApp()
     render(SettingsView, { global: { plugins } })
     expect(screen.getByText(`app-footer-version(${version})`)).toBeInTheDocument()
+  })
+
+  it('opens the support page', async () => {
+    const { plugins, router } = setupApp()
+    render(SettingsView, { global: { plugins } })
+    await userEvent.click(screen.getByRole('link', { name: 'support-view-title' }))
+    await router.isReady()
+    expect(router.currentRoute.value.name).toBe('support')
   })
 })
