@@ -9,7 +9,7 @@ declare module 'vue' {
 
 declare global {
   interface ImportMetaEnv {
-    /** The folder of a pull request preview, such as "pr-28"; empty in the real app. */
+    /** The name of a pull request preview, such as "39-feat-joined-toggle-buttons"; empty in the real app. */
     readonly VITE_PREVIEW?: string
   }
 }

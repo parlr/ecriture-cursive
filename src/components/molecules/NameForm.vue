@@ -1,14 +1,12 @@
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 import BaseButton from '@/components/atoms/BaseButton.vue'
 import BaseInput from '@/components/atoms/BaseInput.vue'
 
-const props = defineProps({
-  submitKey: { type: String, required: true },
-  initialName: { type: String, default: '' },
-  clearOnSubmit: { type: Boolean, default: false },
+const props = withDefaults(defineProps<{ submitKey: string; initialName?: string; clearOnSubmit?: boolean }>(), {
+  initialName: '',
 })
-const emit = defineEmits(['submit'])
+const emit = defineEmits<{ submit: [name: string] }>()
 const name = ref(props.initialName)
 
 function submit() {

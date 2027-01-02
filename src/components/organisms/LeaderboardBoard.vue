@@ -1,10 +1,10 @@
-<script setup>
+<script setup lang="ts">
 import { storeToRefs } from 'pinia'
 import { computed } from 'vue'
 import UserAvatar from '@/components/atoms/UserAvatar.vue'
 import LeaderboardRow from '@/components/molecules/LeaderboardRow.vue'
-import { rankUsers } from '@/domain/ranking.js'
-import { useUsersStore } from '@/stores/users.js'
+import { rankUsers } from '@/domain/ranking.ts'
+import { useUsersStore } from '@/stores/users.ts'
 
 const { users, currentId } = storeToRefs(useUsersStore())
 const ranked = computed(() => rankUsers(users.value))
@@ -14,9 +14,9 @@ const podium = computed(() =>
     .map((user, i) => user && { user, rank: [2, 1, 3][i] })
     .filter(Boolean),
 )
-const STEP_HEIGHT = { 1: 'h-16', 2: 'h-11', 3: 'h-7' }
+const STEP_HEIGHT: Record<number, string> = { 1: 'h-16', 2: 'h-11', 3: 'h-7' }
 // Gold, silver and bronze steps, under dark ink.
-const STEP_COLOR = { 1: 'bg-gold', 2: 'bg-silver', 3: 'bg-bronze' }
+const STEP_COLOR: Record<number, string> = { 1: 'bg-gold', 2: 'bg-silver', 3: 'bg-bronze' }
 </script>
 
 <template>

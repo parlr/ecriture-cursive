@@ -1,12 +1,12 @@
 # AGENTS.md
 
-Cursive handwriting practice app for children aged 5 to 8. Vue 3, Pinia, Tailwind 4, vue-banana-i18n, Vitest. See `README.md` for the architecture.
+Cursive handwriting practice app for children aged 5 to 8. Vue 3, TypeScript, Pinia, Tailwind 4, vue-banana-i18n, Vitest. See `README.md` for the architecture.
 
 ## Working rules
 
 - Test first (TDD: red, green, refactor), then clean code. `npm run typecheck`, `npm test` and `npm run build` must pass.
 - Tests use Vue Testing Library: find elements by role, accessible name or text, act with `user-event`.
-- Atomic design: `atoms/`, `molecules/`, `organisms/`, `views/`. Atoms and molecules never import a store. Each component has its `*.spec.js` next to it.
+- Atomic design: `atoms/`, `molecules/`, `organisms/`, `views/`. Atoms and molecules never import a store. Each component has its `*.spec.ts` next to it.
 - Every visible text goes through i18n, in `i18n/fr.json`, `en.json` and `qqq.json`.
 - The styleguide (`#/styleguide`) is the living mockup. Add new components and screens to it. There are no HTML mockups.
 - One topic per PR. Base every PR on `main`, never on another PR. Rebase on `main` before merging, and merge with "rebase and merge".
@@ -29,7 +29,9 @@ Cursive handwriting practice app for children aged 5 to 8. Vue 3, Pinia, Tailwin
 
 Newest first. A new decision replaces any older one it contradicts.
 
+- 2027-01-02: Donations go to Édouard Lopez, through Ko-fi first (card or PayPal, no GitHub account) and GitHub Sponsors. They have their own page, for adults, opened by a button at the bottom of the settings. Practice never asks for money. Nothing blocks a child: the platforms ask for the payment details. Check the app stores' rules before a native app.
 - 2026-12-27: A letter skipped without drawing on it does not count in the score. Once the child has drawn on it, skipping counts it as missed, even if the drawing was undone or cleared.
+- 2026-12-27: A PR preview is served in `/preview/<number>-<branch>/`, such as `/preview/39-feat-joined-toggle-buttons/` (was `/pr-<number>/`). `scripts/preview-name.sh` is the only place that builds this name. The number keeps two branches with alike names apart; the `preview` folder keeps previews away from the app's own files. Old addresses are not redirected.
 - 2026-12-27: Toggle buttons of one setting are joined, with no gap (`ToggleGroup`): order, characters, font and language. All are raised, and the ones in use stay pushed in, so position and colour both show the choice. The four scripts take two rows on a phone and one on a tablet. They keep a lighter colour, with dark text to stay readable.
 - 2026-12-27: The font is chosen with two pills, with an icon and a short label: Marelle and Web. There is no font file upload any more: a file would take too much storage, so every custom font needs a web address. The font in use changes only once the new one works. The last address is saved for each child, so a tap on Marelle loses nothing. The font preview is an editable text, not saved, to check the characters a font supports; the app does not list the missing ones. A button fills in the child's characters. Noto Serif completes the preview, as in practice.
 - 2026-12-27: No letter is drawn before its font is ready, and practice has no loading state. Our five fonts are embedded in the app's code (they were separate files, and Noto loaded only when traced). A custom font from a web address is a remote resource: the device keeps its address, never the font. The settings try it first; one that does not work gives a warning there, and the font in use stays. If it does not answer within 5 s in practice, Marelle replaces it, or Noto Serif for Chinese, Japanese and Korean, with no message. A custom font that lacks a Latin letter gets the browser's: checking it is up to the user.

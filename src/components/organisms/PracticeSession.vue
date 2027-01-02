@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import CelebrationBurst from '@/components/atoms/CelebrationBurst.vue'
 import FullscreenButton from '@/components/atoms/FullscreenButton.vue'
@@ -8,22 +8,23 @@ import HoldButton from '@/components/atoms/HoldButton.vue'
 import CharacterDialog from '@/components/molecules/CharacterDialog.vue'
 import PracticeActions from '@/components/molecules/PracticeActions.vue'
 import ResultToast from '@/components/molecules/ResultToast.vue'
-import { orderCharacters, promptLetter } from '@/domain/characters.js'
-import { modelFontUrls } from '@/domain/fonts.js'
+import { orderCharacters, promptLetter } from '@/domain/characters.ts'
+import { modelFontUrls } from '@/domain/fonts.ts'
 import {
   addStroke,
   createPractice,
   currentCharacter,
   jumpTo,
   nextCharacter,
+  type Practice,
   retry,
   skip as skipCharacter,
   submitScore,
   undoStroke,
-} from '@/domain/practice.js'
-import { toRatio } from '@/domain/threshold.js'
-import { useSettingsStore } from '@/stores/settings.js'
-import { useUsersStore } from '@/stores/users.js'
+} from '@/domain/practice.ts'
+import { toRatio } from '@/domain/threshold.ts'
+import { useSettingsStore } from '@/stores/settings.ts'
+import { useUsersStore } from '@/stores/users.ts'
 import TracingBoard from './TracingBoard.vue'
 
 const settings = useSettingsStore()
@@ -32,7 +33,7 @@ const users = useUsersStore()
 const newPractice = () => createPractice(orderCharacters(settings.characterList, settings.order))
 const practice = ref(newPractice())
 const turn = ref(0)
-const board = ref(null)
+const board = ref<InstanceType<typeof TracingBoard> | null>(null)
 const picking = ref(false)
 // Strokes on the board, so undo and check know when it is blank.
 const strokes = ref(0)
@@ -49,7 +50,7 @@ const canUndo = computed(() => hasInk.value && !succeeded.value)
 // The success message, and its star, step aside after a while or when touched; "next" stays.
 const TOAST_MS = 4000
 const toastVisible = ref(false)
-let toastTimer = null
+let toastTimer: ReturnType<typeof setTimeout> | undefined
 function hideToast() {
   clearTimeout(toastTimer)
   toastVisible.value = false
@@ -77,13 +78,13 @@ watch(
   },
 )
 
-function moveOn(next) {
+function moveOn(next: Practice) {
   const lapDone = next.index === 0 && settings.order === 'random'
   practice.value = lapDone ? newPractice() : next
   turn.value++
 }
 
-function onScore(score) {
+function onScore(score: number) {
   const { practice: updated, result } = submitScore(practice.value, score, toRatio(settings.threshold))
   practice.value = updated
   if (result) users.recordResult(result)
@@ -94,7 +95,7 @@ function onStroke() {
   practice.value = addStroke(practice.value)
 }
 
-function onUndone(left) {
+function onUndone(left: number) {
   strokes.value = left
   practice.value = undoStroke(practice.value, left > 0)
 }
@@ -105,7 +106,7 @@ function onCleared() {
 }
 const next = () => moveOn(nextCharacter(practice.value))
 
-function pick(index) {
+function pick(index: number) {
   practice.value = jumpTo(practice.value, index)
   turn.value++
   picking.value = false
@@ -165,7 +166,7 @@ function skip() {
         v-if="succeeded && toastVisible"
         data-test="success-toast"
         :message-key="firstTrySuccess ? 'practice-session-success-first-try' : 'practice-session-success'"
-        :score="practice.score"
+        :score="practice.score ?? 0"
         class="absolute inset-x-6 bottom-3 z-20"
         @dismiss="hideToast"
       />
@@ -173,7 +174,7 @@ function skip() {
         v-if="failed && retryVisible"
         data-test="retry-toast"
         message-key="practice-session-try-again"
-        :score="practice.score"
+        :score="practice.score ?? 0"
         tone="retry"
         class="absolute inset-x-6 bottom-3 z-20"
         @dismiss="retryVisible = false"

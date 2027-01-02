@@ -1,9 +1,6 @@
-<script setup>
-defineProps({
-  labelKey: { type: String, required: true },
-  type: { type: String, default: 'text' },
-})
-const model = defineModel({ type: String, default: '' })
+<script setup lang="ts">
+withDefaults(defineProps<{ labelKey: string; type?: 'text' | 'url' }>(), { type: 'text' })
+const model = defineModel<string>({ default: '' })
 </script>
 
 <template>

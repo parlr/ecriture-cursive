@@ -6,7 +6,7 @@ Application web d'entraînement à l'écriture cursive pour enfant (majuscules, 
 
 Version 0.2.0 : l'application fonctionne (entraînement, utilisateurs, configuration, classement, langue).
 
-- Application : `#/` entraînement, `#/reglages`, `#/classement`, `#/nouveautes`, `#/styleguide`.
+- Application : `#/` entraînement, `#/reglages`, `#/classement`, `#/nouveautes`, `#/soutenir`, `#/styleguide`.
 
 - `docs/fonts/` : comparatif des polices proposées. Police retenue : **Marelle LIGNES** (licence OFL, https://marelle.forge.apps.education.fr/).
 - `#/styleguide` : catalogue vivant des composants (atomes, molécules, organismes) et des écrans dans des cadres de téléphone, avec des données d'exemple en mémoire. Il remplace les maquettes.
@@ -36,7 +36,7 @@ npm run dev     # serveur local
 Si tout passe, le site est construit, puis `.github/workflows/deploy.yml` publie sur GitHub Pages :
 
 - `main` à la racine du site ;
-- un aperçu de chaque pull request ouverte, dans `/pr-<numéro>/`. Le lien est dans les vérifications de la pull request, à la ligne « Preview », et dans le résumé de l'exécution du workflow Test. Un aperçu garde ses données à part de la vraie app. Il disparaît au déploiement qui suit la fermeture de la pull request. Les forks n'ont pas d'aperçu.
+- un aperçu de chaque pull request ouverte, dans `/preview/<numéro>-<branche>/`, par exemple `/preview/39-feat-joined-toggle-buttons/`. Le lien est dans les vérifications de la pull request, à la ligne « Preview », et dans le résumé de l'exécution du workflow Test. Un aperçu garde ses données à part de la vraie app. Il disparaît au déploiement qui suit la fermeture de la pull request. Les forks n'ont pas d'aperçu.
 
 Le comparatif des polices est servi sous `/docs/fonts/`. Le styleguide est servi sous `#/styleguide`.
 
@@ -44,11 +44,11 @@ Le comparatif des polices est servi sous `/docs/fonts/`. Le styleguide est servi
 
 - `src/domain/` : logique pure et testée (caractères, ordre, similarité du tracé, session, classement, police).
 - `src/stores/` : Pinia, sauvegardé dans le `localStorage` de l'appareil (utilisateurs, scores, réglages propres à chaque enfant). Une app peut fournir un autre stockage (`STORAGE`), comme les démos du styleguide.
-- `src/components/{atoms,molecules,organisms}/` : design atomique ; chaque composant a son test `*.spec.js`, écrit avec Vue Testing Library : il cherche ce que l'enfant voit (rôle, nom accessible, texte) et agit avec `user-event`, comme un vrai utilisateur.
+- `src/components/{atoms,molecules,organisms}/` : design atomique ; chaque composant a son test `*.spec.ts`, écrit avec Vue Testing Library : il cherche ce que l'enfant voit (rôle, nom accessible, texte) et agit avec `user-event`, comme un vrai utilisateur.
 - `src/styleguide/` : `DemoScreen` lance un composant dans une app de démo, avec des données en mémoire.
 - `i18n/` : messages banana i18n (`fr`, `en`, `qqq` pour les traducteurs).
 - `src/assets/fonts/` : Marelle LIGNES (affichage) et Marelle (notation du tracé, mêmes contours sans les lignes). Noto Serif TC, JP et KR réduites à nos jeux de caractères chinois, japonais et coréens (`scripts/build-cjk-fonts.sh`). Le build les embarque toutes dans le code de l'application : elles n'attendent jamais le réseau. Une police personnelle est une ressource distante : l'appareil ne garde que son adresse. Les réglages vérifient qu'elle marche. Si elle ne répond pas en 5 s à l'entraînement, les polices de l'application la remplacent.
-- `scripts/` : `build-hanzi.mjs` génère `src/domain/hanzi.js` (liste d'écriture HSK 3.0, niveau élémentaire, en caractères traditionnels) ; `build-cjk-fonts.sh` génère les polices Noto réduites.
+- `scripts/` : `build-hanzi.mjs` génère `src/domain/hanzi.ts` (liste d'écriture HSK 3.0, niveau élémentaire, en caractères traditionnels) ; `build-cjk-fonts.sh` génère les polices Noto réduites.
 
 ### Notation du tracé
 
@@ -65,7 +65,7 @@ Sur l'écran d'entraînement, un bouton rond en bas à droite de la zone de dess
 
 ## Choix techniques
 
-- Vue.js 3, mobile first, TDD et clean code.
+- Vue.js 3 et TypeScript (mode strict), mobile first, TDD et clean code.
 - À terme : application native Android/iOS.
 
 ## Licences
@@ -74,4 +74,4 @@ Sur l'écran d'entraînement, un bouton rond en bas à droite de la zone de dess
 
 `src/assets/fonts/NotoSerif*-subset.woff2` : Noto Serif TC, JP et KR (https://github.com/google/fonts), SIL Open Font License 1.1.
 
-`src/domain/hanzi.js` : généré depuis https://github.com/ivankra/hsk30 (licence MIT), d'après la norme officielle GF0025-2021.
+`src/domain/hanzi.ts` : généré depuis https://github.com/ivankra/hsk30 (licence MIT), d'après la norme officielle GF0025-2021.

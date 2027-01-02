@@ -1,13 +1,9 @@
-<script setup>
+<script setup lang="ts">
 import BaseButton from '@/components/atoms/BaseButton.vue'
 import IconButton from '@/components/atoms/IconButton.vue'
 
-defineProps({
-  canCheck: { type: Boolean, required: true },
-  canUndo: { type: Boolean, required: true },
-  succeeded: { type: Boolean, required: true },
-})
-defineEmits(['undo', 'check', 'skip', 'next'])
+defineProps<{ canCheck: boolean; canUndo: boolean; succeeded: boolean }>()
+defineEmits<{ undo: []; check: []; skip: []; next: [] }>()
 </script>
 
 <template>

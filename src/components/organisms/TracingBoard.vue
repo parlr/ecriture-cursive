@@ -1,17 +1,27 @@
-<script setup>
+<script setup lang="ts">
 import { onActivated, onBeforeUnmount, onDeactivated, onMounted, ref, watch } from 'vue'
-import { useModelFonts } from '@/composables/useModelFonts.js'
-import { DEFAULT_CHARACTERS } from '@/domain/characters.js'
-import { EM_SQUARE, alphaMask, glyphLayout, maskOutline, penFor, practiceGrid, sideSpaces } from '@/domain/glyph.js'
-import { isSquareScript } from '@/domain/scripts.js'
-import { compareMasks } from '@/domain/similarity.js'
+import { useModelFonts } from '@/composables/useModelFonts.ts'
+import { DEFAULT_CHARACTERS } from '@/domain/characters.ts'
+import type { FontUrls } from '@/domain/fonts.ts'
+import {
+  EM_SQUARE,
+  type GlyphLayout,
+  type GlyphMetrics,
+  alphaMask,
+  glyphLayout,
+  maskOutline,
+  penFor,
+  practiceGrid,
+  sideSpaces,
+} from '@/domain/glyph.ts'
+import { isSquareScript } from '@/domain/scripts.ts'
+import { compareMasks } from '@/domain/similarity.ts'
 
-const props = defineProps({
-  character: { type: String, required: true },
-  fonts: { type: Object, required: true },
-  ink: { type: String, default: '#6236ff' },
-})
-const emit = defineEmits(['score', 'cleared', 'stroke', 'undone'])
+const props = withDefaults(defineProps<{ character: string; fonts: FontUrls; ink?: string }>(), { ink: '#6236ff' })
+const emit = defineEmits<{ score: [score: number]; cleared: []; stroke: []; undone: [strokesLeft: number] }>()
+
+type Point = [x: number, y: number]
+type Pen = CanvasRenderingContext2D
 
 const GRADING_SCALE = 0.25
 const GHOST = '#c9c7d6'
@@ -20,22 +30,23 @@ const GRID = '#e4e2ee'
 const REFERENCE_TEXT = `${DEFAULT_CHARACTERS}ÀÉÈÊÇ`
 const MEASURE_SIZE = 100
 
-const frame = ref(null)
-const modelCanvas = ref(null)
-const drawCanvas = ref(null)
+const frame = ref<HTMLElement | null>(null)
+const modelCanvas = ref<HTMLCanvasElement | null>(null)
+const drawCanvas = ref<HTMLCanvasElement | null>(null)
 // Null until the fonts are ready: no letter is drawn before.
 const loadedFonts = useModelFonts(() => props.fonts)
-let layout = null
+let layout: GlyphLayout | null = null
 let size = { width: 0, height: 0 }
 // Each stroke is the list of points from finger down to finger up, so the last one can be undone.
-let strokes = []
+let strokes: Point[][] = []
 // The finger drawing the current stroke; any other touch meanwhile, such as a palm, is ignored.
-let activePointer = null
-let observer = null
+let activePointer: number | null = null
+let observer: ResizeObserver | null = null
 
-const context = (canvas) => canvas?.getContext?.('2d') ?? null
+const context = (canvas: HTMLCanvasElement | null) => canvas?.getContext('2d') ?? null
 
-function fitCanvas(canvas) {
+function fitCanvas(canvas: HTMLCanvasElement | null) {
+  if (!canvas) return null
   const ratio = window.devicePixelRatio || 1
   canvas.width = Math.round(size.width * ratio)
   canvas.height = Math.round(size.height * ratio)
@@ -46,26 +57,26 @@ function fitCanvas(canvas) {
 
 const square = () => isSquareScript(props.character)
 
-function drawGlyph(ctx, fontStack, text, scale = 1) {
-  ctx.font = `${layout.fontSize * scale}px ${fontStack}`
+function drawGlyph(ctx: Pen, { fontSize, x, baseline }: GlyphLayout, fontStack: string, text: string, scale = 1) {
+  ctx.font = `${fontSize * scale}px ${fontStack}`
   ctx.textAlign = 'center'
   ctx.textBaseline = 'alphabetic'
-  ctx.fillText(text, layout.x * scale, layout.baseline * scale)
+  ctx.fillText(text, x * scale, baseline * scale)
 }
 
 /** The glyph graded against, its outline thickened where the font's strokes are thinner than the pen. */
-function drawMask(ctx, scale) {
-  drawGlyph(ctx, loadedFonts.value.mask, props.character, scale)
-  const outline = maskOutline(props.character, layout.fontSize * scale)
+function drawMask(ctx: Pen, at: GlyphLayout, fontStack: string, scale: number) {
+  drawGlyph(ctx, at, fontStack, props.character, scale)
+  const outline = maskOutline(props.character, at.fontSize * scale)
   if (!outline) return
   ctx.lineWidth = outline
   ctx.lineJoin = 'round'
-  ctx.strokeText(props.character, layout.x * scale, layout.baseline * scale)
+  ctx.strokeText(props.character, at.x * scale, at.baseline * scale)
 }
 
 /** The 田 grid that children learning Chinese, Japanese or Korean write in. */
-function drawPracticeGrid(ctx) {
-  const { left, top, size: side } = practiceGrid(layout)
+function drawPracticeGrid(ctx: Pen, at: GlyphLayout) {
+  const { left, top, size: side } = practiceGrid(at)
   ctx.strokeStyle = GRID
   ctx.lineWidth = 2
   ctx.strokeRect(left, top, side, side)
@@ -83,18 +94,18 @@ function drawPracticeGrid(ctx) {
  * The letter with spaces around it: they carry the writing lines past the letter.
  * A square glyph has no writing lines: its grid is drawn apart.
  */
-function modelText(ctx) {
+function modelText(ctx: Pen, fontSize: number, fontStack: string) {
   if (square()) return props.character
-  ctx.font = `${layout.fontSize}px ${loadedFonts.value.display}`
+  ctx.font = `${fontSize}px ${fontStack}`
   const spaces = ' '.repeat(sideSpaces(size.width, ctx.measureText(' ').width))
   return `${spaces}${props.character}${spaces}`
 }
 
-function measure(ctx) {
+function measure(ctx: Pen | null, fontStack: string): GlyphMetrics {
   const fallback = { ascent: 1, descent: 0.5, width: 1 }
   if (square()) return EM_SQUARE
   if (!ctx) return fallback
-  ctx.font = `${MEASURE_SIZE}px ${loadedFonts.value.display}`
+  ctx.font = `${MEASURE_SIZE}px ${fontStack}`
   const all = ctx.measureText(REFERENCE_TEXT)
   const glyph = ctx.measureText(props.character)
   return {
@@ -110,30 +121,31 @@ function measure(ctx) {
  * Moves a point drawn on the old layout to the same place on the new one, so the ink stays on
  * the letter when the board changes size, such as entering fullscreen.
  */
-function relayout(from, to) {
+function relayout(from: GlyphLayout | null, to: GlyphLayout) {
   const scale = from?.fontSize ? to.fontSize / from.fontSize : 1
   const origin = from ?? to
-  return ([x, y]) => [to.x + (x - origin.x) * scale, to.baseline + (y - origin.baseline) * scale]
+  return ([x, y]: Point): Point => [to.x + (x - origin.x) * scale, to.baseline + (y - origin.baseline) * scale]
 }
 
 function render() {
-  if (!loadedFonts.value) return
+  const fonts = loadedFonts.value
+  if (!fonts) return
   // Off the page, the frame has no size: the ink keeps its last layout until the child returns.
   if (!frame.value?.isConnected) return
   const { width, height } = frame.value.getBoundingClientRect()
   size = { width, height }
-  const previous = layout
-  layout = glyphLayout(width, height, measure(context(modelCanvas.value)), penFor(props.character))
-  strokes = strokes.map((stroke) => stroke.map(relayout(previous, layout)))
+  const next = glyphLayout(width, height, measure(context(modelCanvas.value), fonts.display), penFor(props.character))
+  strokes = strokes.map((stroke) => stroke.map(relayout(layout, next)))
+  layout = next
   const model = fitCanvas(modelCanvas.value)
   if (model) {
-    if (square()) drawPracticeGrid(model)
+    if (square()) drawPracticeGrid(model, next)
     model.fillStyle = GHOST
-    drawGlyph(model, loadedFonts.value.display, modelText(model))
+    drawGlyph(model, next, fonts.display, modelText(model, next.fontSize, fonts.display))
   }
   const pen = fitCanvas(drawCanvas.value)
   if (pen) {
-    pen.lineWidth = layout.lineWidth
+    pen.lineWidth = next.lineWidth
     pen.lineCap = 'round'
     pen.lineJoin = 'round'
     pen.strokeStyle = props.ink
@@ -143,6 +155,8 @@ function render() {
 }
 
 function grade() {
+  const fonts = loadedFonts.value
+  if (!fonts || !layout || !drawCanvas.value) return
   const width = Math.max(1, Math.round(size.width * GRADING_SCALE))
   const height = Math.max(1, Math.round(size.height * GRADING_SCALE))
   const canvas = document.createElement('canvas')
@@ -150,7 +164,7 @@ function grade() {
   canvas.height = height
   const ctx = context(canvas)
   if (!ctx) return
-  drawMask(ctx, GRADING_SCALE)
+  drawMask(ctx, layout, fonts.mask, GRADING_SCALE)
   const model = alphaMask(ctx.getImageData(0, 0, width, height).data)
   ctx.clearRect(0, 0, width, height)
   ctx.drawImage(drawCanvas.value, 0, 0, width, height)
@@ -159,21 +173,21 @@ function grade() {
   emit('score', compareMasks(model, drawn, { width, height, tolerance }))
 }
 
-function point(event) {
-  const rect = drawCanvas.value.getBoundingClientRect()
+function point(event: PointerEvent, canvas: HTMLCanvasElement): Point {
+  const rect = canvas.getBoundingClientRect()
   return [event.clientX - rect.left, event.clientY - rect.top]
 }
 
-const pointerOf = (event) => event.pointerId ?? 0
-const isActive = (event) => activePointer !== null && pointerOf(event) === activePointer
+const isActive = (event: PointerEvent) => event.pointerId === activePointer
 
-function start(event) {
+function start(event: PointerEvent) {
   if (activePointer !== null) return
-  const pen = context(drawCanvas.value)
-  if (!pen) return
-  activePointer = pointerOf(event)
-  drawCanvas.value.setPointerCapture?.(event.pointerId)
-  const at = point(event)
+  const canvas = drawCanvas.value
+  const pen = context(canvas)
+  if (!canvas || !pen) return
+  activePointer = event.pointerId
+  canvas.setPointerCapture?.(event.pointerId)
+  const at = point(event, canvas)
   strokes.push([at])
   pen.beginPath()
   pen.moveTo(...at)
@@ -181,11 +195,12 @@ function start(event) {
   pen.stroke()
 }
 
-function move(event) {
-  if (!isActive(event)) return
-  const at = point(event)
-  strokes.at(-1).push(at)
-  const pen = context(drawCanvas.value)
+function move(event: PointerEvent) {
+  const canvas = drawCanvas.value
+  const pen = context(canvas)
+  if (!isActive(event) || !canvas || !pen) return
+  const at = point(event, canvas)
+  strokes.at(-1)?.push(at)
   pen.lineTo(...at)
   pen.stroke()
 }
@@ -196,7 +211,7 @@ function finishStroke() {
   emit('stroke')
 }
 
-function end(event) {
+function end(event: PointerEvent) {
   if (isActive(event)) finishStroke()
 }
 
@@ -235,7 +250,7 @@ defineExpose({ clear, check, undo })
 
 onMounted(() => {
   render()
-  if (typeof ResizeObserver !== 'undefined') {
+  if (typeof ResizeObserver !== 'undefined' && frame.value) {
     observer = new ResizeObserver(render)
     observer.observe(frame.value)
   }

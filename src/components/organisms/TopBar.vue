@@ -1,12 +1,12 @@
-<script setup>
+<script setup lang="ts">
 import { storeToRefs } from 'pinia'
 import { ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import IconButton from '@/components/atoms/IconButton.vue'
-import { ICONS } from '@/components/atoms/icons.js'
+import { ICONS } from '@/components/atoms/icons.ts'
 import ScorePill from '@/components/atoms/ScorePill.vue'
 import UserAvatar from '@/components/atoms/UserAvatar.vue'
-import { useUsersStore } from '@/stores/users.js'
+import { useUsersStore } from '@/stores/users.ts'
 import UserDialog from './UserDialog.vue'
 
 const { current } = storeToRefs(useUsersStore())
@@ -15,7 +15,7 @@ const route = useRoute()
 const dialogOpen = ref(false)
 const adding = ref(false)
 
-function openDialog(toAdd) {
+function openDialog(toAdd: boolean) {
   adding.value = toAdd
   dialogOpen.value = true
 }
@@ -36,7 +36,7 @@ function openDialog(toAdd) {
         type="button"
         data-test="user-menu"
         aria-haspopup="dialog"
-        :aria-expanded="String(dialogOpen)"
+        :aria-expanded="dialogOpen"
         class="flex min-h-11 min-w-0 cursor-pointer items-center gap-1.5 rounded-xl text-left font-extrabold focus-visible:outline-3 focus-visible:outline-accent"
         @click="openDialog(false)"
       >

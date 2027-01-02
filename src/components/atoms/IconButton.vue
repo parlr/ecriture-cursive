@@ -1,6 +1,24 @@
-<script>
-// Module scope: defineProps is hoisted out of setup, so its validator can only see module-level names.
-const TONES = {
+<script setup lang="ts">
+// Raised like every button of the app: a solid edge below, pushed in when pressed.
+import { ICONS, type IconName } from './icons.ts'
+
+type Tone = 'glass' | 'soft' | 'white' | 'gold' | 'sun' | 'sky'
+
+withDefaults(
+  defineProps<{
+    labelKey: string
+    icon: IconName
+    /** Writes the label under the icon, for children who do not read icons yet. */
+    showLabel?: boolean
+    /** Colour of the raised button: glass on the top bar, soft in dialogs, white on a list row, sun or sky on the practice screen. */
+    tone?: Tone
+    disabled?: boolean
+  }>(),
+  { tone: 'glass' },
+)
+defineEmits<{ click: [] }>()
+
+const TONES: Record<Tone, string> = {
   glass: 'bg-white/15 text-current shadow-raised-glass',
   soft: 'bg-soft text-primary shadow-raised-soft',
   white: 'bg-white text-primary shadow-raised-soft',
@@ -8,22 +26,6 @@ const TONES = {
   sun: 'bg-sun text-ink shadow-raised-sun',
   sky: 'bg-sky text-ink shadow-raised-sky',
 }
-</script>
-
-<script setup>
-// Raised like every button of the app: a solid edge below, pushed in when pressed.
-import { ICONS } from './icons.js'
-
-defineProps({
-  labelKey: { type: String, required: true },
-  icon: { type: String, required: true, validator: (v) => v in ICONS },
-  // Writes the label under the icon, for children who do not read icons yet.
-  showLabel: { type: Boolean, default: false },
-  // Colour of the raised button: glass on the top bar, soft in dialogs, white on a list row, sun or sky on the practice screen.
-  tone: { type: String, default: 'glass', validator: (v) => v in TONES },
-  disabled: { type: Boolean, default: false },
-})
-defineEmits(['click'])
 </script>
 
 <template>

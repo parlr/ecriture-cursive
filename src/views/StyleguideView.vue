@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 import BaseButton from '@/components/atoms/BaseButton.vue'
 import BaseInput from '@/components/atoms/BaseInput.vue'
@@ -9,6 +9,7 @@ import FontPreview from '@/components/atoms/FontPreview.vue'
 import FullscreenButton from '@/components/atoms/FullscreenButton.vue'
 import HoldButton from '@/components/atoms/HoldButton.vue'
 import IconButton from '@/components/atoms/IconButton.vue'
+import LinkButton from '@/components/atoms/LinkButton.vue'
 import LoadingSpinner from '@/components/atoms/LoadingSpinner.vue'
 import LocaleToggle from '@/components/atoms/LocaleToggle.vue'
 import PracticePrompt from '@/components/atoms/PracticePrompt.vue'
@@ -35,33 +36,42 @@ import TopBar from '@/components/organisms/TopBar.vue'
 import TracingBoard from '@/components/organisms/TracingBoard.vue'
 import UserDialog from '@/components/organisms/UserDialog.vue'
 import WelcomeDialog from '@/components/organisms/WelcomeDialog.vue'
-import { PRIMARY_GROUPS, SECONDARY_GROUPS } from '@/domain/characters.js'
-import { DEFAULT_COLOR, THEME_COLORS } from '@/domain/colors.js'
-import { modelFontUrls, previewFontUrls } from '@/domain/fonts.js'
-import { LOCALES } from '@/domain/locales.js'
-import { useSettingsStore } from '@/stores/settings.js'
+import { type CharacterGroup, type CharacterOrder, PRIMARY_GROUPS, SECONDARY_GROUPS } from '@/domain/characters.ts'
+import { DEFAULT_COLOR, THEME_COLORS } from '@/domain/colors.ts'
+import { modelFontUrls, previewFontUrls } from '@/domain/fonts.ts'
+import { LOCALES, type LocaleCode } from '@/domain/locales.ts'
+import { useSettingsStore } from '@/stores/settings.ts'
 import App from '@/App.vue'
 import DemoScreen from '@/styleguide/DemoScreen.vue'
-import { FIRST_VISIT, WITH_USERS } from '@/styleguide/demoData.js'
+import { FIRST_VISIT, WITH_USERS } from '@/styleguide/demoData.ts'
 
 // Demo data only: organisms that read stores are shown on their own pages.
+const demoGroups = {
+  uppercase: false,
+  lowercase: true,
+  digits: false,
+  chinese: false,
+  hiragana: false,
+  katakana: false,
+  hangul: false,
+}
 const demoUser = { id: 'demo', name: 'Ulysse', firstTry: 12, total: 15 }
 const longUser = { id: 'long', name: 'Maximilien-Alexandre', firstTry: 3, total: 9 }
 const text = ref('Ulysse')
-const order = ref('alphabetical')
-const orders = [
+const order = ref<CharacterOrder>('alphabetical')
+const orders: { value: CharacterOrder; labelKey: string }[] = [
   { value: 'alphabetical', labelKey: 'settings-panel-alphabetical' },
   { value: 'random', labelKey: 'settings-panel-random' },
 ]
-const toOption = (group) => ({ value: group, labelKey: `character-picker-${group}` })
+const toOption = (group: CharacterGroup) => ({ value: group, labelKey: `character-picker-${group}` })
 const letterSets = PRIMARY_GROUPS.map(toOption)
 const scripts = SECONDARY_GROUPS.map(toOption)
 const fonts = modelFontUrls({ source: 'default' })
 const hanziFonts = modelFontUrls({ source: 'default' }, '愛')
 const previewFonts = previewFontUrls({ source: 'default' })
-const lastScore = ref(null)
+const lastScore = ref<number | null>(null)
 const threshold = ref(95)
-const locale = ref('fr')
+const locale = ref<LocaleCode>('fr')
 const color = ref(DEFAULT_COLOR)
 const deleteOpen = ref(false)
 const celebration = ref(0)
@@ -89,6 +99,7 @@ const screens = [
   { name: 'SettingsView', purpose: 'Settings for the whole device.', route: '/reglages', seed: WITH_USERS },
   { name: 'LeaderboardView', purpose: 'Ranking by first-try success rate.', route: '/classement', seed: WITH_USERS },
   { name: 'ChangelogView', purpose: 'What changed in each version.', route: '/nouveautes', seed: WITH_USERS },
+  { name: 'SupportView', purpose: 'For adults: why and where to donate.', route: '/soutenir', seed: WITH_USERS },
 ]
 </script>
 
@@ -153,6 +164,14 @@ const screens = [
           <IconButton icon="trophy" label-key="top-bar-leaderboard" />
           <IconButton icon="gear" label-key="top-bar-settings" />
           <IconButton icon="trash" label-key="user-row-delete" />
+        </div>
+      </article>
+      <article class="grid gap-2">
+        <h3 class="font-semibold">LinkButton</h3>
+        <p class="text-sm text-muted">Link that looks like a button, with an icon and an optional hint. A web address opens in a new tab.</p>
+        <div class="grid gap-3 sm:grid-cols-2">
+          <LinkButton to="https://ko-fi.com/edouard_lopez" icon="coffee" label-key="support-view-kofi" hint-key="support-view-kofi-hint" />
+          <LinkButton :to="{ name: 'support' }" icon="heart" variant="secondary" label-key="support-view-title" />
         </div>
       </article>
       <article class="grid gap-2">
@@ -231,7 +250,7 @@ const screens = [
       <h2 class="text-2xl font-bold">Molecules</h2>
       <article class="grid gap-2">
         <h3 class="font-semibold">AppFooter</h3>
-        <p class="text-sm text-muted">Bottom of the settings: the app version, a link to the changelog, and the author, whose name opens the GitHub profile.</p>
+        <p class="text-sm text-muted">Bottom of the settings, on one line: the app version, which opens the changelog, and the author, whose name opens the GitHub profile.</p>
         <AppFooter version="1.2.3" />
       </article>
       <article class="grid gap-2">
@@ -249,7 +268,7 @@ const screens = [
       <article class="grid gap-2">
         <h3 class="font-semibold">CharacterPicker</h3>
         <p class="text-sm text-muted">Character groups and the editable list.</p>
-        <CharacterPicker characters="abcdefghijklmnopqrstuvwxyz" :groups="{ uppercase: false, lowercase: true, digits: false }" />
+        <CharacterPicker characters="abcdefghijklmnopqrstuvwxyz" :groups="demoGroups" />
       </article>
       <article class="grid gap-2">
         <h3 class="font-semibold">DeleteUserDialog</h3>

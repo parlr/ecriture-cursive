@@ -1,9 +1,7 @@
-<script setup>
-import { ICONS } from './icons.js'
+<script setup lang="ts">
+import { ICONS } from './icons.ts'
 
-defineProps({
-  labelKey: { type: String, required: true },
-})
+defineProps<{ labelKey: string }>()
 </script>
 
 <template>

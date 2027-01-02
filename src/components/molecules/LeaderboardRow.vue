@@ -1,13 +1,10 @@
-<script setup>
+<script setup lang="ts">
 import { computed } from 'vue'
 import ProgressBar from '@/components/atoms/ProgressBar.vue'
-import { successRate } from '@/domain/ranking.js'
+import { successRate } from '@/domain/ranking.ts'
+import type { User } from '@/domain/users.ts'
 
-const props = defineProps({
-  rank: { type: Number, required: true },
-  user: { type: Object, required: true },
-  highlighted: { type: Boolean, default: false },
-})
+const props = defineProps<{ rank: number; user: User; highlighted?: boolean }>()
 const rate = computed(() => successRate(props.user))
 </script>
 

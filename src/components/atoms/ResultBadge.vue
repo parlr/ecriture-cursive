@@ -1,10 +1,7 @@
-<script setup>
+<script setup lang="ts">
 import { computed } from 'vue'
 
-const props = defineProps({
-  score: { type: Number, required: true },
-  tone: { type: String, default: 'success', validator: (v) => ['success', 'retry'].includes(v) },
-})
+const props = withDefaults(defineProps<{ score: number; tone?: 'success' | 'retry' }>(), { tone: 'success' })
 const percent = computed(() => Math.round(props.score * 100))
 </script>
 

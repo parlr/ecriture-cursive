@@ -1,20 +1,20 @@
-<script setup>
+<script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import IconButton from '@/components/atoms/IconButton.vue'
-import { pageCount, pageItems, pageOf } from '@/domain/pagination.js'
+import { pageCount, pageItems, pageOf } from '@/domain/pagination.ts'
 
-const props = defineProps({
-  characters: { type: Array, required: true },
-  currentIndex: { type: Number, required: true },
-  pageSize: { type: Number, default: 26 },
+const props = withDefaults(defineProps<{ characters: string[]; currentIndex: number; pageSize?: number }>(), {
+  pageSize: 26,
 })
-const emit = defineEmits(['pick', 'close'])
+const emit = defineEmits<{ pick: [index: number]; close: [] }>()
 
 const page = ref(pageOf(props.currentIndex, props.pageSize))
 const pages = computed(() => pageCount(props.characters.length, props.pageSize))
 const shown = computed(() => pageItems(props.characters, page.value, props.pageSize))
 
-const closeOnEscape = (event) => event.key === 'Escape' && emit('close')
+const closeOnEscape = (event: KeyboardEvent) => {
+  if (event.key === 'Escape') emit('close')
+}
 onMounted(() => window.addEventListener('keydown', closeOnEscape))
 onBeforeUnmount(() => window.removeEventListener('keydown', closeOnEscape))
 </script>
@@ -36,7 +36,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', closeOnEscape))
           <button
             type="button"
             data-test="character"
-            :aria-current="String(index === currentIndex)"
+            :aria-current="index === currentIndex"
             class="grid aspect-square min-h-11 w-full cursor-pointer place-items-center rounded-xl border-2 text-xl font-extrabold focus-visible:outline-3 focus-visible:outline-accent"
             :class="index === currentIndex ? 'border-primary bg-primary text-white' : 'border-line bg-soft text-ink'"
             @click="emit('pick', index)"

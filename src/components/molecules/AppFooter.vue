@@ -1,7 +1,5 @@
-<script setup>
-defineProps({
-  version: { type: String, required: true },
-})
+<script setup lang="ts">
+defineProps<{ version: string }>()
 
 const AUTHOR = { name: 'Édouard Lopez', url: 'https://github.com/edouard-lopez' }
 const LINK =
@@ -9,11 +7,8 @@ const LINK =
 </script>
 
 <template>
-  <footer class="flex flex-wrap justify-center gap-x-4 text-sm text-muted">
-    <p class="flex items-center">
-      <span>{{ $i18n('app-footer-version', version) }}</span>
-      <RouterLink :to="{ name: 'changelog' }" :class="LINK">{{ $i18n('app-footer-changelog') }}</RouterLink>
-    </p>
+  <footer class="flex flex-wrap items-center justify-center text-sm text-muted">
+    <RouterLink :to="{ name: 'changelog' }" :title="$i18n('app-footer-changelog')" :class="LINK">{{ $i18n('app-footer-version', version) }}</RouterLink>
     <p class="flex items-center">
       <span>{{ $i18n('app-footer-author') }}</span>
       <a :href="AUTHOR.url" target="_blank" rel="noopener" :class="LINK">{{ AUTHOR.name }}</a>

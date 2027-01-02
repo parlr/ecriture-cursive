@@ -1,11 +1,11 @@
-<script setup>
+<script setup lang="ts">
 import { storeToRefs } from 'pinia'
 import { computed } from 'vue'
 import LocaleToggle from '@/components/atoms/LocaleToggle.vue'
 import NameForm from '@/components/molecules/NameForm.vue'
-import { LOCALES } from '@/domain/locales.js'
-import { useSettingsStore } from '@/stores/settings.js'
-import { useUsersStore } from '@/stores/users.js'
+import { LOCALES } from '@/domain/locales.ts'
+import { useSettingsStore } from '@/stores/settings.ts'
+import { useUsersStore } from '@/stores/users.ts'
 
 const store = useUsersStore()
 const { hasUser } = storeToRefs(store)

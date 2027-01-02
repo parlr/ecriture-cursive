@@ -1,19 +1,20 @@
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
-import { useModelFonts } from '@/composables/useModelFonts.js'
+import { useModelFonts } from '@/composables/useModelFonts.ts'
+import type { FontUrls } from '@/domain/fonts.ts'
 import BaseButton from './BaseButton.vue'
 import LoadingSpinner from './LoadingSpinner.vue'
 
-const props = defineProps({
-  fonts: { type: Object, required: true },
-  // What the child writes, to try in one tap.
-  characters: { type: String, required: true },
-  isLoading: { type: Boolean, default: false },
-  hasFailed: { type: Boolean, default: false },
-})
+const props = defineProps<{
+  fonts: FontUrls
+  /** What the child writes, to try in one tap. */
+  characters: string
+  isLoading?: boolean
+  hasFailed?: boolean
+}>()
 const loadedFonts = useModelFonts(() => props.fonts)
 // Null until edited, so the sample follows the language. Never saved.
-const text = ref(null)
+const text = ref<string | null>(null)
 </script>
 
 <template>
@@ -34,7 +35,7 @@ const text = ref(null)
           :aria-label="$i18n('font-preview-label')"
           class="field-sizing-content max-h-104 w-full resize-none rounded-lg px-3 text-3xl leading-[3.2] break-words focus-visible:outline-3 focus-visible:outline-accent"
           :style="{ fontFamily: loadedFonts.display }"
-          @input="text = $event.target.value"
+          @input="text = ($event.target as HTMLTextAreaElement).value"
         />
       </template>
     </div>

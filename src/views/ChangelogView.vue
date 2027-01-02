@@ -1,5 +1,19 @@
-<script setup>
+<script setup lang="ts">
 const entries = [
+  {
+    date: '2027-01-02',
+    version: '0.17.1',
+    textKey: 'changelog-view-entry-0-17-1',
+    type: 'fix',
+    scope: 'settings',
+  },
+  {
+    date: '2027-01-02',
+    version: '0.17.0',
+    textKey: 'changelog-view-entry-0-17-0',
+    type: 'feat',
+    scope: 'support',
+  },
   {
     date: '2026-12-27',
     version: '0.16.1',

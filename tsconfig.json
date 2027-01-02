@@ -13,7 +13,6 @@
     "noUnusedParameters": true,
     "verbatimModuleSyntax": true,
     "allowImportingTsExtensions": true,
-    "allowJs": true,
     "skipLibCheck": true,
     "noEmit": true
   },

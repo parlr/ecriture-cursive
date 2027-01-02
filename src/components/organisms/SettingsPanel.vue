@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { storeToRefs } from 'pinia'
 import { computed, watch } from 'vue'
 import BaseButton from '@/components/atoms/BaseButton.vue'
@@ -11,13 +11,14 @@ import UserAvatar from '@/components/atoms/UserAvatar.vue'
 import CharacterPicker from '@/components/molecules/CharacterPicker.vue'
 import FontPicker from '@/components/molecules/FontPicker.vue'
 import NameForm from '@/components/molecules/NameForm.vue'
-import { useFontTrial } from '@/composables/useFontTrial.js'
-import { THEME_COLORS } from '@/domain/colors.js'
-import { previewFontUrls } from '@/domain/fonts.js'
-import { LOCALES } from '@/domain/locales.js'
-import { MAX_THRESHOLD, MIN_THRESHOLD } from '@/domain/threshold.js'
-import { useSettingsStore } from '@/stores/settings.js'
-import { useUsersStore } from '@/stores/users.js'
+import { useFontTrial } from '@/composables/useFontTrial.ts'
+import type { CharacterOrder } from '@/domain/characters.ts'
+import { THEME_COLORS } from '@/domain/colors.ts'
+import { previewFontUrls } from '@/domain/fonts.ts'
+import { LOCALES } from '@/domain/locales.ts'
+import { MAX_THRESHOLD, MIN_THRESHOLD } from '@/domain/threshold.ts'
+import { useSettingsStore } from '@/stores/settings.ts'
+import { useUsersStore } from '@/stores/users.ts'
 
 const settings = useSettingsStore()
 const { characters, groups, font, fontAddress } = storeToRefs(settings)
@@ -32,14 +33,14 @@ const locale = computed({ get: () => settings.activeLocale, set: settings.setLoc
 // A custom font is tried here first, so a wrong address never reaches practice.
 const previewFonts = computed(() => previewFontUrls(font.value))
 const { isLoading, hasFailed, tryThen, cancel } = useFontTrial()
-const useFontUrl = (url) => tryThen(url.trim(), () => settings.useFontUrl(url))
+const useFontUrl = (url: string) => tryThen(url.trim(), () => settings.useFontUrl(url))
 function useDefaultFont() {
   cancel()
   settings.useDefaultFont()
 }
 watch(() => current.value?.id, cancel)
 
-const ORDERS = [
+const ORDERS: { value: CharacterOrder; labelKey: string }[] = [
   { value: 'alphabetical', labelKey: 'settings-panel-alphabetical' },
   { value: 'random', labelKey: 'settings-panel-random' },
 ]

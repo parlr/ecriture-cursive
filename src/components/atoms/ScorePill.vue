@@ -1,10 +1,10 @@
-<script setup>
-defineProps({
-  firstTry: { type: Number, required: true },
-  total: { type: Number, required: true },
-  // Narrow places, such as the top bar next to the name.
-  compact: { type: Boolean, default: false },
-})
+<script setup lang="ts">
+defineProps<{
+  firstTry: number
+  total: number
+  /** Narrow places, such as the top bar next to the name. */
+  compact?: boolean
+}>()
 </script>
 
 <template>
