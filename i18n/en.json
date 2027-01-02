@@ -120,5 +120,6 @@
   "support-view-kofi-hint": "Card or PayPal",
   "support-view-github": "GitHub Sponsors",
   "support-view-github-hint": "GitHub account needed",
-  "changelog-view-entry-0-17-0": "At the bottom of the settings, a “Support the app” button shows adults how to donate."
+  "changelog-view-entry-0-17-0": "At the bottom of the settings, a “Support the app” button shows adults how to donate.",
+  "changelog-view-entry-0-17-1": "The bottom of the settings fits on one line. Tap the version number to read what's new."
 }

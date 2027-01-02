@@ -11,14 +11,11 @@ function renderFooter() {
 }
 
 describe('AppFooter', () => {
-  it('shows the version', () => {
-    renderFooter()
-    expect(screen.getByText('app-footer-version(1.2.3)')).toBeInTheDocument()
-  })
-
-  it('opens the changelog', async () => {
+  it('opens the changelog from the version', async () => {
     const router = renderFooter()
-    await userEvent.click(screen.getByRole('link', { name: 'app-footer-changelog' }))
+    const version = screen.getByRole('link', { name: 'app-footer-version(1.2.3)' })
+    expect(version).toHaveAccessibleDescription('app-footer-changelog')
+    await userEvent.click(version)
     await router.isReady()
     expect(router.currentRoute.value.name).toBe('changelog')
   })
