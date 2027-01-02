@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { storeToRefs } from 'pinia'
+import LinkButton from '@/components/atoms/LinkButton.vue'
 import AppFooter from '@/components/molecules/AppFooter.vue'
 import SettingsPanel from '@/components/organisms/SettingsPanel.vue'
 import { possessive } from '@/domain/names.ts'
@@ -17,6 +18,7 @@ const { activeLocale } = storeToRefs(useSettingsStore())
       {{ current ? $i18n('settings-view-title-user', possessive(current.name, activeLocale)) : $i18n('settings-view-title') }}
     </h1>
     <SettingsPanel />
+    <LinkButton :to="{ name: 'support' }" icon="heart" variant="secondary" label-key="support-view-title" class="mt-4" />
     <AppFooter :version="version" class="mt-4" />
   </div>
 </template>

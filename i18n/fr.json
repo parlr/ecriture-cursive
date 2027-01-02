@@ -113,5 +113,12 @@
   "app-footer-changelog": "Nouveautés",
   "app-footer-author": "Fait avec 💖 par",
   "changelog-view-entry-0-16-0": "En bas des réglages, tu vois la version de l’application. Touche « Nouveautés » pour lire ce qui change, ou le nom d’Édouard Lopez pour ouvrir son profil GitHub.",
-  "changelog-view-entry-0-16-1": "Passer une lettre sans rien dessiner ne change plus ton score."
+  "changelog-view-entry-0-16-1": "Passer une lettre sans rien dessiner ne change plus ton score.",
+  "support-view-title": "Soutenir l’application",
+  "support-view-text": "Cette application est gratuite et sans publicité. Si elle aide votre enfant, vous pouvez soutenir Édouard, qui la développe.",
+  "support-view-kofi": "Ko-fi",
+  "support-view-kofi-hint": "Carte ou PayPal",
+  "support-view-github": "GitHub Sponsors",
+  "support-view-github-hint": "Compte GitHub nécessaire",
+  "changelog-view-entry-0-17-0": "En bas des réglages, un bouton « Soutenir l’application » montre aux adultes comment faire un don."
 }

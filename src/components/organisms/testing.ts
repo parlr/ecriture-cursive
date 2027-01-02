@@ -14,6 +14,7 @@ export function setupApp() {
       { path: '/reglages', name: 'settings', component: view },
       { path: '/classement', name: 'leaderboard', component: view },
       { path: '/nouveautes', name: 'changelog', component: view },
+      { path: '/soutenir', name: 'support', component: view },
     ],
   })
   return { pinia, router, plugins: [pinia, router] }

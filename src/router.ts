@@ -12,6 +12,7 @@ export function createAppRouter(history: 'hash' | 'memory' = 'hash') {
       { path: '/reglages', name: 'settings', component: SettingsView },
       { path: '/classement', name: 'leaderboard', component: LeaderboardView },
       { path: '/nouveautes', name: 'changelog', component: () => import('./views/ChangelogView.vue') },
+      { path: '/soutenir', name: 'support', component: () => import('./views/SupportView.vue') },
       { path: '/styleguide', name: 'styleguide', component: () => import('./views/StyleguideView.vue') },
     ],
   })

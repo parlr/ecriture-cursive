@@ -3,8 +3,10 @@ import {
   BroomSparkles,
   ChevronLeft,
   ChevronRight,
+  Coffee,
   Expand,
   Globe,
+  Heart,
   LoaderCircle,
   Minimize2,
   Plus,
@@ -35,6 +37,8 @@ export const ICONS = {
   loading: LoaderCircle,
   signature: Signature,
   web: Globe,
+  heart: Heart,
+  coffee: Coffee,
 }
 
 export type IconName = keyof typeof ICONS
