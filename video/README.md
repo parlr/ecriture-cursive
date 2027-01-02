@@ -1,9 +1,18 @@
 # Tutoriel vidéo
 
 Playwright joue un scénario dans la vraie application, et ffmpeg en fait une vidéo de 40 secondes pour les parents.
-Si l'application change, une commande refait la vidéo.
 
-## Avant la première fois
+La vidéo ne se fait jamais toute seule : c'est toi qui lances l'enregistrement, sur GitHub ou sur ton ordinateur.
+
+## Sur GitHub, sans rien installer
+
+1. Ouvre l'onglet [Actions, workflow « Video »](https://github.com/parlr/ecriture-cursive/actions/workflows/video.yml).
+2. Touche « Run workflow », choisis la branche et le format, puis confirme.
+3. À la fin, télécharge la vidéo et ses sous-titres en bas de la page de l'exécution, sous « Artifacts ». GitHub les garde 30 jours.
+
+La vidéo montre l'application de la branche choisie. Le bouton n'apparaît que si `video.yml` est sur `main`.
+
+## Sur ton ordinateur
 
 Il faut Node 22.18 ou plus, et [ffmpeg](https://ffmpeg.org/) (avec libx264). Depuis la racine du dépôt :
 
@@ -12,7 +21,7 @@ npm install
 npx playwright install chromium
 ```
 
-## Enregistrer
+### Enregistrer
 
 ```sh
 npm run video                # la vidéo finale, en quelques minutes
